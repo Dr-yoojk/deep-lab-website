@@ -10,7 +10,7 @@ const PILLARS = [
   {
     num: '01',
     title: 'Materials',
-    body: 'Active materials, conductive additives (SWCNT, GMS) and fluorine-free binders designed for dense, well-connected electrodes.',
+    body: 'Active materials, conductive additives (SWCNT, HMC) and fluorine-free binders designed for dense, well-connected electrodes.',
     area: 'conductive-additives',
   },
   {

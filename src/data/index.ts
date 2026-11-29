@@ -250,14 +250,14 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     id: 'conductive-additives',
     navLabel: 'Conductive Additives',
     title: 'Conductive Additives',
-    subtitle: "CNT · Porous Carbon (GMS)",
+    subtitle: "CNT · Porous Carbon (HMC)",
     description: [
-      "Thick electrodes need both electron and ion highways. We combine 1D SWCNTs with mesoporous carbon (GMS) to build hybrid conductive networks, and tune dispersant chemistry to control carbon–binder domain homogeneity (Adv. Sci., 2026).",
+      "Thick electrodes need fast pathways for both electrons and ions. Conventional CNT additives build strong electron networks but form a dense carbon–binder domain (CBD) that blocks Li⁺. We combine 1D SWCNTs with hollow mesoporous carbon (HMC) to turn the CBD into an electrolyte-filled ion channel, and tune dispersant chemistry to control CBD homogeneity (Adv. Sci., 2026).",
     ],
     details: [
-      "SWCNT–GMS hybrid conductive networks",
+      "SWCNT–porous carbon hybrid conductive networks",
+      "Ion-permeable carbon–binder domain design",
       "Dispersant-driven CBD homogeneity",
-      "Low-content, low-percolation CNT design",
     ],
     image: researchCntNetworks,
     color: '#003087',
