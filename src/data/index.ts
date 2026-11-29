@@ -21,6 +21,8 @@ import labLifeOebinRestaurantFlyer from '../imports/lab-life-oebin-restaurant-fl
 import galleryBatterySymposium2026 from '../imports/gallery-battery-symposium-2026.jpg'
 import awardsDasolKwonCeremony from '../imports/awards-dasol-kwon-ceremony.jpg'
 import awardsDasolKwonList from '../imports/awards-dasol-kwon-list.png'
+import awardsKsiec2026DasolTalk from '../imports/awards-ksiec-2026-dasol-talk.jpg'
+import awardsKsiec2026DasolCertificate from '../imports/awards-ksiec-2026-dasol-certificate.jpg'
 import researchCntNetworks from '../imports/research-cnt-networks.jpg'
 import researchFluorineFree from '../imports/research-fluorine-free.jpg'
 import researchNonFlammable from '../imports/research-non-flammable.jpg'
@@ -398,6 +400,15 @@ export const NEWS: NewsItem[] = [
     title: "Han Bin Song's Birthday",
     excerpt: "The lab celebrated Han Bin Song's birthday with cake and good cheer!",
     photos: [{ src: labLifeHanbinBirthday1 }, { src: labLifeHanbinBirthday2 }],
+  },
+  {
+    id: 11,
+    slug: 'dasol-kwon-ksiec-2026-best-paper-presentation-award',
+    category: 'Awards',
+    date: 'May 15, 2026',
+    title: 'Da-Sol Kwon Receives Best Paper Presentation Award at KSIEC 2026 Spring',
+    excerpt: "Congratulations to Dr. Da-Sol Kwon on winning the Best Paper Presentation Award (최우수논문상) at the 2026 Spring Meeting of the Korean Society of Industrial and Engineering Chemistry for 'Tunable Carbon-Binder Domain Homogeneity in High-Energy-Density Electrodes via Dispersant Chemistry for Lithium-Ion Batteries.'",
+    photos: [{ src: awardsKsiec2026DasolTalk }, { src: awardsKsiec2026DasolCertificate, fit: 'contain' }],
   },
   {
     id: 7,
