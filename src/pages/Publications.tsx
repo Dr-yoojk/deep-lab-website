@@ -16,13 +16,13 @@ const ORCID_URL = 'https://orcid.org/0000-0002-9693-649X'
 function PageHeader() {
   return (
     <section
-      className="relative overflow-hidden py-20"
+      className="relative overflow-hidden py-12 md:py-20"
       style={{ background: 'linear-gradient(135deg, #001f5a 0%, #003087 100%)' }}
     >
       <HeroPattern />
       <div className="relative z-10 max-w-screen-xl mx-auto px-6 lg:px-10">
         <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-300 mb-3">DEEP Laboratory</p>
-        <h1 className="text-4xl font-bold text-white mb-4">Publications</h1>
+        <h1 className="text-[28px] md:text-4xl font-bold text-white mb-4">Publications</h1>
         <p className="text-blue-200 max-w-2xl leading-relaxed">
           Peer-reviewed research from the DEEP Laboratory. For a complete list, visit our Google Scholar profile
           or ORCID page.
@@ -99,12 +99,12 @@ function FeaturedPublications() {
   const { ref, visible } = useFadeIn()
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-12 md:py-20 bg-white">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
-        <div className="flex items-center gap-3 mb-10">
+        <div className="flex items-center gap-3 mb-7 md:mb-10">
           <h2 className="text-2xl font-bold text-gray-900 whitespace-nowrap">Featured Publications</h2>
           <div className="flex-1 h-px bg-gray-100" />
         </div>
@@ -219,10 +219,10 @@ function PublicationList() {
   const years = filter === 'all' ? YEARS : [filter as number]
 
   return (
-    <section className="py-20" style={{ backgroundColor: '#F8F9FA' }}>
+    <section className="py-12 md:py-20" style={{ backgroundColor: '#F8F9FA' }}>
       <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
         {/* Header row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-8 md:mb-12">
           <h2 className="text-2xl font-bold text-gray-900">Publications by Year</h2>
           {/* Year filter pills */}
           <div className="flex flex-wrap gap-2">
@@ -260,7 +260,7 @@ function PublicationList() {
         </div>
 
         {/* View All button */}
-        <div className="mt-14 flex justify-center">
+        <div className="mt-9 md:mt-14 flex justify-center">
           <a
             href={GOOGLE_SCHOLAR_URL}
             target="_blank"

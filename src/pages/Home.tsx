@@ -115,7 +115,7 @@ function HeroSlideText({ slide }: { slide: (typeof SLIDES)[number] }) {
       >
         {slide.title}
       </h1>
-      <p className={`text-blue-100 text-lg mb-8 leading-relaxed ${base} ${state}`} style={{ transitionDelay: '180ms' }}>
+      <p className={`text-blue-100 text-base md:text-lg mb-8 leading-relaxed ${base} ${state}`} style={{ transitionDelay: '180ms' }}>
         {slide.subtitle}
       </p>
       <Link
@@ -165,7 +165,7 @@ function HeroSlider() {
   const prevSlide = prevIndex !== null ? SLIDES[prevIndex] : null
 
   return (
-    <div className="relative w-full overflow-hidden bg-gray-900" style={{ height: '560px' }}>
+    <div className="relative w-full overflow-hidden bg-gray-900 h-[460px] md:h-[560px]">
       {/* Current slide — always fully visible underneath so the crossfade has something to reveal */}
       <div className="absolute inset-0">
         <SlideBackground slide={slide} />
@@ -232,7 +232,7 @@ function WelcomeSection() {
   const { ref, visible } = useFadeIn()
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-14 md:py-24 bg-white">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 text-center transition-all duration-700 ${
@@ -240,22 +240,22 @@ function WelcomeSection() {
         }`}
       >
         <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-4">Welcome</p>
-        <h2 className="text-4xl font-bold text-gray-900 mb-3 relative inline-block">
+        <h2 className="text-[28px] md:text-4xl font-bold text-gray-900 mb-3 relative inline-block">
           Digital Engineering for
           <span
             className="block h-[3px] w-16 mx-auto mt-3 rounded"
             style={{ background: 'linear-gradient(90deg, #003087, #06b6d4)' }}
           />
         </h2>
-        <h2 className="text-4xl font-bold text-[#003087] mb-8">Electrode Processing</h2>
-        <p className="text-gray-700 max-w-2xl mx-auto text-lg leading-relaxed mb-10">
+        <h2 className="text-[28px] md:text-4xl font-bold text-[#003087] mb-8">Electrode Processing</h2>
+        <p className="text-gray-700 max-w-2xl mx-auto text-base md:text-lg leading-relaxed mb-7 md:mb-10">
           DEEP Laboratory at KIST engineers thick electrodes
           <br className="hidden sm:block" /> for next-generation lithium-ion batteries.
         </p>
-        <div className="max-w-5xl mx-auto mb-10">
+        <div className="max-w-5xl mx-auto mb-7 md:mb-10">
           <ResearchMap />
         </div>
-        <p className="text-gray-500 max-w-2xl mx-auto leading-relaxed mb-10">
+        <p className="text-gray-500 max-w-2xl mx-auto leading-relaxed mb-7 md:mb-10">
           Our mission is to bridge fundamental science and scalable industrial manufacturing.
         </p>
         <Link
@@ -281,11 +281,11 @@ function PiAndStats() {
   ]
 
   return (
-    <section className="relative overflow-hidden py-20" style={{ background: 'linear-gradient(135deg, #001f5a 0%, #003087 100%)' }}>
+    <section className="relative overflow-hidden py-12 md:py-20" style={{ background: 'linear-gradient(135deg, #001f5a 0%, #003087 100%)' }}>
       <HeroPattern />
       <div
         ref={ref}
-        className={`relative z-10 max-w-screen-xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 items-center transition-all duration-700 ${
+        className={`relative z-10 max-w-screen-xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 md:gap-12 items-center transition-all duration-700 ${
           visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
         }`}
       >
@@ -316,8 +316,8 @@ function PiAndStats() {
         {/* Stats */}
         <div className="grid grid-cols-2 gap-4">
           {stats.map((s) => (
-            <div key={s.label} className="rounded-xl bg-white/[0.06] border border-white/10 px-6 py-6 backdrop-blur-sm">
-              <p className="text-3xl md:text-4xl font-bold text-white mb-1">{s.value}</p>
+            <div key={s.label} className="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-4 md:px-6 md:py-6 backdrop-blur-sm">
+              <p className="text-2xl md:text-3xl md:text-4xl font-bold text-white mb-1">{s.value}</p>
               <p className="text-[12px] font-semibold tracking-[0.1em] uppercase text-[#67e8f9]">{s.label}</p>
             </div>
           ))}
@@ -333,17 +333,17 @@ function LatestNews() {
   const latest = NEWS.slice(0, 3)
 
   return (
-    <section className="py-24" style={{ backgroundColor: '#F8F9FA' }}>
+    <section className="py-14 md:py-24" style={{ backgroundColor: '#F8F9FA' }}>
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${
           visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
         }`}
       >
-        <div className="flex items-end justify-between mb-12">
+        <div className="flex items-end justify-between mb-8 md:mb-12">
           <div>
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Lab News</p>
-            <h2 className="text-3xl font-bold text-gray-900">Latest News</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Latest News</h2>
           </div>
           <Link
             to="/news"
@@ -356,7 +356,7 @@ function LatestNews() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid-cols-3 gap-4 md:gap-6">
           {latest.map((item) => {
             const { color, label } = newsBadge(item.category)
             const cover = item.photos[0]
@@ -364,9 +364,9 @@ function LatestNews() {
               <Link
                 key={item.id}
                 to={`/news/${item.slug}`}
-                className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col w-[80%] shrink-0 snap-start md:w-auto"
               >
-                <div className="relative h-56 bg-gray-100 overflow-hidden">
+                <div className="relative h-44 md:h-56 bg-gray-100 overflow-hidden">
                   {cover ? (
                     <img
                       src={cover.src}
@@ -419,19 +419,19 @@ function WorkWithUs() {
   const { ref, visible } = useFadeIn()
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-14 md:py-24 bg-white">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${
           visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
         }`}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-start">
 
           {/* ── Left: text ── */}
           <div>
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Join Our Group</p>
-            <h2 className="text-3xl font-bold text-gray-900 mb-1">대학원생 및 박사후연구원 모집</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">대학원생 및 박사후연구원 모집</h2>
             <p className="text-base text-gray-400 font-medium mb-7">Graduate &amp; Postdoctoral Recruitment</p>
 
             <div className="space-y-4 text-[15px] text-gray-600 leading-relaxed mb-8">
@@ -539,17 +539,17 @@ function FeaturedPublications() {
   const featured = PUBLICATIONS.slice(0, 4)
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-14 md:py-24 bg-white">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${
           visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
         }`}
       >
-        <div className="flex items-end justify-between mb-12">
+        <div className="flex items-end justify-between mb-8 md:mb-12">
           <div>
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Latest Research</p>
-            <h2 className="text-3xl font-bold text-gray-900">Featured Publications</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Featured Publications</h2>
           </div>
           <Link
             to="/publications"
@@ -562,7 +562,7 @@ function FeaturedPublications() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {featured.map((pub, i) => {
             const coverImage = pub.coverImage ?? getFeaturedImage(i + 1)
             return (
@@ -571,7 +571,7 @@ function FeaturedPublications() {
                 href={pub.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                className="group bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col w-[72%] shrink-0 snap-start md:w-auto"
               >
                 {/* Journal cover */}
                 <div className="relative h-44 bg-gray-100 overflow-hidden">
@@ -622,17 +622,17 @@ function PublicationsByYear() {
   const years = [...new Set(PUBLICATIONS.map((p) => p.year))].sort((a, b) => b - a).slice(0, 3)
 
   return (
-    <section style={{ backgroundColor: '#F8F9FA' }} className="py-24">
+    <section style={{ backgroundColor: '#F8F9FA' }} className="py-14 md:py-24">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${
           visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
         }`}
       >
-        <div className="flex items-end justify-between mb-12">
+        <div className="flex items-end justify-between mb-8 md:mb-12">
           <div>
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Archive</p>
-            <h2 className="text-3xl font-bold text-gray-900">Publications by Year</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Publications by Year</h2>
           </div>
         </div>
 
@@ -708,7 +708,7 @@ function PublicationsByYear() {
           })}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-8 md:mt-12 text-center">
           <Link
             to="/publications"
             className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#003087] text-white text-sm font-semibold rounded hover:bg-[#001f5a] transition-all duration-200"

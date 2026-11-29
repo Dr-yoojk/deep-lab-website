@@ -152,7 +152,7 @@ function PhotoPlaceholder({ size }: { size: 'pi' | 'member' }) {
 
 function MemberCard({ member }: { member: Member }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-3">
+    <div className="bg-white rounded-xl border border-gray-100 p-4 md:p-6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-3">
       {/* Photo */}
       <div className="w-full max-w-[112px] mx-auto">
         {member.photo ? (
@@ -199,7 +199,7 @@ function MemberCard({ member }: { member: Member }) {
 // Same tone/layout as MemberCard, minus the email field — alumni cards never show one.
 function AlumniCard({ member }: { member: Member }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-3">
+    <div className="bg-white rounded-xl border border-gray-100 p-4 md:p-6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-3">
       {/* Photo */}
       <div className="w-full max-w-[112px] mx-auto">
         {member.photo ? (
@@ -247,14 +247,14 @@ function MemberGroup({
   Card?: typeof MemberCard
 }) {
   return (
-    <div className="mb-10">
+    <div className="mb-7 md:mb-10">
       <div className="flex items-center gap-3 mb-5">
         <h3 className="text-[13px] font-bold tracking-widest uppercase text-[#003087] whitespace-nowrap">
           {title}
         </h3>
         <div className="flex-1 h-px bg-[#003087]/12" />
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-5">
         {members.map((m) => (
           <Card key={m.nameEn} member={m} />
         ))}
@@ -268,13 +268,13 @@ function MemberGroup({
 function PageHeader() {
   return (
     <section
-      className="relative overflow-hidden py-20"
+      className="relative overflow-hidden py-12 md:py-20"
       style={{ background: 'linear-gradient(135deg, #001f5a 0%, #003087 100%)' }}
     >
       <HeroPattern />
       <div className="relative z-10 max-w-screen-xl mx-auto px-6 lg:px-10">
         <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-300 mb-3">DEEP Laboratory</p>
-        <h1 className="text-4xl font-bold text-white mb-4">Our Team</h1>
+        <h1 className="text-[28px] md:text-4xl font-bold text-white mb-4">Our Team</h1>
         <p className="text-blue-200 max-w-2xl leading-relaxed">
           A community of researchers from diverse backgrounds, united by curiosity and the drive to advance
           sustainable energy storage technology.
@@ -308,17 +308,17 @@ function PISection() {
   }
 
   return (
-    <section id="pi" className="py-24 bg-white scroll-mt-20">
+    <section id="pi" className="py-14 md:py-24 bg-white scroll-mt-20">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
-        <div className="flex items-center gap-3 mb-12">
+        <div className="flex items-center gap-3 mb-8 md:mb-12">
           <h2 className="text-2xl font-bold text-gray-900">Principal Investigator</h2>
           <div className="flex-1 h-px bg-gray-200" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
 
           {/* Photo */}
           <div className="lg:col-span-3">
@@ -443,7 +443,7 @@ function PISection() {
               <div className="space-y-5">
                 {PI_DATA.stats.map((stat) => (
                   <div key={stat.label} className="border-b border-gray-50 pb-5 last:border-0 last:pb-0">
-                    <div className="text-3xl font-bold text-[#003087] mb-0.5">{stat.value}</div>
+                    <div className="text-2xl md:text-3xl font-bold text-[#003087] mb-0.5">{stat.value}</div>
                     <div className="text-sm text-gray-500 font-medium">{stat.label}</div>
                   </div>
                 ))}
@@ -463,12 +463,12 @@ function CurrentMembersSection() {
   const { ref, visible } = useFadeIn()
 
   return (
-    <section id="members" className="py-24 scroll-mt-20" style={{ backgroundColor: '#F8F9FA' }}>
+    <section id="members" className="py-14 md:py-24 scroll-mt-20" style={{ backgroundColor: '#F8F9FA' }}>
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
-        <div className="flex items-center gap-3 mb-12">
+        <div className="flex items-center gap-3 mb-8 md:mb-12">
           <h2 className="text-2xl font-bold text-gray-900">Current Members</h2>
           <div className="flex-1 h-px bg-gray-200" />
         </div>
@@ -488,12 +488,12 @@ function AlumniSection() {
   const { ref, visible } = useFadeIn()
 
   return (
-    <section id="alumni" className="py-24 bg-white scroll-mt-20">
+    <section id="alumni" className="py-14 md:py-24 bg-white scroll-mt-20">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
-        <div className="flex items-center gap-3 mb-12">
+        <div className="flex items-center gap-3 mb-8 md:mb-12">
           <h2 className="text-2xl font-bold text-gray-900">Alumni</h2>
           <div className="flex-1 h-px bg-gray-200" />
         </div>

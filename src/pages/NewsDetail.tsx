@@ -38,14 +38,14 @@ function PhotoSlider({ photos, title }: { photos: GalleryPhoto[]; title: string 
           <button
             onClick={goPrev}
             aria-label="Previous photo"
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-gray-700 shadow-md flex items-center justify-center text-lg font-medium transition-colors duration-150"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-gray-700 shadow-md flex items-center justify-center text-base md:text-lg font-medium transition-colors duration-150"
           >
             ‹
           </button>
           <button
             onClick={goNext}
             aria-label="Next photo"
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-gray-700 shadow-md flex items-center justify-center text-lg font-medium transition-colors duration-150"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-gray-700 shadow-md flex items-center justify-center text-base md:text-lg font-medium transition-colors duration-150"
           >
             ›
           </button>
@@ -79,7 +79,7 @@ export default function NewsDetail() {
 
   if (!item) {
     return (
-      <section className="py-24 bg-white">
+      <section className="py-14 md:py-24 bg-white">
         <div className="max-w-screen-md mx-auto px-6 lg:px-10 text-center">
           <p className="text-gray-500 mb-6">This news item could not be found.</p>
           <Link to="/news" className="text-[#003087] font-semibold hover:underline">
@@ -93,7 +93,7 @@ export default function NewsDetail() {
   const { color, label } = newsBadge(item.category)
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-10 md:py-16 bg-white">
       <div className="max-w-screen-md mx-auto px-6 lg:px-10">
         <Link
           to="/news"
@@ -112,7 +112,7 @@ export default function NewsDetail() {
           <p className="text-[13px] text-gray-400 font-medium">{item.date}</p>
         </div>
 
-        <h1 className="text-3xl font-bold text-gray-900 mb-4 leading-tight">{item.title}</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight">{item.title}</h1>
         <p className={`text-gray-600 text-[15px] leading-relaxed ${item.link ? 'mb-4' : 'mb-8'}`}>{item.excerpt}</p>
         {item.link && (
           <a
@@ -127,7 +127,7 @@ export default function NewsDetail() {
 
         <PhotoSlider key={item.slug} photos={item.photos} title={item.title} />
 
-        <div className="mt-14 pt-8 border-t border-gray-100 flex items-center justify-between text-sm font-medium">
+        <div className="mt-9 md:mt-14 pt-8 border-t border-gray-100 flex items-center justify-between text-sm font-medium">
           {prevItem ? (
             <Link to={`/news/${prevItem.slug}`} className="text-[#003087] hover:underline">
               ← Previous

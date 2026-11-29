@@ -9,13 +9,13 @@ const CATEGORIES = ['All', 'Research', 'Awards', 'Lab life']
 function PageHeader() {
   return (
     <section
-      className="relative overflow-hidden py-20"
+      className="relative overflow-hidden py-12 md:py-20"
       style={{ background: 'linear-gradient(135deg, #001f5a 0%, #003087 100%)' }}
     >
       <HeroPattern />
       <div className="relative z-10 max-w-screen-xl mx-auto px-6 lg:px-10">
         <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-300 mb-3">DEEP Laboratory</p>
-        <h1 className="text-4xl font-bold text-white mb-4">Gallery</h1>
+        <h1 className="text-[28px] md:text-4xl font-bold text-white mb-4">Gallery</h1>
         <p className="text-blue-200 max-w-2xl leading-relaxed">
           Moments from the Digital Engineering for Electrode Processing Laboratory — publications, awards,
           team milestones, and lab life.
@@ -103,10 +103,10 @@ export default function News() {
   return (
     <>
       <PageHeader />
-      <section className="py-20" style={{ backgroundColor: '#F8F9FA' }}>
+      <section className="py-12 md:py-20" style={{ backgroundColor: '#F8F9FA' }}>
         <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
           {/* Category filter */}
-          <div className="flex items-center justify-between mb-10 flex-wrap gap-4">
+          <div className="flex items-center justify-between mb-7 md:mb-10 flex-wrap gap-4">
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-gray-400">
               {filtered.length} item{filtered.length !== 1 ? 's' : ''}
             </p>
@@ -130,7 +130,7 @@ export default function News() {
           {filtered.length > 0 ? (
             <NewsGrid items={filtered} />
           ) : (
-            <div className="text-center py-20 text-gray-400 text-sm">No news in this category yet.</div>
+            <div className="text-center py-12 md:py-20 text-gray-400 text-sm">No news in this category yet.</div>
           )}
         </div>
       </section>

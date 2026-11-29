@@ -6,13 +6,13 @@ import HeroPattern from '../components/HeroPattern'
 function PageHeader() {
   return (
     <section
-      className="relative overflow-hidden py-20"
+      className="relative overflow-hidden py-12 md:py-20"
       style={{ background: 'linear-gradient(135deg, #001f5a 0%, #003087 100%)' }}
     >
       <HeroPattern />
       <div className="relative z-10 max-w-screen-xl mx-auto px-6 lg:px-10">
         <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-300 mb-3">DEEP Laboratory</p>
-        <h1 className="text-4xl font-bold text-white mb-4">Contact</h1>
+        <h1 className="text-[28px] md:text-4xl font-bold text-white mb-4">Contact</h1>
         <p className="text-blue-200 max-w-2xl leading-relaxed">
           We welcome inquiries from prospective students, postdocs, and industry partners.
         </p>
@@ -23,12 +23,12 @@ function PageHeader() {
 
 function RecruitmentBanner() {
   return (
-    <section style={{ background: 'linear-gradient(135deg, #f1f3f6 0%, #e4e8ee 100%)' }} className="py-16">
+    <section style={{ background: 'linear-gradient(135deg, #f1f3f6 0%, #e4e8ee 100%)' }} className="py-10 md:py-16">
       <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8">
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Open Positions</p>
-            <h2 className="text-3xl font-bold text-[#1a1f2e] mb-4">We Are Recruiting</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-[#1a1f2e] mb-4">We Are Recruiting</h2>
             <p className="text-[#1a1f2e]/70 leading-relaxed mb-5 text-[15px]">
               We are looking for motivated students and postdoctoral researchers to join our group.
               Backgrounds in materials science, chemical engineering, electrochemistry, or computational
@@ -73,12 +73,12 @@ function LocationSection() {
   const { ref, visible } = useFadeIn()
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-12 md:py-20 bg-white">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
           {/* Map */}
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Location</h2>
@@ -260,15 +260,15 @@ function InquiryForm() {
   }
 
   return (
-    <section id="inquiry" className="py-20 scroll-mt-20" style={{ backgroundColor: '#F8F9FA' }}>
+    <section id="inquiry" className="py-12 md:py-20 scroll-mt-20" style={{ backgroundColor: '#F8F9FA' }}>
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-10">
+          <div className="text-center mb-7 md:mb-10">
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Get in Touch</p>
-            <h2 className="text-3xl font-bold text-gray-900 mb-3">Collaboration Inquiry / 협력 문의</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Collaboration Inquiry / 협력 문의</h2>
             <p className="text-gray-500 text-sm leading-relaxed">
               공동연구, 기술이전 등 협력을 원하시면 아래 양식을 작성해 주세요.
             </p>
