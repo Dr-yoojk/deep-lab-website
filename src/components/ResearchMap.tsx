@@ -13,6 +13,7 @@ interface MapNode {
   id: string
   label: string[]
   short?: string // one-line name used on mobile
+  desc?: string // hover tooltip (desktop)
   sub?: string
   group: Group
   tier: 0 | 1 | 2
@@ -320,31 +321,31 @@ function Icon({ name, group }: { name: IconName; group: string }) {
 // ── Graph data ──────────────────────────────────────────────────────────────
 
 const NODES: MapNode[] = [
-  { id: 'core', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [600, 372], mob: [200, 248] },
+  { id: 'core', desc: 'Process engineering for high-loading, next-generation battery electrodes.', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [600, 372], mob: [200, 248] },
 
-  { id: 'wet', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [345, 372], mob: [112, 248], area: 'thick-slurry' },
-  { id: 'dry', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [855, 372], mob: [288, 248], area: 'dry-electrode' },
-  { id: 'dt', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [600, 92], mob: [200, 44], area: 'geodict' },
+  { id: 'wet', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [345, 372], mob: [112, 248], area: 'thick-slurry' },
+  { id: 'dry', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [855, 372], mob: [288, 248], area: 'dry-electrode' },
+  { id: 'dt', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [600, 92], mob: [200, 44], area: 'geodict' },
 
   // Wet axis
-  { id: 'cond', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [125, 205], mob: [40, 150], area: 'conductive-additives' },
-  { id: 'slurry', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [34, 248], area: 'thick-slurry' },
-  { id: 'binder', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
-  { id: 'cbd', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [98, 410], area: 'conductive-additives' },
+  { id: 'cond', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [125, 205], mob: [40, 150], area: 'conductive-additives' },
+  { id: 'slurry', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [34, 248], area: 'thick-slurry' },
+  { id: 'binder', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
+  { id: 'cbd', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [98, 410], area: 'conductive-additives' },
 
   // Dry axis
-  { id: 'abc', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1075, 205], mob: [360, 150], area: 'dry-electrode' },
-  { id: 'ptfe', label: ['PTFE', 'Fibrillation'], short: 'PTFE', sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1108, 382], mob: [366, 248], area: 'dry-electrode' },
-  { id: 'anode', label: ['Dry Anode'], short: 'Dry Anode', sub: 'Double layer', group: 'dry', tier: 2, icon: 'bilayer', desk: [1070, 560], mob: [360, 346], area: 'dry-electrode' },
-  { id: 'fkm', label: ['FKM', 'Additive'], short: 'FKM', sub: 'LFP dry electrode', group: 'dry', tier: 2, icon: 'coat', desk: [885, 640], mob: [302, 410], area: 'dry-electrode' },
+  { id: 'abc', desc: 'Spray-dried active material–binder–CNT composites for scalable dry processing.', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1075, 205], mob: [360, 150], area: 'dry-electrode' },
+  { id: 'ptfe', desc: 'Rheology-guided quantification of PTFE fibrillation, from dough to electrode.', label: ['PTFE', 'Fibrillation'], short: 'PTFE', sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1108, 382], mob: [366, 248], area: 'dry-electrode' },
+  { id: 'anode', desc: 'Double-layer dry anodes that improve Li⁺ transport for fast charging.', label: ['Dry Anode'], short: 'Dry Anode', sub: 'Double layer', group: 'dry', tier: 2, icon: 'bilayer', desk: [1070, 560], mob: [360, 346], area: 'dry-electrode' },
+  { id: 'fkm', desc: 'FKM additive layer that improves adhesion and stability of LFP dry electrodes.', label: ['FKM', 'Additive'], short: 'FKM', sub: 'LFP dry electrode', group: 'dry', tier: 2, icon: 'coat', desk: [885, 640], mob: [302, 410], area: 'dry-electrode' },
 
   // Digital twin
-  { id: 'geodict', label: ['GeoDict'], short: 'GeoDict', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [400, 172], mob: [88, 98], area: 'geodict' },
-  { id: 'edem', label: ['EDEM'], short: 'EDEM', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [800, 172], mob: [312, 98], area: 'geodict' },
+  { id: 'geodict', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['GeoDict'], short: 'GeoDict', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [400, 172], mob: [88, 98], area: 'geodict' },
+  { id: 'edem', desc: 'Particle-scale DEM simulation of mixing, kneading and calendering.', label: ['EDEM'], short: 'EDEM', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [800, 172], mob: [312, 98], area: 'geodict' },
 
   // Core branches
-  { id: 'safe', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [705, 625], mob: [250, 462], area: 'non-flammable' },
-  { id: 'next', label: ['Next-Gen'], short: 'Next-Gen', sub: 'Li–S · Na-ion', group: 'next', tier: 2, icon: 'ring', desk: [500, 625], mob: [150, 462] },
+  { id: 'safe', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [705, 625], mob: [250, 462], area: 'non-flammable' },
+  { id: 'next', desc: 'Electrode processing for beyond Li-ion: Li–S and Na-ion batteries.', label: ['Next-Gen'], short: 'Next-Gen', sub: 'Li–S · Na-ion', group: 'next', tier: 2, icon: 'ring', desk: [500, 625], mob: [150, 462] },
 ]
 
 const EDGES: [string, string][] = [
@@ -421,6 +422,7 @@ export default function ResearchMap() {
         </h3>
         <div className="mx-auto mt-4 md:mt-6 h-px w-16 md:w-24 bg-gradient-to-r from-transparent via-[#d9c08a] to-transparent" />
       </div>
+      <div className="relative">
       <svg viewBox={vb} className="relative w-full h-auto block select-none" role="img" aria-label="DEEP Lab research topic map">
         <style>{`
           .rm-flow { stroke-dasharray: 2 10; animation: rmflow 4.5s linear infinite; }
@@ -541,6 +543,26 @@ export default function ResearchMap() {
           )
         })}
       </svg>
+      {!mobile && hover && byId[hover]?.desc && (() => {
+        const n = byId[hover]
+        const [x, y] = pos(n)
+        const left = (x / 1200) * 100
+        const top = ((y - R[n.tier] - 14) / 740) * 100
+        const align = x < 260 ? 'left' : x > 940 ? 'right' : 'center'
+        const tx = align === 'left' ? '-28px' : align === 'right' ? 'calc(-100% + 28px)' : '-50%'
+        return (
+          <div
+            className="pointer-events-none absolute z-10 w-[240px] text-left rounded-xl border border-white/15 bg-[#0d1c3f]/90 px-4 py-3 shadow-2xl backdrop-blur-md"
+            style={{ left: `${left}%`, top: `${top}%`, transform: `translate(${tx}, -100%)` }}
+          >
+            <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/70 to-transparent" />
+            <p className="text-[12.5px] font-semibold text-white mb-1">{n.label.join(' ')}</p>
+            <p className="text-[11.5px] leading-relaxed text-slate-300">{n.desc}</p>
+            {n.area && <p className="mt-1.5 text-[10.5px] tracking-wide text-[#d9c08a]">Click to explore →</p>}
+          </div>
+        )
+      })()}
+      </div>
       <p className="relative text-center text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.18em] uppercase text-blue-100/60 pb-5 -mt-1">
         {mobile ? 'Tap a topic to explore' : 'Hover to trace connections · click a topic to explore'}
       </p>
