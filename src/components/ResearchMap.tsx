@@ -435,13 +435,15 @@ export default function ResearchMap() {
       {/* header */}
       <div className="relative text-center px-6 pt-7 md:pt-12 pb-1 md:pb-2">
         <h3
-          className="text-[19px] md:text-[38px] font-light leading-tight tracking-[-0.01em] bg-clip-text text-transparent"
-          style={{ backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #cfd6e2 55%, #8e99ad 100%)' }}
+          className="text-[19px] md:text-[36px] font-light leading-tight tracking-[-0.01em] bg-clip-text text-transparent"
+          style={{ backgroundImage: 'linear-gradient(180deg, #fbf3dc 0%, #e7d3a1 50%, #b8955a 100%)' }}
         >
-          Engineering the process
-          <span className="hidden md:inline"> behind</span>
+          From materials to cells —
           <br />
-          <span className="font-semibold"><span className="md:hidden">behind </span>the future of batteries</span>
+          <span className="font-semibold">
+            wherever the process goes,
+            <br className="md:hidden" /> we engineer it
+          </span>
         </h3>
         <div className="mx-auto mt-4 md:mt-6 h-px w-16 md:w-24 bg-gradient-to-r from-transparent via-[#d9c08a] to-transparent" />
       </div>
@@ -604,11 +606,11 @@ export default function ResearchMap() {
         )
       })()}
       </div>
-      <p className="relative text-center px-6 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.18em] uppercase text-[#e7d3a1]/80 pb-5 -mt-1">
+      <p className="relative text-center px-6 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.18em] uppercase text-slate-200/70 pb-5 -mt-1">
         {mobile ? (
-          'From materials to cells — wherever the process goes, we engineer it'
+          'Engineering the process behind the future of batteries'
         ) : (
-          <>From materials to cells — wherever the process goes, we engineer it <span className="mx-2 text-[#d9c08a]/60">·</span> hover to explore</>
+          <>Engineering the process behind the future of batteries <span className="mx-2 text-slate-300/50">·</span> hover to explore</>
         )}
       </p>
       {active && (() => {
