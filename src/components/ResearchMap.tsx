@@ -604,8 +604,12 @@ export default function ResearchMap() {
         )
       })()}
       </div>
-      <p className="relative text-center text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.18em] uppercase text-blue-100/60 pb-5 -mt-1">
-        {mobile ? 'Tap a topic for details' : 'Hover a topic for details · click to explore'}
+      <p className="relative text-center px-6 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.18em] uppercase text-[#e7d3a1]/80 pb-5 -mt-1">
+        {mobile ? (
+          'From materials to cells — we engineer every step of the process'
+        ) : (
+          <>From materials to cells, we engineer every step of the process <span className="mx-2 text-[#d9c08a]/60">·</span> hover to explore</>
+        )}
       </p>
       {active && (() => {
         const n = byId[active]
