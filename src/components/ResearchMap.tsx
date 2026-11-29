@@ -387,7 +387,7 @@ export default function ResearchMap() {
 
   const open = (n: MapNode) => n.area && navigate(`/research/areas?area=${n.area}`)
   const [cx, cy] = pos(byId.core)
-  const orbit = R[0] + (mobile ? 9 : 20)
+  const orbit = R[0] + (mobile ? 8 : 18)
 
   return (
     <div
@@ -404,9 +404,7 @@ export default function ResearchMap() {
           @keyframes rmflow { to { stroke-dashoffset: -48; } }
           .rm-pulse { animation: rmpulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
           @keyframes rmpulse { 0%,100% { opacity: .3; transform: scale(1); } 50% { opacity: .04; transform: scale(1.35); } }
-          .rm-orbit { animation: rmspin 40s linear infinite; transform-origin: ${cx}px ${cy}px; }
-          @keyframes rmspin { to { transform: rotate(360deg); } }
-          @media (prefers-reduced-motion: reduce) { .rm-flow, .rm-pulse, .rm-orbit { animation: none; } }
+          @media (prefers-reduced-motion: reduce) { .rm-flow, .rm-pulse { animation: none; } }
         `}</style>
         <defs>
           <IconDefs />
@@ -421,7 +419,6 @@ export default function ResearchMap() {
             <stop offset="0%" stopColor="#38bdf8" />
             <stop offset="100%" stopColor="#1e3a8a" />
           </radialGradient>
-          <path id="rm-orbit-path" d={`M ${cx - orbit} ${cy} a ${orbit} ${orbit} 0 1 1 ${orbit * 2} 0 a ${orbit} ${orbit} 0 1 1 ${-orbit * 2} 0`} />
         </defs>
 
 
@@ -439,16 +436,24 @@ export default function ResearchMap() {
           )
         })}
 
-        {/* shared themes orbiting the core */}
+        {/* electron-orbit rings around the core */}
         <g style={{ opacity: !neighbors || neighbors.has('core') ? 1 : 0.15, transition: 'opacity .25s' }}>
-          <circle cx={cx} cy={cy} r={orbit} fill="none" stroke="#67e8f9" strokeOpacity={0.25} strokeDasharray="2 5" />
-          {!mobile && <g className="rm-orbit">
-            <text fontSize={mobile ? 9.5 : 11} fontWeight={700} letterSpacing={1} fill="#a5f3fc" dy={mobile ? 3 : 4}>
-              <textPath href="#rm-orbit-path" textLength={2 * Math.PI * orbit - 6} lengthAdjust="spacing">
-                PROCESS · THICK ELECTRODE · PROCESS · THICK ELECTRODE ·
-              </textPath>
-            </text>
-          </g>}
+          {[
+            { rx: orbit + (mobile ? 12 : 22), ry: orbit * 0.5, rot: -22, c: '#22d3ee', dur: '7s' },
+            { rx: orbit + (mobile ? 12 : 22), ry: orbit * 0.5, rot: 22, c: '#818cf8', dur: '9s' },
+          ].map((o, i) => (
+            <g key={i} transform={`rotate(${o.rot} ${cx} ${cy})`}>
+              <ellipse cx={cx} cy={cy} rx={o.rx} ry={o.ry} fill="none" stroke={o.c} strokeOpacity={0.55} strokeWidth={1.4} />
+              <circle r={mobile ? 3 : 4.5} fill={o.c} filter="url(#rm-glow)">
+                <animateMotion
+                  dur={o.dur}
+                  repeatCount="indefinite"
+                  begin={`${i * -3}s`}
+                  path={`M ${cx - o.rx} ${cy} a ${o.rx} ${o.ry} 0 1 1 ${o.rx * 2} 0 a ${o.rx} ${o.ry} 0 1 1 ${-o.rx * 2} 0`}
+                />
+              </circle>
+            </g>
+          ))}
         </g>
 
         {/* nodes */}
@@ -506,7 +511,7 @@ export default function ResearchMap() {
         })}
       </svg>
       <p className="relative text-center text-[12px] text-blue-200/70 pb-4 -mt-1">
-        {mobile ? 'Core: Process · Thick Electrode  ·  Tap a topic' : 'Hover to trace connections · click a topic to explore'}
+        {mobile ? 'Tap a topic to explore' : 'Hover to trace connections · click a topic to explore'}
       </p>
     </div>
   )
