@@ -245,10 +245,15 @@ function Icon({ name, group }: { name: IconName; group: string }) {
     ),
     coat: (
       <g>
-        <circle r="13" fill="#818cf8" opacity={0.18} />
-        <circle r="13" fill="none" stroke="#c7d2fe" strokeWidth={1.4} strokeDasharray="3 2.5" />
-        <Ball r={9} g="ig-gray" />
-        <path d="M-3 -2 L0 -4.5 L3 -2 V2 L0 4.5 L-3 2 Z" stroke="#4f46e5" strokeWidth={1.4} fill="#e0e7ff" />
+        {/* current-collector foil with a thin FKM coating layer */}
+        <path d="M-15 6 L0 13 L15 6 L0 -1 Z" fill="url(#ig-metal)" />
+        <path d="M-15 6 L0 13 V15.5 L-15 8.5 Z" fill="#94a3b8" />
+        <path d="M15 6 L0 13 V15.5 L15 8.5 Z" fill="#64748b" />
+        <path d="M-13 2.5 L0 8.5 L13 2.5 L0 -3.5 Z" fill="#a5b4fc" opacity={0.85} />
+        <path d="M-13 2.5 L0 8.5 V10 L-13 4 Z M13 2.5 L0 8.5 V10 L13 4 Z" fill="#6366f1" opacity={0.85} />
+        <Ball x={-5} y={-6} r={4.2} g="ig-gray" />
+        <Ball x={4} y={-8} r={3.6} g="ig-gray" />
+        <Ball x={0} y={-2} r={3} g="ig-gray" />
       </g>
     ),
     voxel: (
