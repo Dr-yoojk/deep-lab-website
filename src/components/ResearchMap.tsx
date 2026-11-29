@@ -332,9 +332,9 @@ const NODES: MapNode[] = [
 
   // Wet axis
   { id: 'cond', fig: 'cond', figSrc: 'DEEP Lab', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [125, 205], mob: [40, 150], area: 'conductive-additives' },
-  { id: 'slurry', fig: 'slurry', figSrc: 'Carbon Energy, 2025', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [34, 248], area: 'thick-slurry' },
-  { id: 'binder', fig: 'binder', figSrc: 'ChemSusChem, 2026', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
-  { id: 'cbd', fig: 'cbd', figSrc: 'Advanced Science, 2026', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [98, 410], area: 'conductive-additives' },
+  { id: 'slurry', fig: 'slurry', figSrc: 'DEEP Lab', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [34, 248], area: 'thick-slurry' },
+  { id: 'binder', fig: 'binder', figSrc: 'DEEP Lab', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
+  { id: 'cbd', fig: 'cbd', figSrc: 'DEEP Lab', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [98, 410], area: 'conductive-additives' },
 
   // Dry axis
   { id: 'abc', fig: 'abc', figSrc: 'DEEP Lab', desc: 'Spray-dried active material–binder–CNT composites for scalable dry processing.', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1075, 205], mob: [360, 150], area: 'dry-electrode' },
@@ -589,7 +589,7 @@ export default function ResearchMap() {
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/70 to-transparent" />
             {n.fig && (
               <div className="bg-white">
-                <img src={`${import.meta.env.BASE_URL}figs/${n.fig}-v2.webp`} alt="" className="block w-full h-[185px] object-contain" />
+                <img src={`${import.meta.env.BASE_URL}figs/${n.fig}-${['slurry','binder','cbd'].includes(n.fig) ? 'v3' : 'v2'}.webp`} alt="" className="block w-full h-[185px] object-contain" />
               </div>
             )}
             <div className="px-4 py-3">
@@ -606,9 +606,9 @@ export default function ResearchMap() {
       </div>
       <p className="relative text-center px-6 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.18em] uppercase text-[#e7d3a1]/80 pb-5 -mt-1">
         {mobile ? (
-          'From materials to cells — we engineer every step of the process'
+          'From materials to cells — wherever the process goes, we engineer it'
         ) : (
-          <>From materials to cells, we engineer every step of the process <span className="mx-2 text-[#d9c08a]/60">·</span> hover to explore</>
+          <>From materials to cells — wherever the process goes, we engineer it <span className="mx-2 text-[#d9c08a]/60">·</span> hover to explore</>
         )}
       </p>
       {active && (() => {
@@ -641,7 +641,7 @@ export default function ResearchMap() {
                 <figure className="px-3 sm:px-8">
                   <div className="overflow-hidden rounded-xl bg-white">
                     <img
-                      src={`${import.meta.env.BASE_URL}figs/${n.fig}-v2.webp`}
+                      src={`${import.meta.env.BASE_URL}figs/${n.fig}-${['slurry','binder','cbd'].includes(n.fig) ? 'v3' : 'v2'}.webp`}
                       alt={`${n.label.join(' ')} figure`}
                       className="w-full h-auto block"
                       loading="lazy"
