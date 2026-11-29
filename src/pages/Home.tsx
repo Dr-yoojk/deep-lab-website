@@ -248,10 +248,6 @@ function WelcomeSection() {
           />
         </h2>
         <h2 className="text-[28px] md:text-4xl font-bold text-[#003087] mb-8">Electrode Processing</h2>
-        <p className="text-gray-700 max-w-2xl mx-auto text-base md:text-lg leading-relaxed mb-7 md:mb-10">
-          DEEP Laboratory at KIST engineers thick electrodes
-          <br className="hidden sm:block" /> for next-generation lithium-ion batteries.
-        </p>
         <div className="max-w-5xl mx-auto mb-7 md:mb-10">
           <ResearchMap />
         </div>

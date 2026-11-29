@@ -23,12 +23,12 @@ interface MapNode {
 }
 
 const COLORS: Record<Group, string> = {
-  core: '#67e8f9',
-  wet: '#22d3ee',
-  dry: '#818cf8',
-  digital: '#c084fc',
-  safety: '#fb923c',
-  next: '#f472b6',
+  core: '#e7d3a1',
+  wet: '#7dd3e8',
+  dry: '#a9b4f0',
+  digital: '#c9b6f2',
+  safety: '#f0b98a',
+  next: '#eab0cf',
 }
 
 // ── Icons (drawn in a ±16 box, centred on the node) ─────────────────────────
@@ -391,33 +391,57 @@ export default function ResearchMap() {
 
   return (
     <div
-      className="relative rounded-3xl overflow-hidden shadow-xl"
-      style={{ background: 'radial-gradient(ellipse at 50% 48%, #0b3a8c 0%, #062661 45%, #020f33 100%)' }}
+      className="relative rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10"
+      style={{
+        background:
+          'radial-gradient(ellipse 70% 55% at 50% 62%, rgba(30,64,140,.55) 0%, rgba(8,20,48,0) 70%), linear-gradient(180deg, #2a2f3a 0%, #151a26 22%, #081226 55%, #050b1a 100%)',
+      }}
     >
       <div
-        className="absolute inset-0 opacity-40 pointer-events-none"
-        style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px)', backgroundSize: '26px 26px' }}
+        className="absolute inset-0 opacity-[.18] pointer-events-none"
+        style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.5) 1px, transparent 1px)', backgroundSize: '28px 28px' }}
       />
+      {/* top sheen */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/60 to-transparent pointer-events-none" />
+      {/* header */}
+      <div className="relative text-center px-6 pt-7 md:pt-12 pb-1 md:pb-2">
+        <p className="text-[9.5px] md:text-[11px] font-semibold tracking-[0.28em] md:tracking-[0.42em] uppercase text-[#d9c08a]">
+          <span className="md:hidden">Process · Thick Electrode</span>
+          <span className="hidden md:inline">Process · Thick Electrode · Next-Generation Batteries</span>
+        </p>
+        <h3
+          className="mt-3 md:mt-4 text-[19px] md:text-[38px] font-light leading-tight tracking-[-0.01em] bg-clip-text text-transparent"
+          style={{ backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #cfd6e2 55%, #8e99ad 100%)' }}
+        >
+          Engineering the process
+          <span className="hidden md:inline"> behind</span>
+          <br />
+          <span className="font-semibold"><span className="md:hidden">behind </span>the future of batteries</span>
+        </h3>
+        <div className="mx-auto mt-4 md:mt-6 h-px w-16 md:w-24 bg-gradient-to-r from-transparent via-[#d9c08a] to-transparent" />
+      </div>
       <svg viewBox={vb} className="relative w-full h-auto block select-none" role="img" aria-label="DEEP Lab research topic map">
         <style>{`
-          .rm-flow { stroke-dasharray: 4 8; animation: rmflow 2.8s linear infinite; }
+          .rm-flow { stroke-dasharray: 2 10; animation: rmflow 4.5s linear infinite; }
           @keyframes rmflow { to { stroke-dashoffset: -48; } }
-          .rm-pulse { animation: rmpulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-          @keyframes rmpulse { 0%,100% { opacity: .3; transform: scale(1); } 50% { opacity: .04; transform: scale(1.35); } }
-          @media (prefers-reduced-motion: reduce) { .rm-flow, .rm-pulse { animation: none; } }
+          @media (prefers-reduced-motion: reduce) { .rm-flow { animation: none; } }
         `}</style>
         <defs>
           <IconDefs />
           <filter id="rm-glow" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="6" result="b" />
+            <feGaussianBlur stdDeviation="3" result="b" />
             <feMerge>
               <feMergeNode in="b" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
           <radialGradient id="rm-core" cx="50%" cy="35%" r="65%">
-            <stop offset="0%" stopColor="#38bdf8" />
-            <stop offset="100%" stopColor="#1e3a8a" />
+            <stop offset="0%" stopColor="#24324f" />
+            <stop offset="100%" stopColor="#0a1224" />
+          </radialGradient>
+          <radialGradient id="rm-glass" cx="50%" cy="30%" r="75%">
+            <stop offset="0%" stopColor="#1b2740" />
+            <stop offset="100%" stopColor="#0a1122" />
           </radialGradient>
         </defs>
 
@@ -430,8 +454,8 @@ export default function ResearchMap() {
           const color = A.group === 'core' ? COLORS[B.group] : COLORS[A.group]
           return (
             <g key={a + b} style={{ opacity: lit ? 1 : 0.07, transition: 'opacity .25s' }}>
-              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeOpacity={0.2} strokeWidth={1.6} />
-              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeOpacity={0.75} strokeWidth={1.4} className="rm-flow" />
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeOpacity={0.22} strokeWidth={1} />
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeOpacity={0.7} strokeWidth={1.2} strokeLinecap="round" className="rm-flow" />
             </g>
           )
         })}
@@ -439,12 +463,12 @@ export default function ResearchMap() {
         {/* electron-orbit rings around the core */}
         <g style={{ opacity: !neighbors || neighbors.has('core') ? 1 : 0.15, transition: 'opacity .25s' }}>
           {[
-            { rx: orbit + (mobile ? 12 : 22), ry: orbit * 0.5, rot: -22, c: '#22d3ee', dur: '7s' },
-            { rx: orbit + (mobile ? 12 : 22), ry: orbit * 0.5, rot: 22, c: '#818cf8', dur: '9s' },
+            { rx: orbit + (mobile ? 12 : 22), ry: orbit * 0.5, rot: -22, c: '#e7d3a1', dur: '9s' },
+            { rx: orbit + (mobile ? 12 : 22), ry: orbit * 0.5, rot: 22, c: '#cfd6e2', dur: '12s' },
           ].map((o, i) => (
             <g key={i} transform={`rotate(${o.rot} ${cx} ${cy})`}>
-              <ellipse cx={cx} cy={cy} rx={o.rx} ry={o.ry} fill="none" stroke={o.c} strokeOpacity={0.55} strokeWidth={1.4} />
-              <circle r={mobile ? 3 : 4.5} fill={o.c} filter="url(#rm-glow)">
+              <ellipse cx={cx} cy={cy} rx={o.rx} ry={o.ry} fill="none" stroke={o.c} strokeOpacity={0.35} strokeWidth={0.9} />
+              <circle r={mobile ? 2.2 : 3.2} fill={o.c} filter="url(#rm-glow)">
                 <animateMotion
                   dur={o.dur}
                   repeatCount="indefinite"
@@ -477,16 +501,22 @@ export default function ResearchMap() {
               onClick={() => open(n)}
               style={{ cursor: n.area ? 'pointer' : 'default', opacity: lit ? 1 : 0.16, transition: 'opacity .25s' }}
             >
-              <circle cx={x} cy={y} r={r + (mobile ? 5 : 8)} fill={c} className="rm-pulse" />
-              <circle cx={x} cy={y} r={r} fill="#04194a" />
+              <circle cx={x} cy={y} r={r + (mobile ? 4 : 7)} fill="none" stroke={c} strokeOpacity={isCore ? 0.45 : 0.18} strokeWidth={0.8} />
               <circle
                 cx={x}
                 cy={y}
                 r={r}
-                fill={isCore ? 'url(#rm-core)' : `${c}22`}
+                fill={isCore ? 'url(#rm-core)' : 'url(#rm-glass)'}
                 stroke={c}
-                strokeWidth={n.tier === 2 ? 1.6 : 2.2}
-                filter="url(#rm-glow)"
+                strokeOpacity={0.85}
+                strokeWidth={isCore ? 1.6 : n.tier === 1 ? 1.3 : 1}
+              />
+              <path
+                d={`M ${x - r * 0.62} ${y - r * 0.55} A ${r * 0.85} ${r * 0.85} 0 0 1 ${x + r * 0.62} ${y - r * 0.55}`}
+                fill="none"
+                stroke="#fff"
+                strokeOpacity={0.12}
+                strokeWidth={1}
               />
               <g transform={`translate(${x} ${iconY}) scale(${iconScale})`}>
                 <Icon name={n.icon} group={n.group} />
@@ -497,20 +527,20 @@ export default function ResearchMap() {
                   x={x}
                   y={labelY + i * lineH}
                   textAnchor="middle"
-                  fill="#fff"
-                  fontSize={isCore ? fs - 4 : fs}
-                  fontWeight={n.tier <= 1 ? 800 : 700}
-                  letterSpacing={isCore ? 1.5 : 0}
-                  style={{ paintOrder: 'stroke', stroke: 'rgba(2,15,51,.75)', strokeWidth: isCore ? 0 : mobile ? 3 : 4 }}
+                  fill={isCore ? '#e7d3a1' : n.tier === 1 ? '#f1f5f9' : '#cbd5e1'}
+                  fontSize={isCore ? fs - 6 : n.tier === 1 ? fs - 3 : fs - 1}
+                  fontWeight={isCore ? 600 : n.tier === 1 ? 600 : 500}
+                  letterSpacing={isCore ? 3 : n.tier === 1 ? 2.2 : 0.2}
+                  style={{ paintOrder: 'stroke', stroke: 'rgba(5,11,26,.85)', strokeWidth: isCore ? 0 : mobile ? 3 : 4 }}
                 >
-                  {isCore ? (i === 0 ? 'DEEP LAB' : '') : line}
+                  {isCore ? (i === 0 ? 'DEEP LAB' : '') : n.tier === 1 ? line.toUpperCase() : line}
                 </text>
               ))}
             </g>
           )
         })}
       </svg>
-      <p className="relative text-center text-[12px] text-blue-200/70 pb-4 -mt-1">
+      <p className="relative text-center text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.18em] uppercase text-slate-400/70 pb-5 -mt-1">
         {mobile ? 'Tap a topic to explore' : 'Hover to trace connections · click a topic to explore'}
       </p>
     </div>
