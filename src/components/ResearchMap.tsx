@@ -394,23 +394,19 @@ export default function ResearchMap() {
       className="relative rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10"
       style={{
         background:
-          'radial-gradient(ellipse 70% 55% at 50% 62%, rgba(30,64,140,.55) 0%, rgba(8,20,48,0) 70%), linear-gradient(180deg, #2a2f3a 0%, #151a26 22%, #081226 55%, #050b1a 100%)',
+          'radial-gradient(ellipse 75% 60% at 50% 60%, rgba(56,120,220,.55) 0%, rgba(20,60,140,0) 72%), linear-gradient(180deg, #3b4252 0%, #26324a 20%, #0f2a62 55%, #0a2150 100%)',
       }}
     >
       <div
-        className="absolute inset-0 opacity-[.18] pointer-events-none"
+        className="absolute inset-0 opacity-[.25] pointer-events-none"
         style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.5) 1px, transparent 1px)', backgroundSize: '28px 28px' }}
       />
       {/* top sheen */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/60 to-transparent pointer-events-none" />
       {/* header */}
       <div className="relative text-center px-6 pt-7 md:pt-12 pb-1 md:pb-2">
-        <p className="text-[9.5px] md:text-[11px] font-semibold tracking-[0.28em] md:tracking-[0.42em] uppercase text-[#d9c08a]">
-          <span className="md:hidden">Process · Thick Electrode</span>
-          <span className="hidden md:inline">Process · Thick Electrode · Next-Generation Batteries</span>
-        </p>
         <h3
-          className="mt-3 md:mt-4 text-[19px] md:text-[38px] font-light leading-tight tracking-[-0.01em] bg-clip-text text-transparent"
+          className="text-[19px] md:text-[38px] font-light leading-tight tracking-[-0.01em] bg-clip-text text-transparent"
           style={{ backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #cfd6e2 55%, #8e99ad 100%)' }}
         >
           Engineering the process
@@ -436,12 +432,12 @@ export default function ResearchMap() {
             </feMerge>
           </filter>
           <radialGradient id="rm-core" cx="50%" cy="35%" r="65%">
-            <stop offset="0%" stopColor="#24324f" />
-            <stop offset="100%" stopColor="#0a1224" />
+            <stop offset="0%" stopColor="#3a5a9a" />
+            <stop offset="100%" stopColor="#13285a" />
           </radialGradient>
           <radialGradient id="rm-glass" cx="50%" cy="30%" r="75%">
-            <stop offset="0%" stopColor="#1b2740" />
-            <stop offset="100%" stopColor="#0a1122" />
+            <stop offset="0%" stopColor="#2c4277" />
+            <stop offset="100%" stopColor="#14275a" />
           </radialGradient>
         </defs>
 
@@ -454,7 +450,7 @@ export default function ResearchMap() {
           const color = A.group === 'core' ? COLORS[B.group] : COLORS[A.group]
           return (
             <g key={a + b} style={{ opacity: lit ? 1 : 0.07, transition: 'opacity .25s' }}>
-              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeOpacity={0.22} strokeWidth={1} />
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeOpacity={0.3} strokeWidth={1} />
               <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeOpacity={0.7} strokeWidth={1.2} strokeLinecap="round" className="rm-flow" />
             </g>
           )
@@ -531,7 +527,7 @@ export default function ResearchMap() {
                   fontSize={isCore ? fs - 6 : n.tier === 1 ? fs - 3 : fs - 1}
                   fontWeight={isCore ? 600 : n.tier === 1 ? 600 : 500}
                   letterSpacing={isCore ? 3 : n.tier === 1 ? 2.2 : 0.2}
-                  style={{ paintOrder: 'stroke', stroke: 'rgba(5,11,26,.85)', strokeWidth: isCore ? 0 : mobile ? 3 : 4 }}
+                  style={{ paintOrder: 'stroke', stroke: 'rgba(10,33,80,.85)', strokeWidth: isCore ? 0 : mobile ? 3 : 4 }}
                 >
                   {isCore ? (i === 0 ? 'DEEP LAB' : '') : n.tier === 1 ? line.toUpperCase() : line}
                 </text>
@@ -540,7 +536,7 @@ export default function ResearchMap() {
           )
         })}
       </svg>
-      <p className="relative text-center text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.18em] uppercase text-slate-400/70 pb-5 -mt-1">
+      <p className="relative text-center text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.18em] uppercase text-blue-100/60 pb-5 -mt-1">
         {mobile ? 'Tap a topic to explore' : 'Hover to trace connections · click a topic to explore'}
       </p>
     </div>
