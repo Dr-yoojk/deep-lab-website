@@ -12,6 +12,7 @@ type Group = 'core' | 'wet' | 'dry' | 'digital' | 'safety' | 'next'
 interface MapNode {
   id: string
   label: string[]
+  short?: string // one-line name used on mobile
   sub?: string
   group: Group
   tier: 0 | 1 | 2
@@ -210,31 +211,31 @@ function Icon({ name, c }: { name: IconName; c: string }) {
 // ── Graph data ──────────────────────────────────────────────────────────────
 
 const NODES: MapNode[] = [
-  { id: 'core', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [600, 372], mob: [200, 400] },
+  { id: 'core', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [600, 372], mob: [200, 248] },
 
-  { id: 'wet', label: ['Wet Process'], group: 'wet', tier: 1, icon: 'drop', desk: [345, 372], mob: [88, 272], area: 'thick-slurry' },
-  { id: 'dry', label: ['Dry Process'], group: 'dry', tier: 1, icon: 'roller', desk: [855, 372], mob: [312, 272], area: 'dry-electrode' },
-  { id: 'dt', label: ['Digital Twin'], group: 'digital', tier: 1, icon: 'cube', desk: [600, 92], mob: [200, 62], area: 'geodict' },
+  { id: 'wet', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [345, 372], mob: [112, 248], area: 'thick-slurry' },
+  { id: 'dry', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [855, 372], mob: [288, 248], area: 'dry-electrode' },
+  { id: 'dt', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [600, 92], mob: [200, 44], area: 'geodict' },
 
   // Wet axis
-  { id: 'cond', label: ['Conductive', 'Additives'], sub: 'SWCNT · GMS', group: 'wet', tier: 2, icon: 'tube', desk: [125, 205], mob: [62, 520], area: 'conductive-additives' },
-  { id: 'slurry', label: ['High-Solids', 'Slurry'], sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [62, 640], area: 'thick-slurry' },
-  { id: 'binder', label: ['Fluorine-Free', 'Binder'], sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [62, 760], area: 'fluorine-free' },
-  { id: 'cbd', label: ['CBD', 'Homogeneity'], sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [62, 880], area: 'conductive-additives' },
+  { id: 'cond', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'SWCNT · GMS', group: 'wet', tier: 2, icon: 'tube', desk: [125, 205], mob: [40, 150], area: 'conductive-additives' },
+  { id: 'slurry', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [34, 248], area: 'thick-slurry' },
+  { id: 'binder', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
+  { id: 'cbd', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [98, 410], area: 'conductive-additives' },
 
   // Dry axis
-  { id: 'abc', label: ['ABC', 'Composite'], sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1075, 205], mob: [338, 520], area: 'dry-electrode' },
-  { id: 'ptfe', label: ['PTFE', 'Fibrillation'], sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1108, 382], mob: [338, 640], area: 'dry-electrode' },
-  { id: 'anode', label: ['Dry Anode'], sub: 'Double layer', group: 'dry', tier: 2, icon: 'bilayer', desk: [1070, 560], mob: [338, 760], area: 'dry-electrode' },
-  { id: 'fkm', label: ['FKM', 'Additive'], sub: 'LFP dry electrode', group: 'dry', tier: 2, icon: 'coat', desk: [885, 640], mob: [338, 880], area: 'dry-electrode' },
+  { id: 'abc', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1075, 205], mob: [360, 150], area: 'dry-electrode' },
+  { id: 'ptfe', label: ['PTFE', 'Fibrillation'], short: 'PTFE', sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1108, 382], mob: [366, 248], area: 'dry-electrode' },
+  { id: 'anode', label: ['Dry Anode'], short: 'Dry Anode', sub: 'Double layer', group: 'dry', tier: 2, icon: 'bilayer', desk: [1070, 560], mob: [360, 346], area: 'dry-electrode' },
+  { id: 'fkm', label: ['FKM', 'Additive'], short: 'FKM', sub: 'LFP dry electrode', group: 'dry', tier: 2, icon: 'coat', desk: [885, 640], mob: [302, 410], area: 'dry-electrode' },
 
   // Digital twin
-  { id: 'geodict', label: ['GeoDict'], sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [400, 172], mob: [62, 150], area: 'geodict' },
-  { id: 'edem', label: ['EDEM'], sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [800, 172], mob: [338, 150], area: 'geodict' },
+  { id: 'geodict', label: ['GeoDict'], short: 'GeoDict', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [400, 172], mob: [88, 98], area: 'geodict' },
+  { id: 'edem', label: ['EDEM'], short: 'EDEM', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [800, 172], mob: [312, 98], area: 'geodict' },
 
   // Core branches
-  { id: 'safe', label: ['PTC Primer', 'Foil'], sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [705, 625], mob: [200, 770], area: 'non-flammable' },
-  { id: 'next', label: ['Next-Gen'], sub: 'Li–S · Na-ion', group: 'next', tier: 2, icon: 'ring', desk: [500, 625], mob: [200, 600] },
+  { id: 'safe', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [705, 625], mob: [250, 462], area: 'non-flammable' },
+  { id: 'next', label: ['Next-Gen'], short: 'Next-Gen', sub: 'Li–S · Na-ion', group: 'next', tier: 2, icon: 'ring', desk: [500, 625], mob: [150, 462] },
 ]
 
 const EDGES: [string, string][] = [
@@ -246,7 +247,7 @@ const EDGES: [string, string][] = [
 ]
 
 const RADIUS = { 0: 58, 1: 44, 2: 31 } as const
-const MOB_RADIUS = { 0: 46, 1: 36, 2: 27 } as const
+const MOB_RADIUS = { 0: 30, 1: 23, 2: 15 } as const
 
 function useIsMobile() {
   const query = '(max-width: 639px)'
@@ -268,7 +269,7 @@ export default function ResearchMap() {
   const pos = (n: MapNode) => (mobile ? n.mob : n.desk)
   const byId = useMemo(() => Object.fromEntries(NODES.map((n) => [n.id, n])), [])
   const R = mobile ? MOB_RADIUS : RADIUS
-  const vb = mobile ? '0 0 400 960' : '0 0 1200 740'
+  const vb = mobile ? '0 0 400 500' : '0 0 1200 740'
 
   const neighbors = useMemo(() => {
     if (!hover) return null
@@ -282,7 +283,7 @@ export default function ResearchMap() {
 
   const open = (n: MapNode) => n.area && navigate(`/research/areas?area=${n.area}`)
   const [cx, cy] = pos(byId.core)
-  const orbit = R[0] + (mobile ? 16 : 20)
+  const orbit = R[0] + (mobile ? 9 : 20)
 
   return (
     <div
@@ -342,13 +343,13 @@ export default function ResearchMap() {
         {/* shared themes orbiting the core */}
         <g style={{ opacity: !neighbors || neighbors.has('core') ? 1 : 0.15, transition: 'opacity .25s' }}>
           <circle cx={cx} cy={cy} r={orbit} fill="none" stroke="#67e8f9" strokeOpacity={0.25} strokeDasharray="2 5" />
-          <g className="rm-orbit">
+          {!mobile && <g className="rm-orbit">
             <text fontSize={mobile ? 9.5 : 11} fontWeight={700} letterSpacing={1} fill="#a5f3fc" dy={mobile ? 3 : 4}>
               <textPath href="#rm-orbit-path" textLength={2 * Math.PI * orbit - 6} lengthAdjust="spacing">
                 PROCESS · THICK ELECTRODE · PROCESS · THICK ELECTRODE ·
               </textPath>
             </text>
-          </g>
+          </g>}
         </g>
 
         {/* nodes */}
@@ -357,12 +358,13 @@ export default function ResearchMap() {
           const r = R[n.tier]
           const c = COLORS[n.group]
           const lit = !neighbors || neighbors.has(n.id)
-          const fs = mobile ? (n.tier === 0 ? 16 : n.tier === 1 ? 14 : 12.5) : n.tier === 0 ? 22 : n.tier === 1 ? 17 : 14.5
+          const fs = mobile ? (n.tier === 0 ? 11 : n.tier === 1 ? 12.5 : 11) : n.tier === 0 ? 22 : n.tier === 1 ? 17 : 14.5
           const lineH = fs * 1.15
-          const iconScale = n.tier === 0 ? (mobile ? 1.1 : 1.35) : n.tier === 1 ? (mobile ? 1.15 : 1.35) : mobile ? 0.95 : 1.05
+          const iconScale = n.tier === 0 ? (mobile ? 0.8 : 1.35) : n.tier === 1 ? (mobile ? 0.8 : 1.35) : mobile ? 0.55 : 1.05
           const isCore = n.tier === 0
-          const labelY = isCore ? y + 30 : y + r + fs + (n.tier === 1 ? 8 : 4)
-          const iconY = isCore ? y - 12 : y
+          const labelY = isCore ? y + (mobile ? 17 : 30) : y + r + fs + (mobile ? 2 : n.tier === 1 ? 8 : 4)
+          const iconY = isCore ? y - (mobile ? 7 : 12) : y
+          const lines = mobile && !isCore ? [n.short ?? n.label.join(' ')] : n.label
           return (
             <g
               key={n.id}
@@ -371,7 +373,7 @@ export default function ResearchMap() {
               onClick={() => open(n)}
               style={{ cursor: n.area ? 'pointer' : 'default', opacity: lit ? 1 : 0.16, transition: 'opacity .25s' }}
             >
-              <circle cx={x} cy={y} r={r + 8} fill={c} className="rm-pulse" />
+              <circle cx={x} cy={y} r={r + (mobile ? 5 : 8)} fill={c} className="rm-pulse" />
               <circle cx={x} cy={y} r={r} fill="#04194a" />
               <circle
                 cx={x}
@@ -385,7 +387,7 @@ export default function ResearchMap() {
               <g transform={`translate(${x} ${iconY}) scale(${iconScale})`}>
                 <Icon name={n.icon} c={c} />
               </g>
-              {n.label.map((line, i) => (
+              {lines.map((line, i) => (
                 <text
                   key={i}
                   x={x}
@@ -395,12 +397,12 @@ export default function ResearchMap() {
                   fontSize={isCore ? fs - 4 : fs}
                   fontWeight={n.tier <= 1 ? 800 : 700}
                   letterSpacing={isCore ? 1.5 : 0}
-                  style={{ paintOrder: 'stroke', stroke: 'rgba(2,15,51,.75)', strokeWidth: isCore ? 0 : 4 }}
+                  style={{ paintOrder: 'stroke', stroke: 'rgba(2,15,51,.75)', strokeWidth: isCore ? 0 : mobile ? 3 : 4 }}
                 >
                   {isCore ? (i === 0 ? 'DEEP LAB' : '') : line}
                 </text>
               ))}
-              {n.sub && (
+              {n.sub && !mobile && (
                 <text
                   x={x}
                   y={labelY + n.label.length * lineH + 1}
@@ -418,7 +420,7 @@ export default function ResearchMap() {
         })}
       </svg>
       <p className="relative text-center text-[12px] text-blue-200/70 pb-4 -mt-1">
-        {mobile ? 'Tap a topic to explore' : 'Hover to trace connections · click a topic to explore'}
+        {mobile ? 'Core: Process · Thick Electrode  ·  Tap a topic' : 'Hover to trace connections · click a topic to explore'}
       </p>
     </div>
   )
