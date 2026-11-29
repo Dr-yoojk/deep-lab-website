@@ -23,7 +23,7 @@ import awardsDasolKwonCeremony from '../imports/awards-dasol-kwon-ceremony.jpg'
 import awardsDasolKwonList from '../imports/awards-dasol-kwon-list.png'
 import awardsKsiec2026DasolTalk from '../imports/awards-ksiec-2026-dasol-talk.jpg'
 import awardsKsiec2026DasolCertificate from '../imports/awards-ksiec-2026-dasol-certificate.jpg'
-import researchCntNetworks from '../imports/research-cnt-networks.jpg'
+import researchConductiveAdditives from '../imports/research-conductive-additives.jpg'
 import researchFluorineFree from '../imports/research-fluorine-free.jpg'
 import researchNonFlammable from '../imports/research-non-flammable.jpg'
 import researchWetSlurryProcess from '../imports/research-wet-slurry-process.jpg'
@@ -259,7 +259,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       "CNT dispersion & dispersant–binder design",
       "Hybrid additives for electron & ion transport",
     ],
-    image: researchCntNetworks,
+    image: researchConductiveAdditives,
     color: '#003087',
   },
   {
