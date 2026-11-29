@@ -111,7 +111,7 @@ const ALUMNI_GRAD_POSTDOC: Member[] = [
   { nameKo: '이진이', nameEn: 'Jiny Lee', role: 'M.S. Graduate' },
   { nameKo: '정예지', nameEn: 'Yea-Ji Jeong', role: 'M.S. Graduate', photo: jeongYejiPhoto, research: 'Cathode Dispersant / Binder', job: 'LG Energy Solution' },
   { nameKo: '전원용', nameEn: 'Won-Yong Jeon', role: 'M.S. Graduate', photo: jeonWonyongPhoto, research: 'Cathode Conductive Additive / High-Solids Slurry', job: 'LG Energy Solution' },
-  { nameKo: '김한민', nameEn: 'Han-Min Kim', role: 'M.S. Graduate', photo: kimHanminPhoto, research: 'Composites / Dry Process', job: 'Solvay, Scienceco' },
+  { nameKo: '김한민', nameEn: 'Han-Min Kim', role: 'M.S. Graduate', photo: kimHanminPhoto, research: 'Composites / Dry Process', job: 'Solvay, Syensqo' },
   { nameKo: '유병일', nameEn: 'Byeong-Il Yoo', role: 'M.S. Graduate', photo: yooByeongilPhoto, research: 'Anode Conductive Additive / Binder', job: 'Samsung SDI' },
 ]
 

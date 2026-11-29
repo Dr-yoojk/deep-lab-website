@@ -6,6 +6,7 @@ import { PI_SUMMARY, CURRENT_MEMBER_COUNT } from './Team'
 import { getFeaturedImage } from '../utils/featuredImages'
 import Authors from '../components/Authors'
 import HeroPattern from '../components/HeroPattern'
+import ResearchMap from '../components/ResearchMap'
 import heroSlide1Electrode from '../imports/hero-slide-1-electrode.jpg'
 import heroSlide2DigitalTwin from '../imports/hero-slide-2-digital-twin.jpg'
 import heroSlide3JoinUs from '../imports/hero-slide-3-join-us.jpg'
@@ -251,39 +252,8 @@ function WelcomeSection() {
           DEEP Laboratory at KIST engineers thick electrodes
           <br className="hidden sm:block" /> for next-generation lithium-ion batteries.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto text-left mb-10">
-          {[
-            {
-              label: 'Process',
-              text: 'Dry (solvent-free) and wet (slurry-based) electrode processing for high-loading LFP and NCM cathodes.',
-              tags: ['Dry', 'Wet', 'LFP', 'NCM', 'Thick Electrode'],
-            },
-            {
-              label: 'Materials',
-              text: 'The full electrode stack — conductive additives, binders, dispersants and current collectors.',
-              tags: ['CNT', 'Porous Carbon', 'F-free Binder', 'Primer Foil'],
-            },
-            {
-              label: 'Digital Twin',
-              text: 'GeoDict and EDEM simulation with Design of Experiments to link microstructure to performance.',
-              tags: ['GeoDict', 'EDEM', 'DoE', 'Microstructure'],
-            },
-          ].map((b) => (
-            <div key={b.label} className="rounded-xl border border-gray-100 bg-[#f8fafc] px-6 py-5 flex flex-col border-t-[3px] border-t-[#06b6d4]">
-              <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-2">{b.label}</p>
-              <p className="text-[14.5px] text-gray-600 leading-relaxed mb-4 flex-1">{b.text}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {b.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#ecfeff] text-[#0e7490] border border-[#a5f3fc]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="max-w-5xl mx-auto mb-10">
+          <ResearchMap />
         </div>
         <p className="text-gray-500 max-w-2xl mx-auto leading-relaxed mb-10">
           Our mission is to bridge fundamental science and scalable industrial manufacturing.
