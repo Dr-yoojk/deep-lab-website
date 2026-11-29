@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { createPortal } from 'react-dom'
 
 // Research-topic relationship map (Obsidian-graph style).
 // DEEP Lab sits at the centre, wrapped by the two themes every project shares
@@ -14,6 +15,8 @@ interface MapNode {
   label: string[]
   short?: string // one-line name used on mobile
   desc?: string // hover tooltip (desktop)
+  fig?: string // public/figs/<fig>.webp shown in the detail panel
+  figSrc?: string
   sub?: string
   group: Group
   tier: 0 | 1 | 2
@@ -323,28 +326,28 @@ function Icon({ name, group }: { name: IconName; group: string }) {
 const NODES: MapNode[] = [
   { id: 'core', desc: 'Process engineering for high-loading, next-generation battery electrodes.', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [600, 372], mob: [200, 248] },
 
-  { id: 'wet', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [345, 372], mob: [112, 248], area: 'thick-slurry' },
-  { id: 'dry', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [855, 372], mob: [288, 248], area: 'dry-electrode' },
-  { id: 'dt', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [600, 92], mob: [200, 44], area: 'geodict' },
+  { id: 'wet', fig: 'wet', figSrc: 'DEEP Lab · KCerS 2026', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [345, 372], mob: [112, 248], area: 'thick-slurry' },
+  { id: 'dry', fig: 'dry', figSrc: 'DEEP Lab · KCerS 2026', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [855, 372], mob: [288, 248], area: 'dry-electrode' },
+  { id: 'dt', fig: 'geodict', figSrc: 'DEEP Lab · KCerS 2026', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [600, 92], mob: [200, 44], area: 'geodict' },
 
   // Wet axis
-  { id: 'cond', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [125, 205], mob: [40, 150], area: 'conductive-additives' },
-  { id: 'slurry', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [34, 248], area: 'thick-slurry' },
-  { id: 'binder', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
-  { id: 'cbd', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [98, 410], area: 'conductive-additives' },
+  { id: 'cond', fig: 'cond', figSrc: 'DEEP Lab · KCerS 2026', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [125, 205], mob: [40, 150], area: 'conductive-additives' },
+  { id: 'slurry', fig: 'slurry', figSrc: 'Carbon Energy, 2025', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [34, 248], area: 'thick-slurry' },
+  { id: 'binder', fig: 'binder', figSrc: 'DEEP Lab · KCerS 2026', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
+  { id: 'cbd', fig: 'cbd', figSrc: 'Advanced Science, 2026', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [98, 410], area: 'conductive-additives' },
 
   // Dry axis
-  { id: 'abc', desc: 'Spray-dried active material–binder–CNT composites for scalable dry processing.', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1075, 205], mob: [360, 150], area: 'dry-electrode' },
-  { id: 'ptfe', desc: 'Rheology-guided quantification of PTFE fibrillation, from dough to electrode.', label: ['PTFE', 'Fibrillation'], short: 'PTFE', sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1108, 382], mob: [366, 248], area: 'dry-electrode' },
-  { id: 'anode', desc: 'Double-layer dry anodes that improve Li⁺ transport for fast charging.', label: ['Dry Anode'], short: 'Dry Anode', sub: 'Double layer', group: 'dry', tier: 2, icon: 'bilayer', desk: [1070, 560], mob: [360, 346], area: 'dry-electrode' },
+  { id: 'abc', fig: 'abc', figSrc: 'DEEP Lab · Dry Electrode 2026', desc: 'Spray-dried active material–binder–CNT composites for scalable dry processing.', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1075, 205], mob: [360, 150], area: 'dry-electrode' },
+  { id: 'ptfe', fig: 'ptfe', figSrc: 'DEEP Lab · KCerS 2026', desc: 'Rheology-guided quantification of PTFE fibrillation, from dough to electrode.', label: ['PTFE', 'Fibrillation'], short: 'PTFE', sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1108, 382], mob: [366, 248], area: 'dry-electrode' },
+  { id: 'anode', fig: 'anode', figSrc: 'DEEP Lab · Dry Electrode 2026', desc: 'Double-layer dry anodes that improve Li⁺ transport for fast charging.', label: ['Dry Anode'], short: 'Dry Anode', sub: 'Double layer', group: 'dry', tier: 2, icon: 'bilayer', desk: [1070, 560], mob: [360, 346], area: 'dry-electrode' },
   { id: 'fkm', desc: 'FKM additive layer that improves adhesion and stability of LFP dry electrodes.', label: ['FKM', 'Additive'], short: 'FKM', sub: 'LFP dry electrode', group: 'dry', tier: 2, icon: 'coat', desk: [885, 640], mob: [302, 410], area: 'dry-electrode' },
 
   // Digital twin
-  { id: 'geodict', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['GeoDict'], short: 'GeoDict', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [400, 172], mob: [88, 98], area: 'geodict' },
+  { id: 'geodict', fig: 'geodict', figSrc: 'DEEP Lab · KCerS 2026', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['GeoDict'], short: 'GeoDict', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [400, 172], mob: [88, 98], area: 'geodict' },
   { id: 'edem', desc: 'Particle-scale DEM simulation of mixing, kneading and calendering.', label: ['EDEM'], short: 'EDEM', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [800, 172], mob: [312, 98], area: 'geodict' },
 
   // Core branches
-  { id: 'safe', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [705, 625], mob: [250, 462], area: 'non-flammable' },
+  { id: 'safe', fig: 'safe', figSrc: 'DEEP Lab · Dry Electrode 2026', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [705, 625], mob: [250, 462], area: 'non-flammable' },
   { id: 'next', desc: 'Electrode processing for beyond Li-ion: Li–S and Na-ion batteries.', label: ['Next-Gen'], short: 'Next-Gen', sub: 'Li–S · Na-ion', group: 'next', tier: 2, icon: 'ring', desk: [500, 625], mob: [150, 462] },
 ]
 
@@ -375,6 +378,7 @@ export default function ResearchMap() {
   const mobile = useIsMobile()
   const navigate = useNavigate()
   const [hover, setHover] = useState<string | null>(null)
+  const [active, setActive] = useState<string | null>(null)
 
   const pos = (n: MapNode) => (mobile ? n.mob : n.desk)
   const byId = useMemo(() => Object.fromEntries(NODES.map((n) => [n.id, n])), [])
@@ -391,7 +395,14 @@ export default function ResearchMap() {
     return s
   }, [hover])
 
-  const open = (n: MapNode) => n.area && navigate(`/research/areas?area=${n.area}`)
+  const open = (n: MapNode) => setActive(n.id)
+  const goArea = (n: MapNode) => n.area && navigate(`/research/areas?area=${n.area}`)
+  useEffect(() => {
+    if (!active) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setActive(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [active])
   const [cx, cy] = pos(byId.core)
   const orbit = R[0] + (mobile ? 8 : 18)
 
@@ -502,7 +513,7 @@ export default function ResearchMap() {
               onMouseEnter={() => setHover(n.id)}
               onMouseLeave={() => setHover(null)}
               onClick={() => open(n)}
-              style={{ cursor: n.area ? 'pointer' : 'default', opacity: lit ? 1 : 0.16, transition: 'opacity .25s' }}
+              style={{ cursor: 'pointer', opacity: lit ? 1 : 0.16, transition: 'opacity .25s' }}
             >
               <circle cx={x} cy={y} r={r + (mobile ? 4 : 7)} fill="none" stroke={c} strokeOpacity={isCore ? 0.45 : 0.18} strokeWidth={0.8} />
               <circle
@@ -558,14 +569,74 @@ export default function ResearchMap() {
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/70 to-transparent" />
             <p className="text-[12.5px] font-semibold text-white mb-1">{n.label.join(' ')}</p>
             <p className="text-[11.5px] leading-relaxed text-slate-300">{n.desc}</p>
-            {n.area && <p className="mt-1.5 text-[10.5px] tracking-wide text-[#d9c08a]">Click to explore →</p>}
+            <p className="mt-1.5 text-[10.5px] tracking-wide text-[#d9c08a]">Click for details →</p>
           </div>
         )
       })()}
       </div>
       <p className="relative text-center text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.18em] uppercase text-blue-100/60 pb-5 -mt-1">
-        {mobile ? 'Tap a topic to explore' : 'Hover to trace connections · click a topic to explore'}
+        {mobile ? 'Tap a topic for details' : 'Hover to trace connections · click a topic for details'}
       </p>
+      {active && (() => {
+        const n = byId[active]
+        return createPortal(
+          <div
+            className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-[#020817]/70 backdrop-blur-sm p-0 sm:p-6"
+            onClick={() => setActive(null)}
+          >
+            <div
+              className="relative w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-white/10 bg-gradient-to-b from-[#1e2a44] to-[#0b1a3d] text-left shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-label={n.label.join(' ')}
+            >
+              <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/80 to-transparent" />
+              <button
+                onClick={() => setActive(null)}
+                className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white/80 hover:bg-white/20"
+                aria-label="Close"
+              >
+                ✕
+              </button>
+              <div className="px-5 sm:px-8 pt-6 sm:pt-8 pb-4">
+                <p className="text-[10.5px] font-semibold tracking-[0.3em] uppercase text-[#d9c08a] mb-2">Research Topic</p>
+                <h4 className="text-xl sm:text-2xl font-semibold text-white pr-10">{n.label.join(' ')}</h4>
+                {n.desc && <p className="mt-2 text-[14px] sm:text-[15px] leading-relaxed text-slate-300">{n.desc}</p>}
+              </div>
+              {n.fig && (
+                <figure className="px-3 sm:px-8">
+                  <div className="overflow-hidden rounded-xl bg-white">
+                    <img
+                      src={`${import.meta.env.BASE_URL}figs/${n.fig}.webp`}
+                      alt={`${n.label.join(' ')} figure`}
+                      className="w-full h-auto block"
+                      loading="lazy"
+                    />
+                  </div>
+                  {n.figSrc && <figcaption className="mt-2 text-[11px] text-slate-400">Source: {n.figSrc}</figcaption>}
+                </figure>
+              )}
+              <div className="px-5 sm:px-8 py-5 sm:py-6 flex flex-wrap gap-3">
+                {n.area && (
+                  <button
+                    onClick={() => goArea(n)}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#e7d3a1] px-5 py-2.5 text-sm font-semibold text-[#0b1a3d] hover:bg-[#f1e2bb]"
+                  >
+                    View research area →
+                  </button>
+                )}
+                <button
+                  onClick={() => setActive(null)}
+                  className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )
+      })()}
     </div>
   )
 }
