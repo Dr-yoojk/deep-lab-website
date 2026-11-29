@@ -18,18 +18,18 @@ function PageHeader() {
       <div className="relative z-10 max-w-screen-xl mx-auto px-6 lg:px-10">
         <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-300 mb-3">DEEP Laboratory</p>
         <h1 className="text-[28px] md:text-4xl font-bold text-white mb-4">Research Areas</h1>
-        <p className="text-blue-200 max-w-2xl leading-relaxed mb-8">
+        <p className="text-blue-200 max-w-2xl leading-relaxed mb-5 md:mb-8 text-[15px] md:text-base">
           Our interdisciplinary research spans electrode fabrication, computational modeling, and materials
           characterization — united by the mission of advancing sustainable, high-performance energy storage.
         </p>
 
         {/* Jump navigation */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex md:flex-wrap gap-2 overflow-x-auto md:overflow-visible -mx-6 px-6 md:mx-0 md:px-0 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {RESEARCH_AREAS.map((area) => (
             <button
               key={area.id}
               onClick={() => scrollToArea(area.id)}
-              className="px-4 py-1.5 rounded text-sm font-medium bg-white/10 text-white/90 border border-white/20 hover:bg-white/20 hover:border-white/30 transition-all duration-150"
+              className="shrink-0 whitespace-nowrap px-3 md:px-4 py-1.5 rounded text-[13px] md:text-sm font-medium bg-white/10 text-white/90 border border-white/20 hover:bg-white/20 hover:border-white/30 transition-all duration-150"
             >
               {area.navLabel}
             </button>
@@ -61,24 +61,24 @@ function ResearchAreaBlock({ area }: { area: (typeof RESEARCH_AREAS)[0] }) {
         </div>
 
         {/* Text */}
-        <div className="bg-white p-8 flex flex-col flex-1">
+        <div className="bg-white p-5 md:p-8 flex flex-col flex-1">
           <div
-            className="inline-block text-xs font-bold tracking-widest uppercase px-3 py-1 rounded mb-5 self-start"
+            className="inline-block text-[10.5px] md:text-xs font-bold tracking-widest uppercase px-3 py-1 rounded mb-3 md:mb-5 self-start"
             style={{ backgroundColor: `${area.color}12`, color: area.color }}
           >
             {area.subtitle}
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ color: area.color }}>
+          <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-2.5 md:mb-4" style={{ color: area.color }}>
             {area.title}
           </h2>
-          <div className="space-y-3 mb-6">
+          <div className="space-y-3 mb-4 md:mb-6">
             {area.description.map((paragraph, i) => (
-              <p key={i} className="text-gray-600 leading-relaxed text-[15px]">{paragraph}</p>
+              <p key={i} className="text-gray-600 leading-relaxed text-[14px] md:text-[15px]">{paragraph}</p>
             ))}
           </div>
-          <ul className="space-y-2.5 mt-auto">
+          <ul className="space-y-1.5 md:space-y-2.5 mt-auto">
             {area.details.map((detail) => (
-              <li key={detail} className="flex items-start gap-3 text-sm text-gray-600">
+              <li key={detail} className="flex items-start gap-3 text-[13px] md:text-sm text-gray-600">
                 <span
                   className="mt-1.5 w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center"
                   style={{ backgroundColor: `${area.color}18` }}
@@ -112,7 +112,7 @@ export default function Research() {
       <PageHeader />
       <section className="py-12 md:py-20 bg-white">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-8">
             {RESEARCH_AREAS.map((area) => (
               <ResearchAreaBlock key={area.id} area={area} />
             ))}
