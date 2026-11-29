@@ -22,7 +22,6 @@ import galleryBatterySymposium2026 from '../imports/gallery-battery-symposium-20
 import awardsDasolKwonCeremony from '../imports/awards-dasol-kwon-ceremony.jpg'
 import awardsDasolKwonList from '../imports/awards-dasol-kwon-list.png'
 import researchCntNetworks from '../imports/research-cnt-networks.jpg'
-import researchConductiveAdditives from '../imports/research-conductive-additives.jpg'
 import researchWetSlurryProcess from '../imports/research-wet-slurry-process.jpg'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
@@ -213,22 +212,6 @@ export interface ResearchArea {
 
 export const RESEARCH_AREAS: ResearchArea[] = [
   {
-    id: 'dry-electrode',
-    navLabel: 'Dry Electrode Processing',
-    title: 'Dry Electrode Processing',
-    subtitle: 'Solvent-Free Fabrication',
-    description: [
-      'We develop scalable, solvent-free dry electrode manufacturing based on PTFE fibrillation. Our active-surface-guided fibrillation approach, achieved via carbon-nanotube-coated active materials, reduces kneading time by over 75% while enabling fab-scale (>100 g batch) electrodes with industrially relevant areal capacities exceeding 10 mAh cm⁻² at ultralow binder content — all while remaining compatible with roll-to-roll manufacturing.',
-    ],
-    details: [
-      'Active-surface-guided PTFE fibrillation',
-      'Carbon-nanotube-coated active material design',
-      'Fab-scale (>100 g) roll-to-roll processing',
-      'Ultralow binder content, NMP-free process',
-    ],
-    color: '#003087',
-  },
-  {
     id: 'thick-slurry',
     navLabel: 'Slurry & Coating',
     title: 'Thick Electrode & High-Concentration Slurry',
@@ -247,6 +230,41 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     color: '#1a4aad',
   },
   {
+    id: 'dry-electrode',
+    navLabel: 'Dry Electrode Processing',
+    title: 'Dry Electrode Processing',
+    subtitle: 'Solvent-Free Fabrication',
+    description: [
+      'We develop scalable, solvent-free dry electrode manufacturing based on PTFE fibrillation. Our active-surface-guided fibrillation approach, achieved via carbon-nanotube-coated active materials, reduces kneading time by over 75% while enabling fab-scale (>100 g batch) electrodes with industrially relevant areal capacities exceeding 10 mAh cm⁻² at ultralow binder content — all while remaining compatible with roll-to-roll manufacturing.',
+    ],
+    details: [
+      'Active-surface-guided PTFE fibrillation',
+      'Carbon-nanotube-coated active material design',
+      'Fab-scale (>100 g) roll-to-roll processing',
+      'Ultralow binder content, NMP-free process',
+    ],
+    color: '#003087',
+  },
+  {
+    id: 'conductive-additives',
+    navLabel: 'Conductive Additives',
+    title: 'Conductive Additives',
+    subtitle: 'Conductive Additives',
+    description: [
+      'Building on more than a decade of carbon nanotube dispersion and conductive-additive R&D — including multiple technology transfers to industry — we engineer SWCNT and hybrid CB/SWCNT conductive networks. Mild oxidation of SWCNTs in their liquid crystalline phase enables dispersant-free debundling, while hybrid CB/SWCNT additives improve cycling retention in silicon-based anodes.',
+      'Through the "Form-Factor-Free" battery project (KIER-led consortium, 2026–), we are extending this to SWCNT–GMS hybrid networks for flexible, high-output thick-film cathodes — combining SWCNT\'s electron transport with GMS\'s flexible compression-recovery.',
+    ],
+    details: [
+      'SWCNT liquid-crystalline-phase oxidation and dispersion',
+      'Hybrid CB/SWCNT conductive additive design',
+      'SWCNT–GMS hybrid networks for flexible thick-film cathodes',
+      'Dispersant-free debundling methods',
+      'Industry technology transfer track record',
+    ],
+    image: researchCntNetworks,
+    color: '#003087',
+  },
+  {
     id: 'fluorine-free',
     navLabel: 'Fluorine-Free Binder',
     title: 'Fluorine-Free Binder Development',
@@ -263,53 +281,36 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     color: '#2a5fc4',
   },
   {
-    id: 'cnt',
-    navLabel: 'CNT Networks',
-    title: 'Carbon Nanotube Networks',
-    subtitle: 'Carbon Nanotube Networks',
-    description: [
-      'Building on more than a decade of carbon nanotube dispersion and conductive-additive R&D — including multiple technology transfers to industry — we engineer SWCNT and hybrid CB/SWCNT conductive networks. Mild oxidation of SWCNTs in their liquid crystalline phase enables dispersant-free debundling, while hybrid CB/SWCNT additives improve cycling retention in silicon-based anodes.',
-      'Through the "Form-Factor-Free" battery project (KIER-led consortium, 2026–), we are extending this to SWCNT–GMS hybrid networks for flexible, high-output thick-film cathodes — combining SWCNT\'s electron transport with GMS\'s flexible compression-recovery.',
-    ],
-    details: [
-      'SWCNT liquid-crystalline-phase oxidation and dispersion',
-      'Hybrid CB/SWCNT conductive additive design',
-      'SWCNT–GMS hybrid networks for flexible thick-film cathodes',
-      'Dispersant-free debundling methods',
-      'Industry technology transfer track record',
-    ],
-    image: researchConductiveAdditives,
-    color: '#003087',
-  },
-  {
     id: 'geodict',
-    navLabel: 'Digital Twin',
-    title: 'Digital Twin & Microstructure Simulation',
-    subtitle: 'Computational Microstructure',
+    navLabel: 'Digital Twin & Process Simulation',
+    title: 'Digital Twin & Process Simulation',
+    subtitle: 'Simulation-Guided Design',
     description: [
       'In collaboration with our postdoctoral research team, we use the GeoDict simulation platform to build digital twins of composite electrode microstructures. These models let us evaluate tortuosity, transport pathways, and process-performance relationships computationally — before a single physical cell is built.',
+      'Alongside microstructure modeling, we simulate the manufacturing process itself — particle-scale (DEM/EDEM) models of mixing, coating and calendering — to link process parameters directly to the final electrode structure.',
     ],
     details: [
       'GeoDict-based digital twin construction',
       '3D electrode microstructure modeling',
       'Tortuosity and transport-pathway analysis',
+      'Process simulation of mixing, coating & calendering (EDEM)',
       'Simulation-guided process optimization',
     ],
     color: '#1a4aad',
   },
   {
-    id: 'silicon-anode',
-    navLabel: 'Silicon Anode',
-    title: 'Silicon Anode Materials',
-    subtitle: 'High-Capacity Anode Design',
+    id: 'non-flammable',
+    navLabel: 'Non-Flammable Batteries',
+    title: 'Non-Flammable Batteries',
+    subtitle: 'Battery Safety',
     description: [
-      "Silicon's high theoretical capacity comes with significant volume-expansion challenges during cycling. We are advancing porous silicon anode architectures and high-capacity, high-efficiency silicon materials for fast-charging, high-energy-density lithium-ion cells, currently supported by two national development programs.",
+      'Electrolyte flammability and thermal runaway remain key barriers for large-format cells in energy storage systems and electric vehicles. We develop electrode and cell designs for non-flammable battery systems, aiming to suppress ignition and fire propagation while preserving high energy density and cycling performance.',
     ],
     details: [
-      'Porous silicon anode architecture design',
-      'Fast-charging silicon material development',
-      'Volume-expansion mitigation via conductive networks',
-      'Cell-level integration and scale-up',
+      'Non-flammable cell and electrode design',
+      'Thermal-runaway and fire-propagation suppression',
+      'Safety evaluation of large-format cells',
+      'Balancing safety with energy density',
     ],
     color: '#2a5fc4',
   },

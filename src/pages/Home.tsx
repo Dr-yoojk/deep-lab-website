@@ -255,8 +255,8 @@ function WelcomeSection() {
           {[
             {
               label: 'Process',
-              text: 'Dry (solvent-free) and wet (slurry-based) electrode processing for LFP, NCM and silicon-based electrodes.',
-              tags: ['Dry', 'Wet', 'LFP', 'NCM', 'Si'],
+              text: 'Dry (solvent-free) and wet (slurry-based) electrode processing for high-loading LFP and NCM cathodes.',
+              tags: ['Dry', 'Wet', 'LFP', 'NCM', 'Thick Electrode'],
             },
             {
               label: 'Materials',
