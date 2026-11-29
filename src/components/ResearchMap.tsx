@@ -333,7 +333,7 @@ const NODES: MapNode[] = [
   // Wet axis
   { id: 'cond', fig: 'cond', figSrc: 'DEEP Lab · KCerS 2026', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [125, 205], mob: [40, 150], area: 'conductive-additives' },
   { id: 'slurry', fig: 'slurry', figSrc: 'Carbon Energy, 2025', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [34, 248], area: 'thick-slurry' },
-  { id: 'binder', fig: 'binder', figSrc: 'DEEP Lab · KCerS 2026', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
+  { id: 'binder', fig: 'binder', figSrc: 'ChemSusChem, 2026', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
   { id: 'cbd', fig: 'cbd', figSrc: 'Advanced Science, 2026', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [98, 410], area: 'conductive-additives' },
 
   // Dry axis
@@ -395,7 +395,7 @@ export default function ResearchMap() {
     return s
   }, [hover])
 
-  const open = (n: MapNode) => setActive(n.id)
+  const open = (n: MapNode) => (mobile ? setActive(n.id) : goArea(n))
   const goArea = (n: MapNode) => n.area && navigate(`/research/areas?area=${n.area}`)
   useEffect(() => {
     if (!active) return
@@ -404,6 +404,18 @@ export default function ResearchMap() {
     return () => window.removeEventListener('keydown', onKey)
   }, [active])
   const [cx, cy] = pos(byId.core)
+  const callout = useMemo(() => {
+    if (mobile || !hover) return null
+    const n = byId[hover]
+    if (!n?.desc) return null
+    const [x, y] = n.desk
+    const r = RADIUS[n.tier]
+    const gap = 46
+    if (y < 300) return { n, x, y, r, place: 'below' as const, ax: Math.min(Math.max(x, 190), 1010), ay: y + r + gap }
+    if (y > 460) return { n, x, y, r, place: 'above' as const, ax: Math.min(Math.max(x, 190), 1010), ay: y - r - gap }
+    if (x <= 600) return { n, x, y, r, place: 'right' as const, ax: x + r + gap, ay: y }
+    return { n, x, y, r, place: 'left' as const, ax: x - r - gap, ay: y }
+  }, [hover, mobile, byId])
   const orbit = R[0] + (mobile ? 8 : 18)
 
   return (
@@ -438,7 +450,9 @@ export default function ResearchMap() {
         <style>{`
           .rm-flow { stroke-dasharray: 2 10; animation: rmflow 4.5s linear infinite; }
           @keyframes rmflow { to { stroke-dashoffset: -48; } }
-          @media (prefers-reduced-motion: reduce) { .rm-flow { animation: none; } }
+          .rm-card { animation: rmcard .22s ease-out; }
+          @keyframes rmcard { from { opacity: 0; } to { opacity: 1; } }
+          @media (prefers-reduced-motion: reduce) { .rm-flow, .rm-card { animation: none; } }
         `}</style>
         <defs>
           <IconDefs />
@@ -493,6 +507,14 @@ export default function ResearchMap() {
             </g>
           ))}
         </g>
+
+        {/* callout connector */}
+        {callout && (
+          <g pointerEvents="none">
+            <line x1={callout.x} y1={callout.y} x2={callout.ax} y2={callout.ay} stroke="#e7d3a1" strokeOpacity={0.8} strokeWidth={1.2} strokeDasharray="3 4" className="rm-flow" />
+            <circle cx={callout.ax} cy={callout.ay} r={3.5} fill="#e7d3a1" />
+          </g>
+        )}
 
         {/* nodes */}
         {NODES.map((n) => {
@@ -554,28 +576,36 @@ export default function ResearchMap() {
           )
         })}
       </svg>
-      {!mobile && hover && byId[hover]?.desc && (() => {
-        const n = byId[hover]
-        const [x, y] = pos(n)
-        const left = (x / 1200) * 100
-        const top = ((y - R[n.tier] - 14) / 740) * 100
-        const align = x < 260 ? 'left' : x > 940 ? 'right' : 'center'
-        const tx = align === 'left' ? '-28px' : align === 'right' ? 'calc(-100% + 28px)' : '-50%'
+      {!mobile && callout && (() => {
+        const { n, ax, ay, place } = callout
+        const tf =
+          place === 'below' ? 'translate(-50%, 0)' : place === 'above' ? 'translate(-50%, -100%)' : place === 'right' ? 'translate(0, -50%)' : 'translate(-100%, -50%)'
         return (
           <div
-            className="pointer-events-none absolute z-10 w-[240px] text-left rounded-xl border border-white/15 bg-[#0d1c3f]/90 px-4 py-3 shadow-2xl backdrop-blur-md"
-            style={{ left: `${left}%`, top: `${top}%`, transform: `translate(${tx}, -100%)` }}
+            key={n.id}
+            className="rm-card pointer-events-none absolute z-10 w-[340px] overflow-hidden rounded-xl border border-white/15 bg-[#0d1c3f]/95 text-left shadow-2xl backdrop-blur-md"
+            style={{ left: `${(ax / 1200) * 100}%`, top: `${(ay / 740) * 100}%`, transform: tf }}
           >
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/70 to-transparent" />
-            <p className="text-[12.5px] font-semibold text-white mb-1">{n.label.join(' ')}</p>
-            <p className="text-[11.5px] leading-relaxed text-slate-300">{n.desc}</p>
-            <p className="mt-1.5 text-[10.5px] tracking-wide text-[#d9c08a]">Click for details →</p>
+            {n.fig && (
+              <div className="bg-white">
+                <img src={`${import.meta.env.BASE_URL}figs/${n.fig}.webp`} alt="" className="block w-full h-[185px] object-contain" />
+              </div>
+            )}
+            <div className="px-4 py-3">
+              <p className="text-[12.5px] font-semibold text-white mb-1">{n.label.join(' ')}</p>
+              <p className="text-[11.5px] leading-relaxed text-slate-300">{n.desc}</p>
+              <div className="mt-1.5 flex items-center justify-between gap-2">
+                {n.figSrc ? <span className="text-[10px] text-slate-400">{n.figSrc}</span> : <span />}
+                {n.area && <span className="text-[10.5px] tracking-wide text-[#d9c08a] whitespace-nowrap">Click to explore →</span>}
+              </div>
+            </div>
           </div>
         )
       })()}
       </div>
       <p className="relative text-center text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.18em] uppercase text-blue-100/60 pb-5 -mt-1">
-        {mobile ? 'Tap a topic for details' : 'Hover to trace connections · click a topic for details'}
+        {mobile ? 'Tap a topic for details' : 'Hover a topic for details · click to explore'}
       </p>
       {active && (() => {
         const n = byId[active]
