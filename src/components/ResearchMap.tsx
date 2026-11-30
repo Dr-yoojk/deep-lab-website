@@ -324,31 +324,31 @@ function Icon({ name, group }: { name: IconName; group: string }) {
 // ── Graph data ──────────────────────────────────────────────────────────────
 
 const NODES: MapNode[] = [
-  { id: 'core', desc: 'Process engineering for high-loading, next-generation battery electrodes.', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [600, 372], mob: [200, 248] },
+  { id: 'core', desc: 'Process engineering for high-loading, next-generation battery electrodes.', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [700, 341], mob: [200, 248] },
 
-  { id: 'wet', fig: 'wet', figSrc: 'DEEP Lab', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [345, 372], mob: [112, 248], area: 'thick-slurry' },
-  { id: 'dry', fig: 'dry', figSrc: 'DEEP Lab', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [855, 372], mob: [288, 248], area: 'dry-electrode' },
-  { id: 'dt', fig: 'geodict', figSrc: 'DEEP Lab', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [600, 92], mob: [200, 44], area: 'geodict' },
+  { id: 'wet', fig: 'wet', figSrc: 'DEEP Lab', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [394, 341], mob: [112, 248], area: 'thick-slurry' },
+  { id: 'dry', fig: 'dry', figSrc: 'DEEP Lab', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [1006, 341], mob: [288, 248], area: 'dry-electrode' },
+  { id: 'dt', fig: 'geodict', figSrc: 'DEEP Lab', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [700, 89], mob: [200, 44], area: 'geodict' },
 
   // Wet axis
-  { id: 'cond', fig: 'cond', figSrc: 'DEEP Lab', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [125, 205], mob: [40, 150], area: 'conductive-additives' },
-  { id: 'slurry', fig: 'slurry', figSrc: 'DEEP Lab', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [92, 382], mob: [34, 248], area: 'thick-slurry' },
-  { id: 'binder', fig: 'binder', figSrc: 'DEEP Lab', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [130, 560], mob: [40, 346], area: 'fluorine-free' },
-  { id: 'cbd', fig: 'cbd', figSrc: 'DEEP Lab', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [315, 640], mob: [98, 410], area: 'conductive-additives' },
+  { id: 'cond', fig: 'cond', figSrc: 'DEEP Lab', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [130, 190], mob: [40, 150], area: 'conductive-additives' },
+  { id: 'slurry', fig: 'slurry', figSrc: 'DEEP Lab', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [90, 350], mob: [34, 248], area: 'thick-slurry' },
+  { id: 'binder', fig: 'binder', figSrc: 'DEEP Lab', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [136, 510], mob: [40, 346], area: 'fluorine-free' },
+  { id: 'cbd', fig: 'cbd', figSrc: 'DEEP Lab', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [358, 582], mob: [98, 410], area: 'conductive-additives' },
 
   // Dry axis
-  { id: 'abc', fig: 'abc', figSrc: 'DEEP Lab', desc: 'Spray-dried active material–binder–CNT composites for scalable dry processing.', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1075, 205], mob: [360, 150], area: 'dry-electrode' },
-  { id: 'ptfe', fig: 'ptfe', figSrc: 'DEEP Lab', desc: 'Rheology-guided quantification of PTFE fibrillation, from dough to electrode.', label: ['PTFE', 'Fibrillation'], short: 'PTFE', sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1108, 382], mob: [366, 248], area: 'dry-electrode' },
-  { id: 'anode', fig: 'anode', figSrc: 'DEEP Lab', desc: 'Double-layer dry anodes that improve Li⁺ transport for fast charging.', label: ['Dry Anode'], short: 'Dry Anode', sub: 'Double layer', group: 'dry', tier: 2, icon: 'bilayer', desk: [1070, 560], mob: [360, 346], area: 'dry-electrode' },
-  { id: 'fkm', desc: 'FKM additive layer that improves adhesion and stability of LFP dry electrodes.', label: ['FKM', 'Additive'], short: 'FKM', sub: 'LFP dry electrode', group: 'dry', tier: 2, icon: 'coat', desk: [885, 640], mob: [302, 410], area: 'dry-electrode' },
+  { id: 'abc', fig: 'abc', figSrc: 'DEEP Lab', desc: 'Spray-dried active material–binder–CNT composites for scalable dry processing.', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1270, 190], mob: [360, 150], area: 'dry-electrode' },
+  { id: 'ptfe', fig: 'ptfe', figSrc: 'DEEP Lab', desc: 'Rheology-guided quantification of PTFE fibrillation, from dough to electrode.', label: ['PTFE', 'Fibrillation'], short: 'PTFE', sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1310, 350], mob: [366, 248], area: 'dry-electrode' },
+  { id: 'anode', fig: 'anode', figSrc: 'DEEP Lab', desc: 'Double-layer dry anodes that improve Li⁺ transport for fast charging.', label: ['Dry Anode'], short: 'Dry Anode', sub: 'Double layer', group: 'dry', tier: 2, icon: 'bilayer', desk: [1264, 510], mob: [360, 346], area: 'dry-electrode' },
+  { id: 'fkm', desc: 'FKM additive layer that improves adhesion and stability of LFP dry electrodes.', label: ['FKM', 'Additive'], short: 'FKM', sub: 'LFP dry electrode', group: 'dry', tier: 2, icon: 'coat', desk: [1042, 582], mob: [302, 410], area: 'dry-electrode' },
 
   // Digital twin
-  { id: 'geodict', fig: 'geodict', figSrc: 'DEEP Lab', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['GeoDict'], short: 'GeoDict', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [400, 172], mob: [88, 98], area: 'geodict' },
-  { id: 'edem', desc: 'Particle-scale DEM simulation of mixing, kneading and calendering.', label: ['EDEM'], short: 'EDEM', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [800, 172], mob: [312, 98], area: 'geodict' },
+  { id: 'geodict', fig: 'geodict', figSrc: 'DEEP Lab', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['GeoDict'], short: 'GeoDict', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [460, 161], mob: [88, 98], area: 'geodict' },
+  { id: 'edem', desc: 'Particle-scale DEM simulation of mixing, kneading and calendering.', label: ['EDEM'], short: 'EDEM', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [940, 161], mob: [312, 98], area: 'geodict' },
 
   // Core branches
-  { id: 'safe', fig: 'safe', figSrc: 'DEEP Lab', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [705, 625], mob: [250, 462], area: 'non-flammable' },
-  { id: 'next', desc: 'Electrode processing for beyond Li-ion: Li–S and Na-ion batteries.', label: ['Next-Gen'], short: 'Next-Gen', sub: 'Li–S · Na-ion', group: 'next', tier: 2, icon: 'ring', desk: [500, 625], mob: [150, 462] },
+  { id: 'safe', fig: 'safe', figSrc: 'DEEP Lab', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [826, 568], mob: [250, 462], area: 'non-flammable' },
+  { id: 'next', desc: 'Electrode processing for beyond Li-ion: Li–S and Na-ion batteries.', label: ['Next-Gen'], short: 'Next-Gen', sub: 'Li–S · Na-ion', group: 'next', tier: 2, icon: 'ring', desk: [580, 568], mob: [150, 462] },
 ]
 
 const EDGES: [string, string][] = [
@@ -359,8 +359,10 @@ const EDGES: [string, string][] = [
   ['safe', 'dry'], ['cond', 'cbd'], ['slurry', 'cbd'], ['cond', 'abc'],
 ]
 
+const DW = 1400
+const DH = 680
 const RADIUS = { 0: 58, 1: 44, 2: 31 } as const
-const MOB_RADIUS = { 0: 30, 1: 23, 2: 15 } as const
+const MOB_RADIUS = { 0: 33, 1: 23, 2: 15 } as const
 
 function useIsMobile() {
   const query = '(max-width: 639px)'
@@ -383,7 +385,7 @@ export default function ResearchMap() {
   const pos = (n: MapNode) => (mobile ? n.mob : n.desk)
   const byId = useMemo(() => Object.fromEntries(NODES.map((n) => [n.id, n])), [])
   const R = mobile ? MOB_RADIUS : RADIUS
-  const vb = mobile ? '0 0 400 500' : '0 0 1200 740'
+  const vb = mobile ? '0 0 400 500' : `0 0 ${DW} ${DH}`
 
   const neighbors = useMemo(() => {
     if (!hover) return null
@@ -411,9 +413,9 @@ export default function ResearchMap() {
     const [x, y] = n.desk
     const r = RADIUS[n.tier]
     const gap = 46
-    if (y < 300) return { n, x, y, r, place: 'below' as const, ax: Math.min(Math.max(x, 190), 1010), ay: y + r + gap }
-    if (y > 460) return { n, x, y, r, place: 'above' as const, ax: Math.min(Math.max(x, 190), 1010), ay: y - r - gap }
-    if (x <= 600) return { n, x, y, r, place: 'right' as const, ax: x + r + gap, ay: y }
+    if (y < 280) return { n, x, y, r, place: 'below' as const, ax: Math.min(Math.max(x, 200), DW - 200), ay: y + r + gap }
+    if (y > 420) return { n, x, y, r, place: 'above' as const, ax: Math.min(Math.max(x, 200), DW - 200), ay: y - r - gap }
+    if (x <= DW / 2) return { n, x, y, r, place: 'right' as const, ax: x + r + gap, ay: y }
     return { n, x, y, r, place: 'left' as const, ax: x - r - gap, ay: y }
   }, [hover, mobile, byId])
   const orbit = R[0] + (mobile ? 8 : 18)
@@ -435,7 +437,7 @@ export default function ResearchMap() {
       {/* header */}
       <div className="relative text-center px-6 pt-7 md:pt-12 pb-1 md:pb-2">
         <h3
-          className="text-[19px] md:text-[36px] font-light leading-tight tracking-[-0.01em] bg-clip-text text-transparent"
+          className="text-[17px] md:text-[28px] font-light leading-tight tracking-[-0.01em] bg-clip-text text-transparent"
           style={{ backgroundImage: 'linear-gradient(180deg, #fbf3dc 0%, #e7d3a1 50%, #b8955a 100%)' }}
         >
           From materials to cells —
@@ -526,10 +528,10 @@ export default function ResearchMap() {
           const lit = !neighbors || neighbors.has(n.id)
           const fs = mobile ? (n.tier === 0 ? 11 : n.tier === 1 ? 12.5 : 11) : n.tier === 0 ? 22 : n.tier === 1 ? 17 : 14.5
           const lineH = fs * 1.15
-          const iconScale = n.tier === 0 ? (mobile ? 0.85 : 1.45) : n.tier === 1 ? (mobile ? 0.95 : 1.75) : mobile ? 0.7 : 1.4
+          const iconScale = n.tier === 0 ? (mobile ? 0.75 : 1.45) : n.tier === 1 ? (mobile ? 0.95 : 1.75) : mobile ? 0.7 : 1.4
           const isCore = n.tier === 0
-          const labelY = isCore ? y + (mobile ? 17 : 30) : y + r + fs + (mobile ? 2 : n.tier === 1 ? 8 : 4)
-          const iconY = isCore ? y - (mobile ? 7 : 12) : y
+          const labelY = isCore ? y + (mobile ? 16 : 30) : y + r + fs + (mobile ? 2 : n.tier === 1 ? 8 : 4)
+          const iconY = isCore ? y - (mobile ? 8 : 12) : y
           const lines = mobile && !isCore ? [n.short ?? n.label.join(' ')] : n.label
           return (
             <g
@@ -566,9 +568,9 @@ export default function ResearchMap() {
                   y={labelY + i * lineH}
                   textAnchor="middle"
                   fill={isCore ? '#e7d3a1' : n.tier === 1 ? '#f1f5f9' : '#cbd5e1'}
-                  fontSize={isCore ? fs - 6 : n.tier === 1 ? fs - 3 : fs - 1}
+                  fontSize={isCore ? (mobile ? 9.5 : fs - 6) : n.tier === 1 ? fs - 3 : fs - 1}
                   fontWeight={isCore ? 600 : n.tier === 1 ? 600 : 500}
-                  letterSpacing={isCore ? 3 : n.tier === 1 ? 2.2 : 0.2}
+                  letterSpacing={isCore ? (mobile ? 1.2 : 3) : n.tier === 1 ? 2.2 : 0.2}
                   style={{ paintOrder: 'stroke', stroke: 'rgba(10,33,80,.85)', strokeWidth: isCore ? 0 : mobile ? 3 : 4 }}
                 >
                   {isCore ? (i === 0 ? 'DEEP LAB' : '') : n.tier === 1 ? line.toUpperCase() : line}
@@ -586,7 +588,7 @@ export default function ResearchMap() {
           <div
             key={n.id}
             className="rm-card pointer-events-none absolute z-10 w-[340px] overflow-hidden rounded-xl border border-white/15 bg-[#0d1c3f]/95 text-left shadow-2xl backdrop-blur-md"
-            style={{ left: `${(ax / 1200) * 100}%`, top: `${(ay / 740) * 100}%`, transform: tf }}
+            style={{ left: `${(ax / DW) * 100}%`, top: `${(ay / DH) * 100}%`, transform: tf }}
           >
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/70 to-transparent" />
             {n.fig && (

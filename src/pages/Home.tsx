@@ -248,7 +248,7 @@ function WelcomeSection() {
           />
         </h2>
         <h2 className="text-[28px] md:text-4xl font-bold text-[#003087] mb-8">Electrode Processing</h2>
-        <div className="max-w-5xl mx-auto mb-7 md:mb-10">
+        <div className="max-w-[1200px] mx-auto mb-7 md:mb-10">
           <ResearchMap />
         </div>
         <p className="text-gray-500 max-w-2xl mx-auto leading-relaxed mb-7 md:mb-10">
