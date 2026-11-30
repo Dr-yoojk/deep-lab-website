@@ -26,6 +26,7 @@ import awardsKsiec2026DasolCertificate from '../imports/awards-ksiec-2026-dasol-
 import researchConductiveAdditives from '../imports/research-conductive-additives.jpg'
 import researchFluorineFree from '../imports/research-fluorine-free.jpg'
 import researchNonFlammable from '../imports/research-non-flammable.jpg'
+import researchDryElectrode from '../imports/research-dry-electrode.jpg'
 import researchWetSlurryProcess from '../imports/research-wet-slurry-process.jpg'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
@@ -244,6 +245,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       "Rheology-guided PTFE fibrillation",
       "Double-layer dry anodes & continuous extrusion",
     ],
+    image: researchDryElectrode,
     color: '#003087',
   },
   {
