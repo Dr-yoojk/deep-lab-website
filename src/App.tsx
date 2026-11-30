@@ -1,4 +1,6 @@
-import { HashRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import NotFound from './pages/NotFound'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -10,9 +12,28 @@ import News from './pages/News'
 import NewsDetail from './pages/NewsDetail'
 import Contact from './pages/Contact'
 
+const TITLES: [RegExp, string][] = [
+  [/^\/research\/areas/, 'Research Areas'],
+  [/^\/research/, 'Research Overview'],
+  [/^\/team/, 'Our Team'],
+  [/^\/publications/, 'Publications'],
+  [/^\/news/, 'Gallery'],
+  [/^\/contact/, 'Contact'],
+]
+
+function PageTitle() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const hit = TITLES.find(([re]) => re.test(pathname))
+    document.title = hit ? `${hit[1]} | DEEP Laboratory, KIST` : 'DEEP Laboratory | KIST'
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   return (
     <HashRouter>
+      <PageTitle />
       <div className="min-h-screen bg-white flex flex-col">
         <Nav />
         <main className="flex-1">
@@ -25,6 +46,7 @@ export default function App() {
             <Route path="/news" element={<News />} />
             <Route path="/news/:slug" element={<NewsDetail />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />

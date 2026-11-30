@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="DEEP Lab research overview: materials, dry and wet electrode processing, thick electrodes, and a digital-twin feedback loop" font-family="Inter, system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="DEEP Lab research overview: materials, dry and wet electrode processing, thick electrodes, and a digital-twin feedback loop" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
 <defs>
 <radialGradient id="pA" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#9fb4e6"/><stop offset=".55" stop-color="#3d5fae"/><stop offset="1" stop-color="#16306e"/></radialGradient>
 <radialGradient id="pB" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#cfd9f1"/><stop offset=".6" stop-color="#7f97cf"/><stop offset="1" stop-color="#40598f"/></radialGradient>
