@@ -27,6 +27,7 @@ import researchConductiveAdditives from '../imports/research-conductive-additive
 import researchFluorineFree from '../imports/research-fluorine-free.jpg'
 import researchNonFlammable from '../imports/research-non-flammable.jpg'
 import researchDryElectrode from '../imports/research-dry-electrode.jpg'
+import researchDigitalTwin from '../imports/research-digital-twin.jpg'
 import researchWetSlurryProcess from '../imports/research-wet-slurry-process.jpg'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
@@ -238,7 +239,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     title: 'Dry Electrode Processing',
     subtitle: "Solvent-Free Fabrication",
     description: [
-      "We develop solvent-free dry electrodes for thick, high-loading cathodes and anodes. Spray-dried ABC (active material–binder–CNT) composites accelerate PTFE fibrillation and reach 10 mAh cm⁻² at ultralow binder content, now scaling toward continuous extrusion (Adv. Energy Mater., 2026).",
+      "We develop solvent-free dry electrodes for high-loading, thick cathodes and anodes. Using spray-dried active-material composites, we shorten fabrication time and improve processability, achieving a high areal capacity of 10 mAh cm⁻² even at ultralow binder content. We are now extending this work to continuous, extruder-based dry electrode manufacturing.",
     ],
     details: [
       "ABC composites for NCM and bimodal LFP",
@@ -293,6 +294,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       "Tortuosity & effective diffusivity analysis",
       "EDEM process simulation",
     ],
+    image: researchDigitalTwin,
     color: '#1a4aad',
   },
   {
