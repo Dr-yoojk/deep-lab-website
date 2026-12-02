@@ -108,7 +108,7 @@ const MASTERS_STUDENTS: Member[] = [
 const ALUMNI_GRAD_POSTDOC: Member[] = [
   { nameKo: '김민정', nameEn: 'Minjeong Kim', role: 'M.S. Graduate', photo: kimMinjeongPhoto, research: 'Dry Process' },
   { nameKo: '김민솔', nameEn: 'Minsol Kim', role: 'M.S. Graduate', photo: kimMinsolPhoto, research: 'Wet Fluorine-Free Binder' },
-  { nameKo: '이진이', nameEn: 'Jiny Lee', role: 'M.S. Graduate' },
+  { nameKo: '이진이', nameEn: 'Jiny Lee', role: 'M.S. Graduate', research: 'LFP Cathode' },
   { nameKo: '정예지', nameEn: 'Yea-Ji Jeong', role: 'M.S. Graduate', photo: jeongYejiPhoto, research: 'Cathode Dispersant / Binder', job: 'LG Energy Solution' },
   { nameKo: '전원용', nameEn: 'Won-Yong Jeon', role: 'M.S. Graduate', photo: jeonWonyongPhoto, research: 'Cathode Conductive Additive / High-Solids Slurry', job: 'LG Energy Solution' },
   { nameKo: '김한민', nameEn: 'Han-Min Kim', role: 'M.S. Graduate', photo: kimHanminPhoto, research: 'Composites / Dry Process', job: 'Solvay, Syensqo' },
