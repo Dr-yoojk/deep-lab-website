@@ -28,7 +28,7 @@ import researchFluorineFree from '../imports/research-fluorine-free.jpg'
 import researchNonFlammable from '../imports/research-non-flammable.jpg'
 import researchDryElectrode from '../imports/research-dry-electrode.jpg'
 import researchDigitalTwin from '../imports/research-digital-twin.jpg'
-import researchWetSlurryProcess from '../imports/research-wet-slurry-process.jpg'
+import researchThickSlurry from '../imports/research-thick-slurry.jpg'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
 import researchVietnamDeputyPmVisit3 from '../imports/research-vietnam-deputy-pm-visit-3.jpg'
@@ -230,7 +230,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       "Uniform CBD through the electrode thickness",
       "Lower solvent use and faster drying",
     ],
-    image: researchWetSlurryProcess,
+    image: researchThickSlurry,
     color: '#1a4aad',
   },
   {
