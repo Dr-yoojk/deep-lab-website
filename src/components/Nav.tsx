@@ -155,7 +155,7 @@ export default function Nav() {
             {/* Right: CTA */}
             <div className="hidden lg:block flex-shrink-0">
               <Link
-                to="/contact"
+                to="/contact?section=inquiry"
                 className="inline-flex items-center px-5 py-2 text-[13px] font-semibold border-[1.5px] border-[#003087] text-[#003087] rounded hover:bg-[#003087] hover:text-white transition-all duration-200"
               >
                 Collaboration
@@ -238,7 +238,7 @@ export default function Nav() {
               ),
             )}
             <Link
-              to="/contact"
+              to="/contact?section=inquiry"
               className="mt-3 w-full text-center px-5 py-2.5 text-sm font-semibold border-[1.5px] border-[#003087] text-[#003087] rounded hover:bg-[#003087] hover:text-white transition-all duration-200"
             >
               Collaboration

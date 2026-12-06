@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import contactDirections from '../imports/contact-directions.avif'
 import HeroPattern from '../components/HeroPattern'
@@ -21,7 +22,40 @@ function PageHeader() {
   )
 }
 
+const APPLY_EMAIL = 'yoojk@kist.re.kr'
+
+// Scroll to the Collaboration Inquiry form further down this page.
+// (A plain href="#inquiry" would be read as a route by the HashRouter.)
+function scrollToInquiry() {
+  document.getElementById('inquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    // Fallback for browsers/contexts without the async clipboard API
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    const ok = document.execCommand('copy')
+    document.body.removeChild(ta)
+    return ok
+  }
+}
+
 function RecruitmentBanner() {
+  const [copied, setCopied] = useState<null | 'ok' | 'fail'>(null)
+  useEffect(() => {
+    if (!copied) return
+    const t = setTimeout(() => setCopied(null), 2500)
+    return () => clearTimeout(t)
+  }, [copied])
+
   return (
     <section style={{ background: 'linear-gradient(135deg, #f1f3f6 0%, #e4e8ee 100%)' }} className="py-10 md:py-16">
       <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
@@ -50,18 +84,31 @@ function RecruitmentBanner() {
             </ul>
           </div>
           <div className="lg:col-span-4 flex flex-col gap-3">
-            <a
-              href="mailto:yoojk@kist.re.kr"
-              className="w-full text-center py-3.5 bg-[#003087] text-white text-sm font-bold rounded shadow-sm hover:bg-[#001f5a] transition-all duration-200"
-            >
-              Apply by Email
-            </a>
-            <a
-              href="#inquiry"
+            <div className="relative">
+              <button
+                type="button"
+                onClick={async () => setCopied((await copyText(APPLY_EMAIL)) ? 'ok' : 'fail')}
+                className="w-full text-center py-3.5 bg-[#003087] text-white text-sm font-bold rounded shadow-sm hover:bg-[#001f5a] transition-all duration-200"
+              >
+                Apply by Email
+              </button>
+              <p
+                role="status"
+                aria-live="polite"
+                className={`absolute left-0 right-0 -top-11 mx-auto w-max max-w-full px-3 py-2 rounded-md bg-[#0b1a3d] text-white text-[12.5px] shadow-lg transition-all duration-200 ${
+                  copied ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1 pointer-events-none'
+                }`}
+              >
+                {copied === 'fail' ? `복사하지 못했어요 · ${APPLY_EMAIL}` : `복사됨 · ${APPLY_EMAIL}`}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={scrollToInquiry}
               className="w-full text-center py-3.5 border-[1.5px] border-[#003087] text-[#003087] text-sm font-semibold rounded hover:bg-[#003087] hover:text-white transition-all duration-200"
             >
               Inquiry Form
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -399,9 +446,16 @@ function FormField({ label, required, children }: { label: string; required?: bo
 }
 
 export default function Contact() {
+  const location = useLocation()
+  // /contact?section=inquiry (the header's Collaboration button) jumps to the inquiry form;
+  // location.key re-runs this when the button is clicked again while already on /contact.
   useEffect(() => {
+    if (new URLSearchParams(location.search).get('section') === 'inquiry') {
+      const t = setTimeout(scrollToInquiry, 150)
+      return () => clearTimeout(t)
+    }
     window.scrollTo(0, 0)
-  }, [])
+  }, [location.search, location.key])
 
   return (
     <>
