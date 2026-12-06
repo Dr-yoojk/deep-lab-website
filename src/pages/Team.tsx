@@ -115,7 +115,7 @@ const MASTERS_STUDENTS: Member[] = [
 
 // Alumni "role" doubles as the degree label shown on the card (e.g. "M.S. Graduate").
 const ALUMNI_GRAD_POSTDOC: Member[] = [
-  { nameKo: '김민정', nameEn: 'Minjeong Kim', role: 'M.S. Graduate', photo: kimMinjeongPhoto, research: 'Dry Process' },
+  { nameKo: '김민정', nameEn: 'Minjeong Kim', role: 'M.S. Graduate', photo: kimMinjeongPhoto, research: 'Dry Process', job: 'Korea Midland Power Co., Ltd. (KOMIPO)' },
   { nameKo: '김민솔', nameEn: 'Minsol Kim', role: 'M.S. Graduate', photo: kimMinsolPhoto, research: 'Wet Fluorine-Free Binder' },
   { nameKo: '이진이', nameEn: 'Jiny Lee', role: 'M.S. Graduate', research: 'LFP Cathode' },
   { nameKo: '정예지', nameEn: 'Yea-Ji Jeong', role: 'M.S. Graduate', photo: jeongYejiPhoto, research: 'Cathode Dispersant / Binder', job: 'LG Energy Solution' },
