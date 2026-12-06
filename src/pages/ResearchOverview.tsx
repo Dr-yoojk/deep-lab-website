@@ -2,30 +2,11 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import HeroPattern from '../components/HeroPattern'
+import { RESEARCH_PILLARS } from '../data/researchPillars'
 // Inlined (not <img>) so the figure uses the site's Inter font.
 // Source is a hand-built vector — edit the SVG file directly to change labels.
 import overviewFigure from '../imports/research-overview.svg?raw'
 
-const PILLARS = [
-  {
-    num: '01',
-    title: 'Materials',
-    body: 'Active materials, conductive additives (SWCNT, HMC) and fluorine-free binders designed for dense, well-connected electrodes.',
-    area: 'conductive-additives',
-  },
-  {
-    num: '02',
-    title: 'Process',
-    body: 'Solvent-free dry processing by PTFE fibrillation, and high-solids wet slurries that cut solvent use while keeping coatings uniform.',
-    area: 'dry-electrode',
-  },
-  {
-    num: '03',
-    title: 'Digital Twin',
-    body: 'GeoDict / EDEM microstructure models that predict transport and performance, feeding back into process design.',
-    area: 'geodict',
-  },
-]
 
 function PageHeader() {
   return (
@@ -80,17 +61,17 @@ function Pillars() {
   return (
     <section className="pb-14 md:pb-24 bg-white">
       <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
-        <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid-cols-3 gap-4 md:gap-6">
-          {PILLARS.map((p) => (
+        <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+          {RESEARCH_PILLARS.map((p) => (
             <Link
               key={p.num}
-              to={`/research/areas?area=${p.area}`}
-              className="group w-[80%] shrink-0 snap-start md:w-auto rounded-xl border border-gray-100 bg-[#f8fafc] p-5 md:p-7 hover:bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+              to={`/research/${p.slug}`}
+              className="group flex flex-col w-[80%] shrink-0 snap-start md:w-auto rounded-xl border border-gray-100 bg-[#f8fafc] p-5 md:p-7 hover:bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
             >
               <p className="text-[12px] font-bold tracking-[0.14em] text-[#06b6d4] mb-2">{p.num}</p>
               <h3 className="text-xl font-bold text-gray-900 mb-3">{p.title}</h3>
-              <p className="text-[14px] text-gray-600 leading-relaxed mb-5">{p.body}</p>
-              <span className="text-[13px] font-semibold text-[#003087] group-hover:underline">Learn more →</span>
+              <p className="text-[14px] text-gray-600 leading-relaxed mb-5">{p.card}</p>
+              <span className="mt-auto text-[13px] font-semibold text-[#003087] group-hover:underline">Learn more →</span>
             </Link>
           ))}
         </div>
