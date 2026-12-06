@@ -64,9 +64,10 @@ function Figure() {
           </div>
           <figcaption className="mt-3 pt-3 md:mt-5 md:pt-5 border-t border-gray-100 text-[13px] text-gray-500 leading-relaxed">
             <span className="font-bold text-[#003087]">Figure 1 | </span>
-            Research framework of the DEEP Laboratory. Electrode materials are processed through solvent-free dry
-            or high-solids wet routes into thick electrodes, while a digital twin of the electrode microstructure
-            predicts transport behavior and feeds back into process design.
+            Research framework of the DEEP Laboratory. Electrode materials are processed through dry or wet routes
+            into thick electrodes and cells, while the properties of every intermediate product are quantified and
+            stored in a database. Process simulation and electrode digital twins, combined with AI, predict
+            performance and feed back into automated process design.
             <span className="sm:hidden block mt-2 text-gray-400">← Swipe to see the full figure →</span>
           </figcaption>
         </figure>
