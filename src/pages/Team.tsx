@@ -387,24 +387,33 @@ function PISection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
 
           {/* Photo */}
-          <div className="lg:col-span-3">
+          {/* Mobile/tablet: small photo with name beside it; desktop: full-width photo */}
+          <div className="lg:col-span-3 flex items-center gap-5 lg:block">
             {PI_DATA.photo ? (
               <img
                 src={PI_DATA.photo}
                 alt={PI_DATA.name}
-                className="w-full aspect-square rounded-2xl object-cover [object-position:50%_20%] border border-gray-200"
+                className="w-28 sm:w-36 lg:w-full flex-shrink-0 aspect-square rounded-2xl object-cover [object-position:50%_20%] border border-gray-200"
               />
             ) : (
-              <PhotoPlaceholder size="pi" />
+              <div className="w-28 sm:w-36 lg:w-full flex-shrink-0"><PhotoPlaceholder size="pi" /></div>
             )}
+            <div className="lg:hidden min-w-0">
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">{PI_DATA.name}</h3>
+              <p className="text-[#003087] font-semibold text-sm sm:text-base mb-0.5">{PI_DATA.title}</p>
+              <p className="text-gray-500 text-[13px] sm:text-sm leading-snug">{PI_DATA.affiliation}</p>
+              <p className="text-gray-400 text-[13px] sm:text-sm leading-snug">{PI_DATA.division}</p>
+            </div>
           </div>
 
           {/* Bio column */}
           <div className="lg:col-span-6">
-            <h3 className="text-2xl font-bold text-gray-900 mb-1">{PI_DATA.name}</h3>
-            <p className="text-[#003087] font-semibold mb-0.5">{PI_DATA.title}</p>
-            <p className="text-gray-500 text-sm mb-1">{PI_DATA.affiliation}</p>
-            <p className="text-gray-400 text-sm mb-6">{PI_DATA.division}</p>
+            <div className="hidden lg:block">
+              <h3 className="text-2xl font-bold text-gray-900 mb-1">{PI_DATA.name}</h3>
+              <p className="text-[#003087] font-semibold mb-0.5">{PI_DATA.title}</p>
+              <p className="text-gray-500 text-sm mb-1">{PI_DATA.affiliation}</p>
+              <p className="text-gray-400 text-sm mb-6">{PI_DATA.division}</p>
+            </div>
 
             {/* Bio */}
             <div className="space-y-4 mb-8">
