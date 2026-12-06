@@ -24,7 +24,7 @@ export default function ResearchAreaDetail() {
       tagline={area.details.join(' · ')}
       lead={area.lead}
       summary={area.summary}
-      figures={[{ src: area.image, caption: area.figureCaption }]}
+      figures={[{ src: area.image, caption: area.figureCaption }, ...(area.extraFigures ?? [])]}
       description={[...area.description, ...area.moreDescription]}
       linksLabel="Part of"
       links={pillars.map((p) => ({ to: `/research/${p.slug}`, label: `${p.num} ${p.title}` }))}

@@ -29,6 +29,10 @@ import researchNonFlammable from '../imports/research-non-flammable.jpg'
 import researchDryElectrode from '../imports/research-dry-electrode.jpg'
 import researchDigitalTwin from '../imports/research-digital-twin.jpg'
 import researchThickSlurry from '../imports/research-thick-slurry.jpg'
+import researchHighSolidsSystem from '../imports/research-high-solids-system.webp'
+import researchBinderProcessStrategy from '../imports/research-binder-process-strategy.webp'
+import researchDispersantCbd from '../imports/research-dispersant-cbd.webp'
+import researchConductivePercolation from '../imports/research-conductive-percolation.webp'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
 import researchVietnamDeputyPmVisit3 from '../imports/research-vietnam-deputy-pm-visit-3.jpg'
@@ -219,6 +223,7 @@ export interface ResearchArea {
   summary: string[]
   moreDescription: string[]
   figureCaption: string
+  extraFigures?: { src: string; caption: string }[] // more figures on the detail page
   publicationIds: string[]
 }
 
@@ -249,6 +254,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'Thick wet electrodes usually fail during drying, when binder and carbon migrate toward the surface. By pre-dispersing CNTs together with the binder, we keep the slurry stable at high solids, shorten drying and suppress binder migration, so the electrode stays homogeneous even at very high loading.',
     ],
     figureCaption: 'Thick electrodes from a high-concentration slurry.',
+    extraFigures: [{ src: researchHighSolidsSystem, caption: 'High-solids (77 wt%) slurry system — mixing, coating, drying, and the resulting electrode and cell (Carbon Energy, 2026).' }],
     publicationIds: ['p3', 'p1'],
   },
   {
@@ -305,6 +311,10 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'In high-energy-density electrodes, the uniformity of the carbon–binder domain matters more than CNT content alone. Matching the dispersant to the binder keeps CNTs evenly distributed around the active particles, which lowers tortuosity and improves rate capability and cycle life.',
     ],
     figureCaption: 'Conductive additives — from carbon black to SWCNT and hybrid networks.',
+    extraFigures: [
+      { src: researchConductivePercolation, caption: 'SWCNT, MWCNT and carbon black — higher surface area builds the conductive network at lower content.' },
+      { src: researchDispersantCbd, caption: 'Dispersant–binder compatibility (HNBR vs. AFPA) decides whether the carbon–binder domain forms a connected network (Advanced Science, 2026).' },
+    ],
     publicationIds: ['p1', 'p9', 'p11', 'p15'],
   },
   {
@@ -333,6 +343,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'A binder has to hold a thick electrode together through calendering and thousands of cycles. We design crosslinked networks that anchor to the active-material surface, so that fluorine-free binders reach PVDF-level adhesion and protect high-nickel cathodes from structural degradation.',
     ],
     figureCaption: 'Fluorine-free binders for sustainable, PFAS-free electrodes.',
+    extraFigures: [{ src: researchBinderProcessStrategy, caption: 'Binder design validated through every manufacturing step — binder, slurry, as-coated electrode, electrode and cell (ChemSusChem, 2026).' }],
     publicationIds: ['p4', 'p6', 'p13'],
   },
   {

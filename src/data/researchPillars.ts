@@ -4,6 +4,8 @@ import researchThickSlurry from '../imports/research-thick-slurry.jpg'
 import researchDryElectrode from '../imports/research-dry-electrode.jpg'
 import researchNonFlammable from '../imports/research-non-flammable.jpg'
 import researchDigitalTwin from '../imports/research-digital-twin.jpg'
+import researchHighSolidsSystem from '../imports/research-high-solids-system.webp'
+import researchDispersantCbd from '../imports/research-dispersant-cbd.webp'
 
 // The four research pillars shown as cards on /research, each with its own
 // detail page at /research/<slug>. Every detail page uses the same layout:
@@ -45,6 +47,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
     figures: [
       { src: researchConductiveAdditives, caption: 'Conductive additives — from carbon black to SWCNT and hybrid networks.' },
       { src: researchFluorineFree, caption: 'Fluorine-free binders for sustainable, PFAS-free electrodes.' },
+      { src: researchDispersantCbd, caption: 'Dispersant chemistry tunes carbon–binder domain homogeneity (Advanced Science, 2026).' },
     ],
     description: [
       'In a high-loading electrode, electrons and ions must travel through a thick, densely packed layer. We study how conductive additives build percolating electron networks at minimal content — from carbon black to MWCNT and SWCNT — and how hybrid additives such as SWCNT combined with hollow mesoporous carbon (HMC) also secure ion transport pathways.',
@@ -69,6 +72,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
     figures: [
       { src: researchDryElectrode, caption: 'Solvent-free dry electrode processing.' },
       { src: researchThickSlurry, caption: 'High-concentration slurry for ultrahigh-loading wet electrodes.' },
+      { src: researchHighSolidsSystem, caption: 'High-solids slurry system: less solvent, shorter drying, fewer edge defects (Carbon Energy, 2026).' },
     ],
     description: [
       'We run both manufacturing routes side by side. In the dry route, spray-dried ABC composites shorten fabrication time and improve processability, and PTFE fibrillation is guided by rheology so that a thin fibril network binds the electrode at very low binder content. We are extending this work to continuous, extruder-based dry electrode manufacturing and to double-layer electrode designs.',
