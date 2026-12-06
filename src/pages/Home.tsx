@@ -13,18 +13,18 @@ import heroSlide3JoinUs from '../imports/hero-slide-3-join-us.jpg'
 
 const SLIDES = [
   {
-    label: 'ELECTRODE PROCESSING',
-    title: 'Engineering the Electrode.',
-    subtitle: 'Dry and wet process research for high-loading thick electrodes — LFP, NCM, and beyond.',
+    label: 'THICK ELECTRODE ENGINEERING',
+    title: 'Thicker Electrodes. Deeper Science.',
+    subtitle: 'Materials and wet/dry processes for high-loading thick electrodes — from lithium-ion to sodium-ion and all-solid-state batteries.',
     button: 'Explore Research →',
     link: '/research',
     image: heroSlide1Electrode,
     imagePosition: '80% center',
   },
   {
-    label: 'DIGITAL TWIN',
-    title: 'Simulate Before You Build',
-    subtitle: 'GeoDict and EDEM-based microstructure modeling to predict electrode performance before fabrication.',
+    label: 'DIGITAL TWIN × AI × AUTOMATION',
+    title: 'Predict Before You Build.',
+    subtitle: 'We digitize every step — material, process, electrode, and cell — into one database, then couple it with AI and automated fabrication to predict and build better electrodes.',
     button: 'Learn More →',
     link: '/research',
     image: heroSlide2DigitalTwin,
@@ -32,8 +32,8 @@ const SLIDES = [
   },
   {
     label: 'JOIN US',
-    title: 'Research With Purpose.',
-    subtitle: 'We welcome student researchers, research interns, Ph.D. candidates, and postdoctoral fellows passionate about battery manufacturing.',
+    title: 'Bring Your Purpose. Research Freely.',
+    subtitle: 'We look for students with a clear purpose, strong motivation, and real passion for batteries — and give them the freedom to pursue their own ideas.',
     button: 'View Openings →',
     link: '/contact',
     image: heroSlide3JoinUs,
