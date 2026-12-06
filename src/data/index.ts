@@ -214,6 +214,12 @@ export interface ResearchArea {
   details: string[]
   image?: string
   color: string
+  // Detail page (/research/areas/:id) — same template as the overview pillar pages
+  lead: string
+  summary: string[]
+  moreDescription: string[]
+  figureCaption: string
+  publicationIds: string[]
 }
 
 export const RESEARCH_AREAS: ResearchArea[] = [
@@ -232,6 +238,18 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     image: researchThickSlurry,
     color: '#1a4aad',
+    lead: 'Ultrahigh-loading wet electrodes from high-solids slurries — less solvent, faster drying, uniform conductive networks.',
+    summary: [
+      'One-component binder–CNT solutions raise slurry solid content above 77 wt%',
+      'Ultrahigh mass loading with a uniform carbon–binder domain through the thickness',
+      'Rheology, dispersion, coating loading and drying behavior quantified at every step',
+      'Lower solvent use and drying energy for scalable manufacturing',
+    ],
+    moreDescription: [
+      'Thick wet electrodes usually fail during drying, when binder and carbon migrate toward the surface. By pre-dispersing CNTs together with the binder, we keep the slurry stable at high solids, shorten drying and suppress binder migration, so the electrode stays homogeneous even at very high loading.',
+    ],
+    figureCaption: 'Thick electrodes from a high-concentration slurry.',
+    publicationIds: ['p3', 'p1'],
   },
   {
     id: 'dry-electrode',
@@ -248,6 +266,18 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     image: researchDryElectrode,
     color: '#003087',
+    lead: 'Solvent-free dry electrodes for high-loading cathodes and anodes — 10 mAh cm⁻² even at ultralow binder content.',
+    summary: [
+      'Spray-dried active material–binder–CNT (ABC) composites for NCM and bimodal LFP',
+      'Rheology-guided quantification of PTFE fibrillation, from powder to free-standing film',
+      'Double-layer dry electrodes and functional additives for adhesion and fast charging',
+      'Toward continuous, extruder-based dry electrode manufacturing',
+    ],
+    moreDescription: [
+      'Dry processing removes the solvent, drying ovens and NMP recovery of the wet route, but it replaces them with a mechanical problem: how evenly the PTFE binder fibrillates and spreads. We quantify powder flow, kneading torque and film density at each step so that the fibril network — and the final electrode — can be reproduced and scaled.',
+    ],
+    figureCaption: 'Solvent-free dry electrode processing.',
+    publicationIds: ['p2', 'p12'],
   },
   {
     id: 'conductive-additives',
@@ -264,6 +294,18 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     image: researchConductiveAdditives,
     color: '#003087',
+    lead: 'Conductive additives that build electron networks at minimal content while keeping ion pathways open in thick electrodes.',
+    summary: [
+      'Low-percolation networks from carbon black, MWCNT and SWCNT',
+      'CNT dispersion and dispersant–binder design for a homogeneous carbon–binder domain',
+      'Hybrid SWCNT + HMC (hollow mesoporous carbon) additives for both electron and ion transport',
+      'Electron and ion pathways compared with electrode digital twins',
+    ],
+    moreDescription: [
+      'In high-energy-density electrodes, the uniformity of the carbon–binder domain matters more than CNT content alone. Matching the dispersant to the binder keeps CNTs evenly distributed around the active particles, which lowers tortuosity and improves rate capability and cycle life.',
+    ],
+    figureCaption: 'Conductive additives — from carbon black to SWCNT and hybrid networks.',
+    publicationIds: ['p1', 'p9', 'p11', 'p15'],
   },
   {
     id: 'fluorine-free',
@@ -280,6 +322,18 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     image: researchFluorineFree,
     color: '#2a5fc4',
+    lead: 'Fluorine-free binders that replace PVDF/NMP without giving up adhesion or stability.',
+    summary: [
+      'Organosilicon and organic–inorganic crosslinked binders',
+      'PFAS-free strategies for Ni-rich cathodes',
+      'TPU-based binders for LFP electrodes',
+      'Adhesion, cohesion and electrochemical stability evaluated against PVDF',
+    ],
+    moreDescription: [
+      'A binder has to hold a thick electrode together through calendering and thousands of cycles. We design crosslinked networks that anchor to the active-material surface, so that fluorine-free binders reach PVDF-level adhesion and protect high-nickel cathodes from structural degradation.',
+    ],
+    figureCaption: 'Fluorine-free binders for sustainable, PFAS-free electrodes.',
+    publicationIds: ['p4', 'p6', 'p13'],
   },
   {
     id: 'geodict',
@@ -296,6 +350,18 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     image: researchDigitalTwin,
     color: '#1a4aad',
+    lead: 'Electrode digital twins and process simulation that predict structure and performance before fabrication.',
+    summary: [
+      '3D digital twins of wet- and dry-processed electrodes',
+      'CBD distribution, tortuosity and effective Li⁺ diffusivity compared in 3D',
+      'Particle-scale (DEM) simulation of mixing, kneading and calendering',
+      'Linked with the process database and AI toward automated manufacturing',
+    ],
+    moreDescription: [
+      'Each simulation is tied to measured data: microstructures are reconstructed from our own electrodes, and process settings come from the quantified intermediates. This lets us test a new composition or process window virtually and fabricate only the most promising ones.',
+    ],
+    figureCaption: 'Electrode digital twins and process simulation.',
+    publicationIds: [],
   },
   {
     id: 'non-flammable',
@@ -312,6 +378,18 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     image: researchNonFlammable,
     color: '#2a5fc4',
+    lead: 'PTC primer foils that cut off current before thermal runaway — safety without sacrificing thick-electrode performance.',
+    summary: [
+      'PTC (positive temperature coefficient) primer foil on the current collector',
+      'Current cut-off below the separator melting point (<130 °C)',
+      'Compatible with thick dry electrodes',
+      'Cell-level safety evaluation within the national SAFE program',
+    ],
+    moreDescription: [
+      'The primer layer conducts normally during operation, but its resistance rises sharply as the cell heats up, interrupting current before a runaway reaction can start. Because it sits between the current collector and the electrode, it adds safety without changing the electrode itself.',
+    ],
+    figureCaption: 'PTC primer foil for thermal-runaway prevention (SAFE program).',
+    publicationIds: [],
   },
 ]
 

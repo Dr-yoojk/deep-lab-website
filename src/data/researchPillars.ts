@@ -26,7 +26,7 @@ export interface ResearchPillar {
   figures: PillarFigure[]
   description: string[] // "In detail" paragraphs
   publicationIds: string[]
-  areaLinks: { label: string; area: string }[] // related Research Areas sections
+  areaIds: string[] // related Research Areas (ids in RESEARCH_AREAS) — linked from the detail page
 }
 
 export const RESEARCH_PILLARS: ResearchPillar[] = [
@@ -52,10 +52,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Dispersants and functional additives tie the two together: a dispersant–binder design keeps the carbon–binder domain uniform from the current collector to the surface, which is essential for fast, even reactions in thick electrodes.',
     ],
     publicationIds: ['p1', 'p4', 'p6', 'p9', 'p11', 'p13', 'p15'],
-    areaLinks: [
-      { label: 'Conductive Additives', area: 'conductive-additives' },
-      { label: 'Fluorine-Free Binder', area: 'fluorine-free' },
-    ],
+    areaIds: ['conductive-additives', 'fluorine-free'],
   },
   {
     slug: 'process',
@@ -79,10 +76,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'What makes the process reproducible is measurement: the properties of every intermediate product are quantified at each step and stored in a database, so that process windows can be compared, simulated and eventually predicted.',
     ],
     publicationIds: ['p2', 'p3', 'p12'],
-    areaLinks: [
-      { label: 'Dry Electrode Processing', area: 'dry-electrode' },
-      { label: 'Slurry & Coating', area: 'thick-slurry' },
-    ],
+    areaIds: ['dry-electrode', 'thick-slurry'],
   },
   {
     slug: 'electrode-cell',
@@ -105,7 +99,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Safety is part of the same picture: in the national SAFE program we develop PTC (positive temperature coefficient) primer foils that cut off current before the separator melts (<130 °C) while preserving thick-electrode performance.',
     ],
     publicationIds: ['p2', 'p3', 'p5', 'p7', 'p8'],
-    areaLinks: [{ label: 'Non-Flammable Batteries', area: 'non-flammable' }],
+    areaIds: ['thick-slurry', 'dry-electrode', 'non-flammable'],
   },
   {
     slug: 'digital-twin-ai',
@@ -126,6 +120,6 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Together with the quantified process database, these models feed AI that predicts electrode and cell performance before a single cell is built, and closes the loop back to process design — the basis for automated electrode manufacturing.',
     ],
     publicationIds: [],
-    areaLinks: [{ label: 'Digital Twin & Process Simulation', area: 'geodict' }],
+    areaIds: ['geodict'],
   },
 ]

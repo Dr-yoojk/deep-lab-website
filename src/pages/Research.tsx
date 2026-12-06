@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import { RESEARCH_AREAS } from '../data'
 import HeroPattern from '../components/HeroPattern'
@@ -49,7 +49,11 @@ function ResearchAreaBlock({ area }: { area: (typeof RESEARCH_AREAS)[0] }) {
       ref={ref}
       className={`scroll-mt-24 transition-all duration-700 delay-100 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
-      <div className="flex flex-col h-full rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300">
+      {/* Whole card opens the area's detail page (/research/areas/:id) */}
+      <Link
+        to={`/research/areas/${area.id}`}
+        className="group flex flex-col h-full rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+      >
         {/* Image */}
         {/* Fixed 16:9 frame; figures are shown whole (no cropping). Requested size: 1600×900 px. */}
         <div className="relative aspect-video bg-white border-b border-gray-100 flex items-center justify-center flex-shrink-0">
@@ -89,8 +93,9 @@ function ResearchAreaBlock({ area }: { area: (typeof RESEARCH_AREAS)[0] }) {
               </li>
             ))}
           </ul>
+          <span className="mt-5 md:mt-6 text-[13px] font-semibold text-[#003087] group-hover:underline">View details →</span>
         </div>
-      </div>
+      </Link>
     </div>
   )
 }

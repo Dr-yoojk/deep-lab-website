@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import Research from './pages/Research'
 import ResearchOverview from './pages/ResearchOverview'
 import ResearchDetail from './pages/ResearchDetail'
+import ResearchAreaDetail from './pages/ResearchAreaDetail'
 import Team from './pages/Team'
 import Publications from './pages/Publications'
 import News from './pages/News'
@@ -42,6 +43,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/research" element={<ResearchOverview />} />
             <Route path="/research/areas" element={<Research />} />
+            <Route path="/research/areas/:id" element={<ResearchAreaDetail />} />
             <Route path="/research/:slug" element={<ResearchDetail />} />
             <Route path="/team" element={<Team />} />
             <Route path="/publications" element={<Publications />} />
