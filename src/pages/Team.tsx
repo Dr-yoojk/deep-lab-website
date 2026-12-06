@@ -78,11 +78,20 @@ interface Member {
   email?: string
   /** Alumni only: current position */
   job?: string
+  /** Optional profile links — shown as small icons under the card, only the ones given */
+  links?: MemberLinks
+}
+
+// To add a link for anyone, put e.g. `links: { scholar: 'https://…', linkedin: 'https://…' }` on their entry.
+interface MemberLinks {
+  scholar?: string
+  researchgate?: string
+  linkedin?: string
 }
 
 const POSTDOC: Member[] = [
   { nameKo: '신우현', nameEn: 'Woohyeon Shin', role: 'Postdoctoral Researcher', photo: shinWoohyeonPhoto, research: 'Digital Twin & Simulation', email: 'whshin@kist.re.kr' },
-  { nameKo: '권다솔', nameEn: 'Da-Sol Kwon', role: 'Postdoctoral Researcher', photo: kwonDasolPhoto, research: 'Wet Electrode Cathode', email: 'kdasol@kist.re.kr' },
+  { nameKo: '권다솔', nameEn: 'Da-Sol Kwon', role: 'Postdoctoral Researcher', photo: kwonDasolPhoto, research: 'Wet Electrode Cathode', email: 'kdasol@kist.re.kr', links: { scholar: 'https://scholar.google.com/citations?user=2Ca9o5YAAAAJ&hl=ko' } },
 ]
 
 const PHD_INTEGRATED: Member[] = [
@@ -126,6 +135,58 @@ export const CURRENT_MEMBER_COUNT =
   1 + POSTDOC.length + PHD_INTEGRATED.length + RESEARCH_INTERN.length + MASTERS_STUDENTS.length
 
 // ── Shared components ──────────────────────────────────────────────────────
+
+const LINK_META: { key: keyof MemberLinks; label: string; icon: React.ReactNode }[] = [
+  {
+    key: 'scholar',
+    label: 'Google Scholar',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3 1 9.5l4 2.36v5.14L12 21l7-4V11.86l2-1.18V17h2V9.5L12 3zm5 12.83L12 18.7l-5-2.87v-2.8L12 16l5-2.97v2.8z" />
+      </svg>
+    ),
+  },
+  {
+    key: 'researchgate',
+    label: 'ResearchGate',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+        <text x="12" y="16.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor" fontFamily="Arial, sans-serif">RG</text>
+      </svg>
+    ),
+  },
+  {
+    key: 'linkedin',
+    label: 'LinkedIn',
+    icon: (
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11z" />
+      </svg>
+    ),
+  },
+]
+
+function MemberLinkIcons({ member }: { member: Member }) {
+  const items = LINK_META.filter((m) => member.links?.[m.key])
+  if (!items.length) return null
+  return (
+    <div className="flex items-center justify-center gap-2">
+      {items.map((m) => (
+        <a
+          key={m.key}
+          href={member.links![m.key]}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${member.nameEn} — ${m.label}`}
+          title={m.label}
+          className="w-7 h-7 rounded-full border border-gray-200 text-gray-500 flex items-center justify-center hover:text-white hover:bg-[#003087] hover:border-[#003087] transition-colors duration-150"
+        >
+          {m.icon}
+        </a>
+      ))}
+    </div>
+  )
+}
 
 function PhotoPlaceholder({ size }: { size: 'pi' | 'member' }) {
   if (size === 'pi') {
@@ -192,6 +253,8 @@ function MemberCard({ member }: { member: Member }) {
           <span className="text-[10.5px] text-gray-300">—</span>
         )}
       </div>
+
+      <MemberLinkIcons member={member} />
     </div>
   )
 }
@@ -225,6 +288,8 @@ function AlumniCard({ member }: { member: Member }) {
       <div className="text-center">
         {member.research && <p className="text-[12px] text-gray-500">{member.research}</p>}
       </div>
+
+      <MemberLinkIcons member={member} />
 
       {/* Current position */}
       {member.job && (
