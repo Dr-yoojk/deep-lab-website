@@ -7,6 +7,7 @@ import { getFeaturedImage } from '../utils/featuredImages'
 import Authors from '../components/Authors'
 import HeroPattern from '../components/HeroPattern'
 import ResearchMap from '../components/ResearchMap'
+import WelcomePopup from '../components/WelcomePopup'
 import heroSlide1Electrode from '../imports/hero-slide-1-electrode.jpg'
 import heroSlide2DigitalTwin from '../imports/hero-slide-2-digital-twin.jpg'
 import heroSlide3JoinUs from '../imports/hero-slide-3-join-us.jpg'
@@ -415,7 +416,7 @@ function WorkWithUs() {
   const { ref, visible } = useFadeIn()
 
   return (
-    <section className="py-14 md:py-24 bg-white">
+    <section id="join" className="py-14 md:py-24 bg-white scroll-mt-16 lg:scroll-mt-24">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${
@@ -728,6 +729,9 @@ export default function Home() {
 
   return (
     <>
+      <WelcomePopup
+        onViewOpenings={() => document.getElementById('join')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+      />
       <HeroSlider />
       <WelcomeSection />
       <PiAndStats />
