@@ -327,7 +327,7 @@ const NODES: MapNode[] = [
 
   { id: 'wet', fig: 'wet', figSrc: 'DEEP Lab', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [394, 341], mob: [112, 248], area: 'thick-slurry' },
   { id: 'dry', fig: 'dry', figSrc: 'DEEP Lab', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [1006, 341], mob: [288, 248], area: 'dry-electrode' },
-  { id: 'dt', fig: 'geodict', figSrc: 'DEEP Lab', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [700, 89], mob: [200, 44], area: 'geodict' },
+  { id: 'dt', fig: 'geodict', figSrc: 'DEEP Lab', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [700, 89], mob: [200, 44], area: 'digital-twin' },
 
   // Wet materials — from the top, counter-clockwise: Conductive Additives → Binder → CBD → High-Solids Slurry
   { id: 'cond', fig: 'cond', figSrc: 'DEEP Lab', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [130, 190], mob: [40, 150], area: 'conductive-additives' },
@@ -343,8 +343,8 @@ const NODES: MapNode[] = [
   { id: 'safe', fig: 'safe', figSrc: 'DEEP Lab', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [700, 592], mob: [200, 452], area: 'non-flammable' },
 
   // Digital twin — named by what they do, not by the commercial software behind them
-  { id: 'edt', fig: 'geodict', figSrc: 'DEEP Lab', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['Electrode', 'Digital Twin'], short: 'Electrode DT', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [460, 161], mob: [88, 98], area: 'geodict' },
-  { id: 'psim', desc: 'Particle-scale DEM simulation of powder mixing, slurry flow, coating and calendering.', label: ['Process Simulation', '(DEM)'], short: 'Process Sim.', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [940, 161], mob: [312, 98], area: 'geodict' },
+  { id: 'edt', fig: 'geodict', figSrc: 'DEEP Lab', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['Electrode', 'Digital Twin'], short: 'Electrode DT', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [460, 161], mob: [88, 98], area: 'digital-twin' },
+  { id: 'psim', desc: 'Particle-scale DEM simulation of powder mixing, slurry flow, coating and calendering.', label: ['Process Simulation', '(DEM)'], short: 'Process Sim.', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [940, 161], mob: [312, 98], area: 'digital-twin' },
 ]
 
 // Solid lines = wet process links; dashed lines = dry process links.

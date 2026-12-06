@@ -119,11 +119,11 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
     ],
     figures: [{ src: researchDigitalTwin, caption: 'Electrode digital twins and process simulation.' }],
     description: [
-      'We rebuild electrodes as 3D digital twins (GeoDict) to compare wet- and dry-processed microstructures — where the carbon–binder domain sits, how tortuous the pores are, and how fast Li⁺ can move through them.',
-      'Process simulation (EDEM, DEM) follows particles through mixing, kneading and calendering, linking each process setting to the final electrode structure.',
+      'We rebuild electrodes as 3D digital twins to compare wet- and dry-processed microstructures — where the carbon–binder domain sits, how tortuous the pores are, and how fast Li⁺ can move through them.',
+      'Process simulation by the discrete element method (DEM) follows particles through mixing, kneading and calendering, linking each process setting to the final electrode structure.',
       'Together with the quantified process database, these models feed AI that predicts electrode and cell performance before a single cell is built, and closes the loop back to process design — the basis for automated electrode manufacturing.',
     ],
     publicationIds: [],
-    areaIds: ['geodict'],
+    areaIds: ['digital-twin'],
   },
 ]

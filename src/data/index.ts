@@ -347,17 +347,17 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     publicationIds: ['p4', 'p6', 'p13'],
   },
   {
-    id: 'geodict',
+    id: 'digital-twin',
     navLabel: 'Digital Twin & Process Simulation',
     title: 'Digital Twin & Process Simulation',
     subtitle: "Simulation-Guided Design",
     description: [
-      "We build GeoDict digital twins of wet and dry electrodes to compare CBD distribution, tortuosity and effective Li⁺ diffusivity in 3D, and use EDEM particle simulations to link mixing, kneading and calendering to the final electrode structure.",
+      "We build digital twins of wet and dry electrodes to compare CBD distribution, tortuosity and effective Li⁺ diffusivity in 3D, and use DEM (discrete element method) particle simulations to link mixing, kneading and calendering to the final electrode structure.",
     ],
     details: [
       "3D digital twins of wet vs. dry electrodes",
       "Tortuosity & effective diffusivity analysis",
-      "EDEM process simulation",
+      "DEM process simulation",
     ],
     image: researchDigitalTwin,
     color: '#1a4aad',
