@@ -28,6 +28,21 @@ function PageHeader() {
   )
 }
 
+// Crops of research-overview.svg (viewBox 0 0 1440 700) for narrow screens:
+// 1 Materials, 2 Process, 3 Electrode, 4 Cell — then the Data · DT · AI bar.
+const FIGURE_PANELS = ['20 22 290 410', '350 22 485 492', '885 22 295 424', '1195 22 240 424']
+const FIGURE_DT_PANEL = '350 548 1085 134'
+
+function FigurePanel({ viewBox }: { viewBox: string }) {
+  return (
+    <div className="rounded-xl border border-gray-100 p-2">
+      <svg viewBox={viewBox} className="w-full h-auto" role="presentation">
+        <use href="#ro-root" />
+      </svg>
+    </div>
+  )
+}
+
 function Figure() {
   const { ref, visible } = useFadeIn()
   return (
@@ -37,11 +52,30 @@ function Figure() {
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
       >
         <figure className="rounded-2xl border border-gray-100 shadow-sm bg-white p-3 sm:p-8">
-          <div className="overflow-x-auto -mx-2 px-2">
+          {/* Wide screens: the whole 4-column figure. Narrower screens: the same
+              figure is kept in the DOM (zero-size, not display:none, so its
+              gradients still resolve) and shown as cropped panels via <use>. */}
+          <div className="max-xl:absolute max-xl:w-0 max-xl:h-0 max-xl:overflow-hidden">
             <div
-              className="min-w-[760px] [&>svg]:w-full [&>svg]:h-auto"
+              className="[&>svg]:w-full [&>svg]:h-auto"
               dangerouslySetInnerHTML={{ __html: overviewFigure }}
             />
+          </div>
+          <div className="xl:hidden space-y-4" aria-hidden="true">
+            {/* Column widths follow each crop's width so all panels share one scale */}
+            <div className="grid grid-cols-1 md:grid-cols-[290fr_485fr] gap-4">
+              <FigurePanel viewBox={FIGURE_PANELS[0]} />
+              <FigurePanel viewBox={FIGURE_PANELS[1]} />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-[295fr_240fr] gap-4">
+              <FigurePanel viewBox={FIGURE_PANELS[2]} />
+              <FigurePanel viewBox={FIGURE_PANELS[3]} />
+            </div>
+            <div className="overflow-x-auto -mx-2 px-2">
+              <div className="min-w-[640px]">
+                <FigurePanel viewBox={FIGURE_DT_PANEL} />
+              </div>
+            </div>
           </div>
           <figcaption className="mt-3 pt-3 md:mt-5 md:pt-5 border-t border-gray-100 text-[13px] text-gray-500 leading-relaxed">
             <span className="font-bold text-[#003087]">Figure 1 | </span>
@@ -49,7 +83,6 @@ function Figure() {
             into thick electrodes and cells, while the properties of every intermediate product are quantified and
             stored in a database. Process simulation and electrode digital twins, combined with AI, predict
             performance and feed back into automated process design.
-            <span className="sm:hidden block mt-2 text-gray-400">← Swipe to see the full figure →</span>
           </figcaption>
         </figure>
       </div>
