@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import contactDirections from '../imports/contact-directions.avif'
 import HeroPattern from '../components/HeroPattern'
+import { APPLY_EMAIL, copyText } from '../utils/copyText'
 
 function PageHeader() {
   return (
@@ -22,30 +23,11 @@ function PageHeader() {
   )
 }
 
-const APPLY_EMAIL = 'yoojk@kist.re.kr'
 
 // Scroll to the Collaboration Inquiry form further down this page.
 // (A plain href="#inquiry" would be read as a route by the HashRouter.)
 function scrollToInquiry() {
   document.getElementById('inquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    // Fallback for browsers/contexts without the async clipboard API
-    const ta = document.createElement('textarea')
-    ta.value = text
-    ta.style.position = 'fixed'
-    ta.style.opacity = '0'
-    document.body.appendChild(ta)
-    ta.select()
-    const ok = document.execCommand('copy')
-    document.body.removeChild(ta)
-    return ok
-  }
 }
 
 function RecruitmentBanner() {

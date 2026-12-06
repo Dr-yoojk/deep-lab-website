@@ -1,11 +1,22 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { createPortal } from 'react-dom'
+import heroElectrode from '../imports/hero-slide-1-electrode.jpg'
+import { APPLY_EMAIL, copyText } from '../utils/copyText'
 
-// First-visit popup on the Home page: one-line lab intro + JOIN US recruitment.
+// First-visit popup on the Home page: DEEP Lab key visual (left) + recruitment notice (right).
 // "오늘 하루 보지 않기" hides it until midnight (localStorage);
 // "닫기" hides it for the rest of this browser session (sessionStorage).
 // Draft content — edit the text below.
+
+const POSITIONS = ['석사과정', '석·박사 통합과정', '박사과정', '박사후연구원', '인턴 연구원']
+
+const AREAS = [
+  { ko: '후막 전극 소재 (도전재·바인더)', en: 'Electrode materials' },
+  { ko: '습식·건식 공정 정량화', en: 'Wet & dry processing' },
+  { ko: '셀 제작 및 분석', en: 'Cell fabrication & analysis' },
+  { ko: '디지털 트윈·AI 기반 예측', en: 'Digital twin & AI' },
+]
 
 const HIDE_UNTIL_KEY = 'deepLab.welcomePopup.hideUntil'
 const CLOSED_KEY = 'deepLab.welcomePopup.closed'
@@ -22,6 +33,7 @@ function shouldShow() {
 
 export default function WelcomePopup({ onViewOpenings }: { onViewOpenings: () => void }) {
   const [open, setOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     // Small delay so the popup appears after the hero has painted.
@@ -67,58 +79,109 @@ export default function WelcomePopup({ onViewOpenings }: { onViewOpenings: () =>
         role="dialog"
         aria-modal="true"
         aria-labelledby="welcome-popup-title"
-        className="relative w-full sm:max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl"
+        className="relative w-full sm:max-w-[780px] max-h-[92vh] overflow-y-auto bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Navy header band */}
-        <div className="relative px-6 pt-6 pb-5 sm:px-7 sm:pt-7" style={{ background: 'linear-gradient(135deg, #001f5a 0%, #003087 100%)' }}>
-          <button
-            onClick={close}
-            aria-label="Close"
-            className="absolute right-3 top-3 w-8 h-8 rounded-full text-white/80 hover:bg-white/15 flex items-center justify-center"
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              <path d="M2 2l10 10M12 2L2 12" />
-            </svg>
-          </button>
-          <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#67e8f9] mb-2">DEEP Lab · KIST</p>
-          <p className="text-[14px] text-blue-100 leading-relaxed pr-6">
-            We engineer high-loading thick electrodes — from materials and wet/dry processes to digital twins and AI.
-          </p>
-        </div>
+        <button
+          onClick={close}
+          aria-label="Close"
+          className="absolute right-3 top-3 z-10 w-8 h-8 rounded-full text-gray-500 sm:text-gray-400 bg-white/80 sm:bg-transparent hover:bg-gray-100 flex items-center justify-center"
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <path d="M2 2l10 10M12 2L2 12" />
+          </svg>
+        </button>
 
-        {/* Body */}
-        <div className="px-6 py-6 sm:px-7">
-          <span className="inline-block text-[11px] font-bold tracking-[0.12em] uppercase text-[#003087] px-2.5 py-1 rounded border border-[#003087]/25 mb-3">
-            Join Us
-          </span>
-          <h2 id="welcome-popup-title" className="text-xl sm:text-[22px] font-bold text-gray-900 leading-snug mb-2">
-            대학원생 · 학연생 모집
-          </h2>
-          <p className="text-[14px] text-gray-600 leading-relaxed mb-1 break-keep">
-            KIST 에너지저장연구센터 DEEP Lab에서 후막 전극 소재·공정·디지털 트윈을 함께 연구할 학생을 찾습니다.
-          </p>
-          <p className="text-[13px] text-gray-400 leading-relaxed mb-6">
-            We are recruiting graduate students and student researchers.
-          </p>
+        <div className="flex flex-col sm:flex-row">
+          {/* Left: DEEP Lab key visual (electrode plates) */}
+          <div className="relative sm:w-[38%] h-40 sm:h-auto flex-shrink-0 overflow-hidden bg-[#0b1d4d]">
+            <img
+              src={heroElectrode}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover [object-position:80%_58%] sm:[object-position:78%_60%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#020817]/85 via-[#020817]/25 to-transparent" />
+            <div className="absolute left-5 right-5 bottom-5">
+              <p className="text-[22px] font-extrabold text-white leading-none mb-1.5">
+                DEEP <span className="text-[#38bdf8]">Lab</span>
+              </p>
+              <p className="text-[11.5px] text-blue-100/90 leading-snug">Digital Engineering for Electrode Processing</p>
+              <p className="text-[11px] text-blue-200/70 mt-0.5">KIST 에너지저장연구센터</p>
+            </div>
+          </div>
 
-          <div className="flex flex-col sm:flex-row gap-2.5">
-            <button
-              onClick={() => {
-                close()
-                onViewOpenings()
-              }}
-              className="flex-1 inline-flex items-center justify-center px-5 py-3 bg-[#003087] text-white text-sm font-semibold rounded hover:bg-[#001f5a] transition-colors"
-            >
-              View Openings →
-            </button>
-            <Link
-              to="/contact"
-              onClick={close}
-              className="flex-1 inline-flex items-center justify-center px-5 py-3 border-[1.5px] border-[#003087] text-[#003087] text-sm font-semibold rounded hover:bg-[#003087] hover:text-white transition-colors"
-            >
-              Contact
-            </Link>
+          {/* Right: recruitment notice */}
+          <div className="flex-1 px-6 py-6 sm:px-7 sm:py-7">
+            <span className="inline-block text-[11px] font-bold tracking-[0.1em] text-[#003087] px-2.5 py-1 rounded-full bg-[#eef3fc] mb-3">
+              RECRUITING · 구성원 모집
+            </span>
+            <h2 id="welcome-popup-title" className="text-[21px] sm:text-[23px] font-bold text-gray-900 leading-snug mb-2.5 break-keep">
+              DEEP Lab과 함께할 연구원을 모집합니다
+            </h2>
+            <p className="text-[14px] text-gray-600 leading-relaxed mb-1.5 break-keep">
+              환영합니다! KIST 에너지저장연구센터 DEEP Lab은 고로딩 후막 전극의 소재부터 셀까지, 데이터와 AI로
+              이차전지 제조를 혁신하는 연구를 합니다. 석사·박사·석박사통합과정, 박사후연구원, 인턴 등 다양한 과정으로
+              함께 연구할 분을 찾습니다.
+            </p>
+            <p className="text-[12px] text-gray-400 leading-relaxed mb-4">
+              We are recruiting M.S., Ph.D., postdoctoral researchers, and interns.
+            </p>
+
+            <p className="text-[11px] font-bold tracking-[0.12em] text-gray-400 mb-2">모집 과정</p>
+            <div className="flex flex-wrap gap-1.5 mb-4">
+              {POSITIONS.map((p) => (
+                <span key={p} className="text-[12.5px] font-medium text-[#003087] px-2.5 py-1 rounded border border-[#003087]/20">
+                  {p}
+                </span>
+              ))}
+            </div>
+
+            <p className="text-[11px] font-bold tracking-[0.12em] text-gray-400 mb-2">연구 분야</p>
+            <ul className="space-y-2 mb-4">
+              {AREAS.map((a) => (
+                <li key={a.ko} className="flex items-start gap-2.5">
+                  <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0891b2] flex-shrink-0" />
+                  <span>
+                    <span className="block text-[13.5px] font-medium text-gray-800 leading-snug">{a.ko}</span>
+                    <span className="block text-[11.5px] text-gray-400 leading-snug">{a.en}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="text-[12.5px] text-gray-500 mb-5">
+              지원 문의{' '}
+              <button
+                type="button"
+                onClick={async () => setCopied(await copyText(APPLY_EMAIL))}
+                className="font-semibold text-[#003087] hover:underline"
+              >
+                {APPLY_EMAIL}
+              </button>
+              <span role="status" aria-live="polite" className="text-[#0891b2] font-medium">
+                {copied ? ' · 복사됨' : ''}
+              </span>
+              <span className="block text-[11.5px] text-gray-400 mt-0.5">이메일을 누르면 복사돼요 · CV와 자기소개서를 보내 주세요</span>
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <button
+                onClick={() => {
+                  close()
+                  onViewOpenings()
+                }}
+                className="flex-1 inline-flex items-center justify-center px-5 py-3 bg-[#003087] text-white text-sm font-semibold rounded hover:bg-[#001f5a] transition-colors"
+              >
+                지원 안내 보기 →
+              </button>
+              <Link
+                to="/contact?section=inquiry"
+                onClick={close}
+                className="flex-1 inline-flex items-center justify-center px-5 py-3 border-[1.5px] border-[#003087] text-[#003087] text-sm font-semibold rounded hover:bg-[#003087] hover:text-white transition-colors"
+              >
+                문의하기
+              </Link>
+            </div>
           </div>
         </div>
 
