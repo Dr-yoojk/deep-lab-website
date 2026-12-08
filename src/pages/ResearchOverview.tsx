@@ -18,10 +18,12 @@ function PageHeader() {
       <div className="relative z-10 max-w-screen-xl mx-auto px-6 lg:px-10">
         <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-300 mb-3">DEEP Laboratory</p>
         <h1 className="text-[28px] md:text-4xl font-bold text-white mb-4">Research Overview</h1>
-        <p className="text-blue-200 max-w-2xl leading-relaxed text-[15px] md:text-base">
-          From materials to cells, we engineer high-loading thick electrodes — developing conductive additives
-          and binders, quantifying wet and dry processes, building digital twins of electrodes, and analyzing
-          cells in depth — toward data- and AI-driven automated manufacturing.
+        {/* One phrase per line on desktop; flows naturally on phones */}
+        <p className="text-blue-200 leading-relaxed text-[15px] md:text-base text-pretty">
+          <span className="lg:block">From materials to cells, we engineer high-loading thick electrodes — </span>
+          <span className="lg:block">developing conductive additives and binders, quantifying wet and dry processes, </span>
+          <span className="lg:block">building digital twins of electrodes, and analyzing cells in depth — </span>
+          <span className="lg:block">toward data- and AI-driven automated manufacturing.</span>
         </p>
       </div>
     </section>
