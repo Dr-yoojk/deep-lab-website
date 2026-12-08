@@ -103,16 +103,15 @@ export default function WelcomePopup({ onViewOpenings }: { onViewOpenings: () =>
         <div className="flex-1 min-h-0 flex flex-col sm:flex-row overflow-y-auto sm:overflow-hidden overscroll-contain">
             {/* Key visual: glass electrode plates on navy */}
             <div
-              className="relative flex-shrink-0 sm:w-[38%] h-40 sm:h-auto overflow-hidden"
-              style={{ background: 'linear-gradient(180deg, #14264c 0%, #0b1b3d 55%, #06122b 100%)' }}
+              className="relative flex-shrink-0 sm:w-[38%] h-44 sm:h-auto overflow-hidden"
+              style={{ background: 'linear-gradient(180deg, #20314f 0%, #15233d 45%, #081832 100%)' }}
             >
               <img
                 src={platesImage}
                 alt=""
-                className="absolute right-0 top-1/2 -translate-y-1/2 h-[118%] w-auto max-w-none sm:right-auto sm:left-1/2 sm:top-[6%] sm:translate-y-0 sm:-translate-x-1/2 sm:h-auto sm:w-[112%] [mask-image:radial-gradient(ellipse_at_center,black_58%,transparent_78%)]"
+                className="absolute right-0 top-0 h-full w-auto max-w-none [mask-image:linear-gradient(to_right,transparent,black_30%)] sm:inset-x-0 sm:top-[14%] sm:w-full sm:h-auto sm:[mask-image:linear-gradient(to_bottom,transparent,black_18%,black_78%,transparent)]"
               />
-              <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#06122b] via-[#06122b]/60 to-transparent sm:h-1/3" />
-              <div className="absolute left-5 bottom-4 sm:left-6 sm:bottom-6 max-w-[58%] sm:max-w-none">
+                            <div className="absolute left-5 bottom-4 sm:left-6 sm:bottom-6 max-w-[46%] sm:max-w-none">
                 <p className="text-[20px] sm:text-[22px] font-extrabold text-white leading-none mb-2">
                   DEEP <span className="text-[#38bdf8]">Lab</span>
                 </p>

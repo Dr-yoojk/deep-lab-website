@@ -15,7 +15,7 @@ import heroSlide3JoinUs from '../imports/hero-slide-3-join-us.jpg'
 const SLIDES = [
   {
     label: 'THICK ELECTRODE ENGINEERING',
-    title: 'Thicker Electrodes. Deeper Science.',
+    title: 'Thicker Electrodes.\nDeeper Science.',
     subtitle: 'Materials and wet/dry processes for high-loading thick electrodes — from lithium-ion to sodium-ion and all-solid-state batteries.',
     button: 'Explore Research →',
     link: '/research',
@@ -33,7 +33,7 @@ const SLIDES = [
   },
   {
     label: 'JOIN US',
-    title: 'Bring Your Purpose. Research Freely.',
+    title: 'Bring Your Purpose.\nResearch Freely.',
     subtitle: 'We look for students with a clear purpose, strong motivation, and real passion for batteries — and give them the freedom to pursue their own ideas.',
     button: 'View Openings →',
     link: '/contact',
@@ -111,8 +111,8 @@ function HeroSlideText({ slide }: { slide: (typeof SLIDES)[number] }) {
         {slide.label}
       </span>
       <h1
-        className={`text-white font-bold mb-4 leading-tight ${base} ${state}`}
-        style={{ fontSize: 'clamp(2rem,4vw,3rem)', transitionDelay: '90ms' }}
+        className={`text-white font-bold mb-4 leading-tight whitespace-pre-line ${base} ${state}`}
+        style={{ fontSize: 'clamp(1.75rem,4vw,3rem)', transitionDelay: '90ms' }}
       >
         {slide.title}
       </h1>
@@ -508,7 +508,7 @@ function WorkWithUs() {
             <div className="p-5 rounded-xl bg-[#f0f4fb] border border-[#003087]/10">
               <p className="text-[11px] font-bold uppercase tracking-widest text-[#003087] mb-2">주요 연구 분야</p>
               <p className="text-xs text-gray-600 leading-relaxed">
-                후막 전극 공정 (건식/습식) · 디지털 트윈 시뮬레이션 · 비불소계 바인더 · CNT 도전재 분산
+                후막 전극 소재 (도전재·바인더) · 건식/습식 전극 공정 · 셀 제작 및 분석 · 디지털 트윈·AI
               </p>
             </div>
 
