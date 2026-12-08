@@ -29,13 +29,18 @@ import researchNonFlammable from '../imports/research-non-flammable.jpg'
 import researchDryElectrode from '../imports/research-dry-electrode.jpg'
 import researchDigitalTwin from '../imports/research-digital-twin.jpg'
 import researchThickSlurry from '../imports/research-thick-slurry.jpg'
-import researchBinderProcessStrategy from '../imports/research-binder-process-strategy.webp'
+import detailBinderVsPvdf from '../imports/detail-binder-vs-pvdf.webp'
+import detailBinderProcess from '../imports/detail-binder-process.webp'
+import detailLfpHighDensity from '../imports/detail-lfp-high-density.webp'
 import researchDryAnode from '../imports/research-dry-anode.webp'
 import schematicAbcDry from '../imports/schematic-abc-dry.svg'
 import schematicDryQuantification from '../imports/schematic-dry-quantification.svg'
 import schematicDigitalTwin from '../imports/schematic-digital-twin.svg'
 import schematicPtcPrimer from '../imports/schematic-ptc-primer.svg'
-import researchConductivePercolation from '../imports/research-conductive-percolation.webp'
+import detailConductiveAdditives from '../imports/detail-conductive-additives.webp'
+import detailDispersantCbd from '../imports/detail-dispersant-cbd.webp'
+import detailHighSolidsSlurry from '../imports/detail-high-solids-slurry.webp'
+import detailDryAnode from '../imports/detail-dry-anode.webp'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
 import researchVietnamDeputyPmVisit3 from '../imports/research-vietnam-deputy-pm-visit-3.jpg'
@@ -225,7 +230,7 @@ export interface ResearchArea {
   lead: string
   summary: string[]
   moreDescription: string[]
-  figures: { src: string; caption: string }[] // research figures on the detail page (the card image is not repeated there)
+  figures: { src: string; title?: string; caption: string }[] // research figures on the detail page (the card image is not repeated there)
   related: string[] // ids of related areas / topics, linked from the detail page
   publicationIds: string[]
 }
@@ -256,7 +261,9 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     moreDescription: [
       'Thick wet electrodes usually fail during drying, when binder and carbon migrate toward the surface. By pre-dispersing CNTs together with the binder, we keep the slurry stable at high solids, shorten drying and suppress binder migration, so the electrode stays homogeneous even at very high loading.',
     ],
-    figures: [{ src: pubCey2026Fig1, caption: 'Low- vs. high-solids slurry through mixing, coating, drying, and the resulting electrode and cell (Carbon Energy, 2026).' }],
+    figures: [
+      { src: detailHighSolidsSlurry, title: 'High-concentration slurry system at a glance', caption: 'Low (70 wt%) vs. high (77 wt%) solids content through mixing, coating, drying, and the resulting electrode and cell (Carbon Energy, 2026). Collaboration with Prof. J.D. Park and Prof. J. Nam.' },
+    ],
     related: ['high-density', 'conductive-additives', 'cbd-homogeneity', 'fluorine-free', 'dry-electrode'],
     publicationIds: ['p3', 'p1'],
   },
@@ -309,7 +316,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     color: '#003087',
     lead: 'Conductive additives that build electron networks at minimal content while keeping ion pathways open in thick electrodes.',
     summary: [
-      'Low-percolation networks from carbon black, MWCNT and SWCNT',
+      'Low-percolation networks: conductivity saturates at about 0.1 wt% SWCNT, 0.8 wt% MWCNT and 3.0 wt% carbon black',
       'CNT dispersion and dispersant–binder design for a homogeneous carbon–binder domain',
       'Hybrid SWCNT + HMC (hollow mesoporous carbon) additives for both electron and ion transport',
       'Electron and ion pathways compared with electrode digital twins',
@@ -318,8 +325,8 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'In high-energy-density electrodes, the uniformity of the carbon–binder domain matters more than CNT content alone. Matching the dispersant to the binder keeps CNTs evenly distributed around the active particles, which lowers tortuosity and improves rate capability and cycle life.',
     ],
     figures: [
-      { src: pubAdvs2026Fig1, caption: 'Dispersant–binder compatibility (HNBR vs. AFPA) decides whether the carbon–binder domain forms a connected network (Advanced Science, 2026).' },
-      { src: researchConductivePercolation, caption: 'SWCNT, MWCNT and carbon black — higher surface area builds the conductive network at lower content.' },
+      { src: detailConductiveAdditives, title: 'Why highly conductive additives', caption: 'Developing highly conductive additive systems for high-energy-density electrode design: additive types, conductivity, percolation, rate capability and cost.' },
+      { src: detailDispersantCbd, title: 'Dispersant-driven CBD structure', caption: 'The structure of the carbon–binder domain depends on how compatible the dispersant is with the binder (Advanced Science, 2026). Collaboration with Prof. J. Kim and Prof. Y.J. Kim.' },
     ],
     related: ['cbd-homogeneity', 'thick-slurry', 'dry-electrode', 'abc-composite', 'digital-twin'],
     publicationIds: ['p1', 'p9', 'p11', 'p15'],
@@ -330,7 +337,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     title: 'Fluorine-Free Binder Development',
     subtitle: "Sustainable Electrode Chemistry",
     description: [
-      "PVDF needs toxic NMP and faces tightening PFAS regulation. We design fluorine-free binders — organosilicon, siloxane-hybrid and TPU-based systems — that match PVDF adhesion and stability on high-nickel, LCO and LFP cathodes.",
+      "PVDF needs toxic NMP and faces tightening PFAS regulation. We design fluorine-free binders — organosilicon, siloxane-hybrid and TPU-based systems — for high-nickel, LCO and LFP cathodes. Slurry properties, coatability and cell performance can reach the PVDF level; adhesion is what we are improving now.",
     ],
     details: [
       "Organic–inorganic crosslinked binders",
@@ -339,19 +346,22 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     image: researchFluorineFree,
     color: '#2a5fc4',
-    lead: 'Fluorine-free binders that replace PVDF/NMP without giving up adhesion or stability.',
+    lead: 'Fluorine-free binders to replace PVDF, developed from the molecule to the real manufacturing process.',
     summary: [
       'Organosilicon and organic–inorganic crosslinked binders',
       'PFAS-free strategies for Ni-rich cathodes',
       'TPU-based binders for LFP electrodes',
-      'Adhesion, cohesion and electrochemical stability evaluated against PVDF',
+      'Thermoset and thermoplastic binders compared with PVDF from solution to slurry, electrode and cell',
+      'Slurry, coating and cell performance on par with PVDF; adhesion under improvement, for example through higher solid content',
     ],
     moreDescription: [
-      'A binder has to hold a thick electrode together through calendering and thousands of cycles. We design crosslinked networks that anchor to the active-material surface, so that fluorine-free binders reach PVDF-level adhesion and protect high-nickel cathodes from structural degradation.',
+      'A binder has to hold a thick electrode together through calendering and cycling. We design crosslinked networks that anchor to the active-material surface, and tune binder structure and slurry solid content to raise adhesion.',
+      'Good basic properties are not enough on their own. We check each binder at every intermediate stage, including dispersion, shear thinning, coating uniformity, adhesion, cohesion and resistance, before judging it in a cell.',
     ],
     figures: [
-      { src: pubAfm2024Fig1, caption: 'Siloxane-based fluorine-free binder (SNH): hydrogen bonding and thermal curing build an organic–inorganic crosslinked network around Ni-rich cathode particles and MWCNTs. Figure 1 of the paper (Advanced Functional Materials, 2024).' },
-      { src: researchBinderProcessStrategy, caption: 'Binder design validated through every manufacturing step — binder, slurry, as-coated electrode, electrode and cell (ChemSusChem, 2026).' },
+      { src: detailBinderVsPvdf, title: 'Fluorine-free vs. PVDF binders', caption: 'With fluorine-free binders, slurry properties (solid content), coatability and cell performance can reach the PVDF level, while adhesion still needs improvement.' },
+      { src: detailBinderProcess, title: 'Binder development that considers electrode manufacturing', caption: 'Beyond modifying basic binder properties, performance has to be improved at the intermediate stages (slurry, electrode) and verified in the real manufacturing process (ChemSusChem, 2026).' },
+      { src: pubAfm2024Fig1, title: 'Organic–inorganic crosslinked binder', caption: 'Siloxane-based fluorine-free binder (SNH): hydrogen bonding and thermal curing build a crosslinked network around Ni-rich cathode particles and MWCNTs. Figure 1 of the paper (Advanced Functional Materials, 2024).' },
     ],
     related: ['thick-slurry', 'high-density', 'conductive-additives', 'cbd-homogeneity'],
     publicationIds: ['p4', 'p6', 'p13'],
@@ -432,18 +442,21 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     title: 'High-Density Wet Electrodes',
     subtitle: 'Wet Process',
     color: '#1a4aad',
-    description: ['Wet-processed electrodes that pack more active material into the same volume without closing the pathways for ions and electrons.'],
-    details: ['High loading', 'High density', 'Open transport pathways'],
-    lead: 'Wet-processed electrodes designed for high density as well as high loading.',
+    description: ['Microcomposite-based LFP electrodes that pack densely while keeping ion and electron pathways connected.'],
+    details: ['LFP microcomposites', 'Higher solid content', 'Dense, connected electrodes'],
+    lead: 'High-density LFP electrodes built from microcomposites instead of loose nanoparticles.',
     summary: [
-      'High-solids slurries as the starting point for dense, uniform coatings',
-      'Uniform carbon–binder domain so that the electrode stays connected after calendering',
-      'Density, adhesion and transport considered together',
+      'Slurry solid content raised from 50 to 55 wt% with LFP microcomposites, MWCNT and a TPU binder',
+      'Homogeneous CEI layer and homogeneous Li⁺ transport',
+      'Connected electron pathways within and between composite particles',
+      'Particles rearrange and compact during calendering to give a dense electrode',
     ],
-    moreDescription: ['Calendering a thick electrode raises its energy density but also narrows its pores. We look for slurry and binder designs that keep the electrode uniform, so that it can be compacted while ions and electrons still reach the full thickness.'],
-    figures: [],
+    moreDescription: ['LFP nanoparticles need a lot of solvent and tend to form uneven transport structures in thick electrodes. Gathering them into microcomposites raises the solid content of the slurry, and the composites rearrange under the roll to fill the space between them, so the electrode becomes dense while its transport pathways stay even.'],
+    figures: [
+      { src: detailLfpHighDensity, title: 'High-density LFP electrode strategy', caption: 'Nanoparticle-based vs. microcomposite-based LFP electrodes: solid content, CEI layer, Li⁺ and electron transport, and compaction during calendering.' },
+    ],
     related: ['thick-slurry', 'fluorine-free', 'cbd-homogeneity'],
-    publicationIds: ['p3'],
+    publicationIds: [],
   },
   {
     id: 'cbd-homogeneity',
@@ -461,7 +474,9 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
       'Well-connected pores keep Li⁺ diffusion pathways open',
     ],
     moreDescription: ['CNT dispersions need a dispersant, and that dispersant stays in the electrode. When it mixes well with the binder, the CBD spreads evenly; when it phase-separates, the network becomes fragmented and the binder forms a gradient.'],
-    figures: [{ src: pubAdvs2026Fig1, caption: 'Fragmented vs. interconnected carbon–binder domains, depending on the dispersant (Advanced Science, 2026).' }],
+    figures: [
+      { src: detailDispersantCbd, title: 'Dispersant-driven CBD structure', caption: 'The structure of the carbon–binder domain depends on how compatible the dispersant is with the binder (Advanced Science, 2026). Collaboration with Prof. J. Kim and Prof. Y.J. Kim.' },
+    ],
     related: ['conductive-additives', 'thick-slurry', 'fluorine-free'],
     publicationIds: ['p1', 'p9'],
   },
@@ -519,10 +534,13 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     summary: [
       'Top layer: higher porosity and wettability for fast Li⁺ transport',
       'Bottom layer: mechanical integrity and strong adhesion at the Cu interface',
-      'A well-joined interface between the two layers',
+      'AG and NG layers roll-milled separately, then joined into one 170 µm double layer',
+      'Wettability, pore structure, scratch and peel strength measured for each layer',
     ],
     moreDescription: ['A thick anode has to take in lithium quickly at the surface and stay attached to the copper foil underneath. A single uniform layer has to compromise between the two, so we design the layers separately and join them into one dry electrode.'],
-    figures: [{ src: researchDryAnode, caption: 'Double-layer dry anode: artificial graphite (AG) and natural graphite (NG) layers on copper foil.' }],
+    figures: [
+      { src: detailDryAnode, title: 'Double-layer strategy for dry-processed anodes', caption: 'Porosity gradient for fast charging and strong adhesion at the Cu interface: process design, electrode structure, and characterization of the top and bottom layers (AG: artificial graphite, NG: natural graphite).' },
+    ],
     related: ['dry-electrode', 'dry-quantification', 'dry-additive'],
     publicationIds: [],
   },

@@ -337,7 +337,7 @@ const NODES: MapNode[] = [
 
   // Wet materials — from the top, counter-clockwise: Conductive Additives → Binder → CBD → High-Solids Slurry
   { id: 'cond', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [130, 190], mob: [40, 150], area: 'conductive-additives' },
-  { id: 'binder', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [90, 350], mob: [34, 248], area: 'fluorine-free' },
+  { id: 'binder', desc: 'PFAS-free binders to replace PVDF, verified from slurry to cell.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [90, 350], mob: [34, 248], area: 'fluorine-free' },
   { id: 'cbd', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [136, 510], mob: [40, 346], topic: 'cbd-homogeneity' },
   { id: 'slurry', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [358, 582], mob: [98, 410], area: 'thick-slurry' },
 

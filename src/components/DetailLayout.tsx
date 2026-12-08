@@ -10,6 +10,7 @@ import Authors from './Authors'
 
 export interface DetailFigure {
   src: string
+  title?: string
   caption: string
 }
 
@@ -113,7 +114,11 @@ export default function DetailLayout(p: DetailLayoutProps) {
                 {p.figures.map((f) => (
                   <figure key={f.src} className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden bg-white">
                     <div className="p-3 md:p-6">
-                      <img src={f.src} alt={f.caption} className="block mx-auto w-auto h-auto max-w-full max-h-[760px]" loading="lazy" />
+                      {f.title && <h3 className="mb-3 md:mb-4 text-[16px] md:text-lg font-bold text-gray-900">{f.title}</h3>}
+                      {/* Opens the full-size image — the data figures are dense. (Small SVGs are inlined as data: URLs, which browsers won't open.) */}
+                      <a href={f.src.startsWith('data:') ? undefined : f.src} target="_blank" rel="noopener noreferrer" className="block [&[href]]:cursor-zoom-in" aria-label={`Open full-size figure: ${f.title ?? f.caption}`}>
+                        <img src={f.src} alt={f.caption} className="block mx-auto w-auto h-auto max-w-full max-h-[760px]" loading="lazy" />
+                      </a>
                     </div>
                     <figcaption className="px-4 md:px-6 py-3 border-t border-gray-100 text-[12.5px] md:text-[13px] text-gray-500 leading-relaxed">
                       {f.caption}

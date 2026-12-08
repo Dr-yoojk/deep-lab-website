@@ -1,6 +1,7 @@
-import pubAdvs2026Fig1 from '../imports/pub-advs2026-fig1.jpg'
-import pubAfm2024Fig1 from '../imports/pub-afm2024-fig1.jpg'
-import pubCey2026Fig1 from '../imports/pub-cey2026-fig1.jpg'
+import detailDispersantCbd from '../imports/detail-dispersant-cbd.webp'
+import detailBinderProcess from '../imports/detail-binder-process.webp'
+import detailHighSolidsSlurry from '../imports/detail-high-solids-slurry.webp'
+import detailLfpHighDensity from '../imports/detail-lfp-high-density.webp'
 import pubAenm2026Fig1 from '../imports/pub-aenm2026-fig1.jpg'
 import researchDryAnode from '../imports/research-dry-anode.webp'
 import schematicDigitalTwin from '../imports/schematic-digital-twin.svg'
@@ -44,12 +45,12 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Designed for lithium-ion, sodium-ion and all-solid-state batteries',
     ],
     figures: [
-      { src: pubAdvs2026Fig1, caption: 'Dispersant chemistry tunes carbon–binder domain homogeneity (Advanced Science, 2026).' },
-      { src: pubAfm2024Fig1, caption: 'Fluorine-free binder with an organic–inorganic crosslinked network (Advanced Functional Materials, 2024).' },
+      { src: detailDispersantCbd, caption: 'Dispersant chemistry tunes carbon–binder domain homogeneity (Advanced Science, 2026).' },
+      { src: detailBinderProcess, caption: 'Fluorine-free binder design followed through every manufacturing step (ChemSusChem, 2026).' },
     ],
     description: [
       'In a high-loading electrode, electrons and ions must travel through a thick, densely packed layer. We study how conductive additives build percolating electron networks at minimal content — from carbon black to MWCNT and SWCNT — and how hybrid additives such as SWCNT combined with hollow mesoporous carbon (HMC) also secure ion transport pathways.',
-      'Binders decide how well that network holds together. Because PVDF requires toxic NMP and faces tightening PFAS regulation, we design fluorine-free binders with organic–inorganic crosslinked networks that match PVDF adhesion and stability on Ni-rich, LCO and LFP cathodes.',
+      'Binders decide how well that network holds together. Because PVDF requires toxic NMP and faces tightening PFAS regulation, we design fluorine-free binders with organic–inorganic crosslinked networks for Ni-rich, LCO and LFP cathodes, and verify them from slurry to cell.',
       'Dispersants and functional additives tie the two together: a dispersant–binder design keeps the carbon–binder domain uniform from the current collector to the surface, which is essential for fast, even reactions in thick electrodes.',
     ],
     publicationIds: ['p1', 'p4', 'p6', 'p9', 'p11', 'p13', 'p15'],
@@ -68,7 +69,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       '10 mAh cm⁻² areal capacity achieved even at ultralow binder content',
     ],
     figures: [
-      { src: pubCey2026Fig1, caption: 'Wet: high-solids slurry from mixing to cell (Carbon Energy, 2026).' },
+      { src: detailHighSolidsSlurry, caption: 'Wet: high-solids slurry from mixing to cell (Carbon Energy, 2026).' },
       { src: pubAenm2026Fig1, caption: 'Dry: from mixing to lamination, with fibrillation followed over time (Advanced Energy Materials, 2026).' },
     ],
     description: [
@@ -92,6 +93,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Cell-level safety — PTC primer foils that cut off current before thermal runaway',
     ],
     figures: [
+      { src: detailLfpHighDensity, caption: 'High-density LFP electrode: nanoparticle-based vs. microcomposite-based.' },
       { src: researchDryAnode, caption: 'Electrode structure: double-layer dry anode on copper foil.' },
       { src: schematicPtcPrimer, caption: 'Cell-level safety: PTC primer foil that cuts off current on overheating (schematic, SAFE program).' },
     ],
