@@ -2,10 +2,6 @@ import joinMaterials from '../imports/join-materials.webp'
 import joinProcess from '../imports/join-process.webp'
 import joinCell from '../imports/join-cell.webp'
 import joinDigitalTwin from '../imports/join-digital-twin.webp'
-import kecsGroup from '../imports/kecs-fall-2026-1-group.jpg'
-import ksiecTalk from '../imports/awards-ksiec-2026-dasol-talk.jpg'
-import autumnFesta from '../imports/lab-life-kist-autumn-festa-2.jpg'
-import jejuWalk from '../imports/kecs-fall-2026-5-seogwi-dawon.jpg'
 
 // Recruitment content shared by the Home "Join Our Group" section and /join.
 
@@ -69,12 +65,4 @@ export const APPLY_STEPS = [
   { title: '이메일 문의', desc: '이력서(CV)와 자기소개서를 보내 주세요' },
   { title: '면담', desc: '관심 연구와 과정에 대해 이야기를 나눕니다' },
   { title: '합류', desc: 'DEEP Lab에서 함께 연구를 시작합니다' },
-]
-
-// Photos on /join; each opens its Gallery post
-export const LAB_MOMENTS = [
-  { src: kecsGroup, ko: '한국전기화학회 추계 학술발표회', en: 'KECS Fall Meeting, Jeju', to: '/news/kecs-fall-meeting-2026' },
-  { src: ksiecTalk, ko: '학회 구두 발표', en: 'KSIEC Spring Meeting', to: '/news/dasol-kwon-ksiec-2026-best-paper-presentation-award' },
-  { src: autumnFesta, ko: 'KIST 가을 축제', en: 'KIST Autumn Festa', to: '/news/kist-autumn-festa-2026' },
-  { src: jejuWalk, ko: '제주에서', en: 'Jeju, November 2026', to: '/news/kecs-fall-meeting-2026' },
 ]

@@ -5,7 +5,7 @@ import heroWide from '../imports/hero-slide-1-electrode.jpg'
 import heroPlates from '../imports/popup-electrode-plates.jpg'
 import { useFadeIn } from '../hooks/useFadeIn'
 import {
-  APPLY_STEPS, EXPERIENCES, LAB_MOMENTS, LOOKING_FOR, POSITIONS, POSITION_TRACKS, RECRUIT_AREAS, WHY_NOW,
+  APPLY_STEPS, EXPERIENCES, LOOKING_FOR, POSITIONS, POSITION_TRACKS, RECRUIT_AREAS, WHY_NOW,
 } from '../data/recruitment'
 import { APPLY_EMAIL, copyText } from '../utils/copyText'
 
@@ -41,6 +41,13 @@ const WHY_ART = [
     {[[56, 46], [68, 60], [58, 62], [92, 60], [104, 46], [103, 60]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="3.2" fill="#67e8f9" />)}
     <path d="M56 46l12 14-10 2M92 60l12-14-1 14" strokeOpacity="0.6" />
   </>,
+]
+
+// Flask, factory, linked steps — in the order of EXPERIENCES
+const EXPERIENCE_ICONS = [
+  <path d="M12 4h8M13.5 4v8L6 25a2 2 0 0 0 1.8 3h16.4a2 2 0 0 0 1.8-3l-7.5-13V4M9.8 19h12.4" />,
+  <path d="M4 28V14l8 5v-5l8 5V5h6v23zM10 24h2M17 24h2" />,
+  <path d="M9 8h14M9 24h14M6 11v10M26 11v10M6 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM26 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 21a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM26 21a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />,
 ]
 
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -246,30 +253,20 @@ export default function Join() {
       <section className="py-16 md:py-28">
         <Reveal className={WRAP}>
           <Heading label="Life at DEEP Lab" title="DEEP Lab에서 경험할 수 있는 것" />
-          <ul className="mb-10 md:mb-14 grid md:grid-cols-3 gap-x-8">
-            {EXPERIENCES.map((e) => (
-              <li key={e} className="border-t-2 border-[#1d5fd1] pt-4 pb-6 md:pb-0 text-[18px] lg:text-[20px] font-bold leading-[1.5] text-[#0b1a3a]">{e}</li>
+          <ul className="grid md:grid-cols-3 gap-4 lg:gap-6">
+            {EXPERIENCES.map((e, i) => (
+              <li key={e} className="flex md:block items-center gap-5 rounded-3xl border border-[#0b1a3a]/10 p-6 lg:p-8">
+                <span className="flex flex-shrink-0 items-center justify-center w-14 h-14 rounded-2xl bg-[#0b1a3a]">
+                  <svg viewBox="0 0 32 32" className="w-8 h-8" fill="none" stroke="#67e8f9" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {EXPERIENCE_ICONS[i]}
+                  </svg>
+                </span>
+                <p className="md:mt-6 text-[18px] lg:text-[21px] font-bold tracking-[-0.02em] leading-[1.5] text-[#0b1a3a]">{e}</p>
+              </li>
             ))}
           </ul>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 lg:gap-x-5">
-            {LAB_MOMENTS.map((m) => (
-              <Link key={m.src} to={m.to} className="group block">
-                <div className="overflow-hidden rounded-2xl aspect-[4/5] bg-gray-100">
-                  <img
-                    src={m.src}
-                    alt={m.ko}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 motion-reduce:transition-none"
-                  />
-                </div>
-                <p className="mt-3 text-[15.5px] font-bold leading-snug text-[#0b1a3a]">{m.ko}</p>
-                <p className="mt-0.5 text-[13.5px] text-gray-500">{m.en}</p>
-              </Link>
-            ))}
-          </div>
           <div className="mt-8 flex flex-wrap gap-x-7 gap-y-1 text-[16px] font-semibold text-[#003087]">
             <Link to="/team" className="inline-flex items-center min-h-[44px] hover:underline underline-offset-4">팀원 소개 →</Link>
-            <Link to="/news" className="inline-flex items-center min-h-[44px] hover:underline underline-offset-4">사진 더 보기 →</Link>
           </div>
         </Reveal>
       </section>
