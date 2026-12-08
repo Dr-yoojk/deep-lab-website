@@ -290,22 +290,31 @@ export default function Join() {
       </section>
 
       {/* ── Closing ── */}
-      <section className="relative overflow-hidden py-20 md:py-32 text-white text-center" style={{ background: 'linear-gradient(180deg, #0b1a3a 0%, #0a2a6b 100%)' }}>
-        <Reveal className={WRAP}>
-          <h2 className="text-[27px] sm:text-[34px] md:text-[46px] font-extrabold tracking-[-0.03em] leading-[1.35]">
-            관심이 있다면,
-            <br />
-            언제든 편하게 연락 주세요.
-          </h2>
-          <p className="mt-4 text-[17px] md:text-[20px] text-white/85">함께 연구할 날을 기다리겠습니다.</p>
-          <button type="button" onClick={copyEmail} className="mt-8 min-h-[48px] text-[24px] sm:text-[32px] font-extrabold tracking-[-0.02em] text-[#67e8f9] hover:underline underline-offset-8 decoration-2">
-            {APPLY_EMAIL}
-          </button>
-          <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-            <button type="button" onClick={copyEmail} className={PRIMARY}>{copied ? '복사했어요 ✓' : '이메일 복사'}</button>
-            <Link to="/contact?section=inquiry" className={GHOST}>문의하기</Link>
+      <section className="py-12 md:py-16 border-b border-[#0b1a3a]/10">
+        <Reveal className={`${WRAP} flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-12`}>
+          <div>
+            <h2 className="text-[21px] md:text-[26px] font-bold tracking-[-0.02em] leading-[1.45] text-[#0b1a3a]">
+              관심이 있다면, 언제든 편하게 연락 주세요.
+            </h2>
+            <p className="mt-1.5 text-[16px] leading-[1.7] text-gray-600">함께 연구할 날을 기다리겠습니다.</p>
+            <p className="mt-1 text-[14px] text-gray-500">We are recruiting M.S., Ph.D., postdoctoral researchers, and interns.</p>
           </div>
-          <p className="mt-8 text-[14.5px] text-white/70">We are recruiting M.S., Ph.D., postdoctoral researchers, and interns.</p>
+          <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 rounded-xl bg-[#0b1a3a] text-white text-[16px] font-semibold hover:bg-[#14264a] transition-colors"
+            >
+              {APPLY_EMAIL}
+              <span className="text-[14px] font-medium text-[#a5e9f7]">{copied ? '복사됨 ✓' : '복사'}</span>
+            </button>
+            <Link
+              to="/contact?section=inquiry"
+              className="inline-flex items-center justify-center min-h-[50px] px-6 rounded-xl border border-[#0b1a3a]/25 text-[#0b1a3a] text-[16px] font-semibold hover:bg-[#f1f5fc] transition-colors"
+            >
+              문의하기
+            </Link>
+          </div>
         </Reveal>
       </section>
     </div>
