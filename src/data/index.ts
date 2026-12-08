@@ -438,6 +438,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
   {
     id: 'high-density',
     parent: 'thick-slurry',
+    preview: detailLfpHighDensity,
     navLabel: 'High-Density Wet Electrodes',
     title: 'High-Density Wet Electrodes',
     subtitle: 'Wet Process',

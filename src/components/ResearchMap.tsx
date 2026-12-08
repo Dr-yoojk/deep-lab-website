@@ -44,7 +44,7 @@ const COLORS: Record<Group, string> = {
 
 type IconName =
   | 'layers' | 'drop' | 'roller' | 'cube' | 'tube' | 'beaker' | 'chain' | 'halo'
-  | 'raspberry' | 'fibril' | 'bilayer' | 'coat' | 'voxel' | 'dem' | 'foil' | 'ring'
+  | 'raspberry' | 'fibril' | 'bilayer' | 'coat' | 'voxel' | 'dem' | 'foil' | 'ring' | 'dense'
 
 // Shared gradients for the 3D-style icons (rendered once inside <defs>).
 function IconDefs() {
@@ -220,6 +220,16 @@ function Icon({ name, group }: { name: IconName; group: string }) {
         })}
       </g>
     ),
+    dense: (
+      <g>
+        {/* closely packed composite particles on foil, pressed from above */}
+        {[[-9, 7], [0, 7], [9, 7], [-4.5, -0.5], [4.5, -0.5], [-13, -0.5], [13, -0.5]].map(([x, y], i) => (
+          <Ball key={i} x={x} y={y} r={4.6} g={i % 3 === 1 ? S : 'ig-gray'} />
+        ))}
+        <path d="M-17 12 H17 V15 H-17 Z" fill="url(#ig-metal)" />
+        <path d="M-7 -15 V-8 M-9.5 -10.5 L-7 -8 L-4.5 -10.5 M7 -15 V-8 M4.5 -10.5 L7 -8 L9.5 -10.5" stroke="#a5f3fc" strokeWidth={1.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    ),
     raspberry: (
       <g>
         <Ball r={11} g="ig-gray" />
@@ -335,11 +345,12 @@ const NODES: MapNode[] = [
   { id: 'dry', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [1006, 341], mob: [288, 248], area: 'dry-electrode' },
   { id: 'dt', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [700, 89], mob: [200, 44], area: 'digital-twin' },
 
-  // Wet materials — from the top, counter-clockwise: Conductive Additives → Binder → CBD → High-Solids Slurry
-  { id: 'cond', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [130, 190], mob: [40, 150], area: 'conductive-additives' },
-  { id: 'binder', desc: 'PFAS-free binders to replace PVDF, verified from slurry to cell.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [90, 350], mob: [34, 248], area: 'fluorine-free' },
-  { id: 'cbd', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [136, 510], mob: [40, 346], topic: 'cbd-homogeneity' },
-  { id: 'slurry', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [358, 582], mob: [98, 410], area: 'thick-slurry' },
+  // Wet materials — from the top, counter-clockwise: Conductive Additives → CBD → Binder → High-Solids Slurry → High-Density Electrode
+  { id: 'cond', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [134, 172], mob: [40, 136], area: 'conductive-additives' },
+  { id: 'binder', desc: 'PFAS-free binders to replace PVDF, verified from slurry to cell.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [92, 446], mob: [42, 284], area: 'fluorine-free' },
+  { id: 'cbd', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [84, 306], mob: [34, 210], topic: 'cbd-homogeneity' },
+  { id: 'slurry', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [206, 568], mob: [46, 358], area: 'thick-slurry' },
+  { id: 'density', desc: 'High-density LFP electrodes built from microcomposites, with connected ion and electron pathways.', label: ['High-Density', 'Electrode'], short: 'High-Density', sub: 'LFP', group: 'wet', tier: 2, icon: 'dense', desk: [404, 588], mob: [112, 416], topic: 'high-density' },
 
   // Dry materials — from the upper right, clockwise: ABC Composite → Additive → Quantification → Dry Anode → PTC Primer Foil
   { id: 'abc', desc: 'Spray-dried active material–binder–CNT composites for scalable dry processing.', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1270, 190], mob: [360, 150], topic: 'abc-composite' },
@@ -354,14 +365,20 @@ const NODES: MapNode[] = [
 ]
 
 // Solid lines = wet process links; dashed lines = dry process links.
-type EdgeStyle = 'solid' | 'dashed'
+// 'related' = thin, faint links between topics that belong together (lit up on hover).
+type EdgeStyle = 'solid' | 'dashed' | 'related'
 const EDGES: [string, string, EdgeStyle?][] = [
   ['core', 'wet'], ['core', 'dry'], ['core', 'dt'],
   // every wet material ↔ Wet Process
-  ['wet', 'cond'], ['wet', 'binder'], ['wet', 'cbd'], ['wet', 'slurry'],
+  ['wet', 'cond'], ['wet', 'binder'], ['wet', 'cbd'], ['wet', 'slurry'], ['wet', 'density'],
   // every dry material ↔ Dry Process (dashed); PTC foil also ↔ Wet Process (dashed)
   ['dry', 'abc', 'dashed'], ['dry', 'additive', 'dashed'], ['dry', 'quant', 'dashed'], ['dry', 'double', 'dashed'], ['dry', 'safe', 'dashed'],
   ['wet', 'safe', 'dashed'],
+  // related topics — wet
+  ['cond', 'cbd', 'related'], ['cbd', 'binder', 'related'], ['binder', 'slurry', 'related'], ['slurry', 'density', 'related'],
+  ['cbd', 'slurry', 'related'], ['binder', 'density', 'related'],
+  // related topics — dry
+  ['abc', 'additive', 'related'], ['abc', 'quant', 'related'], ['additive', 'double', 'related'], ['quant', 'double', 'related'],
   // digital twin
   ['dt', 'edt'], ['dt', 'psim'], ['edt', 'wet'], ['psim', 'dry'], ['psim', 'wet'],
 ]
@@ -483,9 +500,21 @@ export default function ResearchMap() {
         {EDGES.map(([a, b, style]) => {
           const A = byId[a], B = byId[b]
           const [x1, y1] = pos(A), [x2, y2] = pos(B)
-          const lit = !neighbors || (neighbors.has(a) && neighbors.has(b))
+          const lit = !hover || a === hover || b === hover // on hover, only the node's own links
           const color = A.group === 'core' ? COLORS[B.group] : COLORS[A.group]
           const dashed = style === 'dashed'
+          if (style === 'related') {
+            const on = hover === a || hover === b
+            return (
+              <line
+                key={a + b}
+                x1={x1} y1={y1} x2={x2} y2={y2}
+                stroke={color}
+                strokeWidth={on ? 1.4 : 0.8}
+                style={{ opacity: on ? 0.9 : hover ? 0.05 : 0.28, transition: 'opacity .25s' }}
+              />
+            )
+          }
           return (
             <g key={a + b} style={{ opacity: lit ? 1 : 0.07, transition: 'opacity .25s' }}>
               <line
