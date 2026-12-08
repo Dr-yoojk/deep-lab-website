@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
-import { RESEARCH_AREAS } from '../data'
+import { RESEARCH_AREAS, RESEARCH_TOPICS } from '../data'
 import HeroPattern from '../components/HeroPattern'
 
 function PageHeader() {
@@ -120,6 +120,23 @@ export default function Research() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-8">
             {RESEARCH_AREAS.map((area) => (
               <ResearchAreaBlock key={area.id} area={area} />
+            ))}
+          </div>
+
+          {/* Focused topics — straight to their detail pages */}
+          <h2 className="mt-14 md:mt-20 mb-5 md:mb-7 text-xl md:text-2xl font-bold text-gray-900">More topics</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+            {RESEARCH_TOPICS.map((t) => (
+              <Link
+                key={t.id}
+                to={`/research/areas/${t.id}`}
+                className="group flex flex-col rounded-xl border border-gray-100 bg-[#f8fafc] p-5 md:p-6 hover:bg-white hover:shadow-md transition-all duration-200"
+              >
+                <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#0891b2] mb-1.5">{t.subtitle}</p>
+                <h3 className="text-[17px] font-bold text-gray-900 mb-2">{t.navLabel}</h3>
+                <p className="text-[14px] text-gray-600 leading-relaxed mb-4">{t.description[0]}</p>
+                <span className="mt-auto text-[13px] font-semibold text-[#003087] group-hover:underline">View details →</span>
+              </Link>
             ))}
           </div>
         </div>

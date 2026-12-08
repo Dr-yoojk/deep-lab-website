@@ -5,11 +5,11 @@ import HeroPattern from './HeroPattern'
 import Authors from './Authors'
 
 // Shared template for every research detail page (the 4 overview pillars at
-// /research/:slug and the 6 research areas at /research/areas/:id):
+// /research/:slug and the research areas and topics at /research/areas/:id):
 // key summary → representative figure(s) → description → related publications.
 
 export interface DetailFigure {
-  src?: string
+  src: string
   caption: string
 }
 
@@ -29,6 +29,7 @@ export interface DetailLayoutProps {
   description: string[]
   links: Nav[]
   linksLabel?: string
+  related?: Nav[]
   publicationIds: string[]
   prev: Nav
   next: Nav
@@ -36,6 +37,26 @@ export interface DetailLayoutProps {
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-4">{children}</p>
+}
+
+function LinkGroup({ label, links }: { label?: string; links: Nav[] }) {
+  if (!links.length) return null
+  return (
+    <div className="mt-6">
+      {label && <p className="text-[12px] font-semibold text-gray-400 mb-2">{label}</p>}
+      <div className="flex flex-wrap gap-2">
+        {links.map((a) => (
+          <Link
+            key={a.to}
+            to={a.to}
+            className="px-3.5 py-1.5 rounded-full border border-[#003087]/25 text-[13px] font-medium text-[#003087] hover:bg-[#003087] hover:text-white transition-colors"
+          >
+            {a.label} →
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 export default function DetailLayout(p: DetailLayoutProps) {
@@ -84,26 +105,24 @@ export default function DetailLayout(p: DetailLayoutProps) {
             </div>
           </div>
 
-          {/* 2. Representative figure(s) */}
-          <div>
-            <SectionLabel>Representative Figure</SectionLabel>
-            <div className={`grid gap-5 ${p.figures.length > 1 ? 'md:grid-cols-2' : ''}`}>
-              {p.figures.map((f, i) => (
-                <figure key={i} className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden bg-white">
-                  <div className="aspect-video bg-white flex items-center justify-center">
-                    {f.src ? (
-                      <img src={f.src} alt={f.caption} className="w-full h-full object-contain" loading="lazy" />
-                    ) : (
-                      <span className="text-[13px] font-medium text-gray-400 tracking-wide uppercase">Image update pending</span>
-                    )}
-                  </div>
-                  <figcaption className="px-4 py-3 border-t border-gray-100 text-[12.5px] text-gray-500 leading-relaxed">
-                    {f.caption}
-                  </figcaption>
-                </figure>
-              ))}
+          {/* 2. Research figure(s) — full width, original proportions */}
+          {p.figures.length > 0 && (
+            <div>
+              <SectionLabel>{p.figures.length > 1 ? 'Representative Figures' : 'Representative Figure'}</SectionLabel>
+              <div className="space-y-5 md:space-y-7">
+                {p.figures.map((f) => (
+                  <figure key={f.src} className="rounded-2xl border border-gray-100 shadow-sm overflow-hidden bg-white">
+                    <div className="p-3 md:p-6">
+                      <img src={f.src} alt={f.caption} className="block mx-auto w-auto h-auto max-w-full max-h-[760px]" loading="lazy" />
+                    </div>
+                    <figcaption className="px-4 md:px-6 py-3 border-t border-gray-100 text-[12.5px] md:text-[13px] text-gray-500 leading-relaxed">
+                      {f.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* 3. In detail */}
           <div>
@@ -113,22 +132,8 @@ export default function DetailLayout(p: DetailLayoutProps) {
                 <p key={i} className="text-[15px] md:text-base text-gray-600 leading-relaxed">{d}</p>
               ))}
             </div>
-            {p.links.length > 0 && (
-              <div className="mt-6">
-                {p.linksLabel && <p className="text-[12px] font-semibold text-gray-400 mb-2">{p.linksLabel}</p>}
-                <div className="flex flex-wrap gap-2">
-                  {p.links.map((a) => (
-                    <Link
-                      key={a.to}
-                      to={a.to}
-                      className="px-3.5 py-1.5 rounded-full border border-[#003087]/25 text-[13px] font-medium text-[#003087] hover:bg-[#003087] hover:text-white transition-colors"
-                    >
-                      {a.label} →
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
+            <LinkGroup label={p.linksLabel} links={p.links} />
+            <LinkGroup label="Related topics" links={p.related ?? []} />
           </div>
 
           {/* 4. Related publications */}

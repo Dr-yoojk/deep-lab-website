@@ -29,9 +29,12 @@ import researchNonFlammable from '../imports/research-non-flammable.jpg'
 import researchDryElectrode from '../imports/research-dry-electrode.jpg'
 import researchDigitalTwin from '../imports/research-digital-twin.jpg'
 import researchThickSlurry from '../imports/research-thick-slurry.jpg'
-import researchHighSolidsSystem from '../imports/research-high-solids-system.webp'
 import researchBinderProcessStrategy from '../imports/research-binder-process-strategy.webp'
-import researchDispersantCbd from '../imports/research-dispersant-cbd.webp'
+import researchDryAnode from '../imports/research-dry-anode.webp'
+import schematicAbcDry from '../imports/schematic-abc-dry.svg'
+import schematicDryQuantification from '../imports/schematic-dry-quantification.svg'
+import schematicDigitalTwin from '../imports/schematic-digital-twin.svg'
+import schematicPtcPrimer from '../imports/schematic-ptc-primer.svg'
 import researchConductivePercolation from '../imports/research-conductive-percolation.webp'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
@@ -222,8 +225,8 @@ export interface ResearchArea {
   lead: string
   summary: string[]
   moreDescription: string[]
-  figureCaption: string
-  extraFigures?: { src: string; caption: string }[] // more figures on the detail page
+  figures: { src: string; caption: string }[] // research figures on the detail page (the card image is not repeated there)
+  related: string[] // ids of related areas / topics, linked from the detail page
   publicationIds: string[]
 }
 
@@ -253,8 +256,8 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     moreDescription: [
       'Thick wet electrodes usually fail during drying, when binder and carbon migrate toward the surface. By pre-dispersing CNTs together with the binder, we keep the slurry stable at high solids, shorten drying and suppress binder migration, so the electrode stays homogeneous even at very high loading.',
     ],
-    figureCaption: 'Thick electrodes from a high-concentration slurry.',
-    extraFigures: [{ src: researchHighSolidsSystem, caption: 'High-solids (77 wt%) slurry system — mixing, coating, drying, and the resulting electrode and cell (Carbon Energy, 2026).' }],
+    figures: [{ src: pubCey2026Fig1, caption: 'Low- vs. high-solids slurry through mixing, coating, drying, and the resulting electrode and cell (Carbon Energy, 2026).' }],
+    related: ['high-density', 'conductive-additives', 'cbd-homogeneity', 'fluorine-free', 'dry-electrode'],
     publicationIds: ['p3', 'p1'],
   },
   {
@@ -282,7 +285,11 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     moreDescription: [
       'Dry processing removes the solvent, drying ovens and NMP recovery of the wet route, but it replaces them with a mechanical problem: how evenly the PTFE binder fibrillates and spreads. We quantify powder flow, kneading torque and film density at each step so that the fibril network — and the final electrode — can be reproduced and scaled.',
     ],
-    figureCaption: 'Solvent-free dry electrode processing.',
+    figures: [
+      { src: pubAenm2026Fig1, caption: 'Dry process from mixing to lamination, with kneading torque and fibrillation followed over time (Advanced Energy Materials, 2026).' },
+      { src: schematicAbcDry, caption: 'ABC route (schematic): active material, binder and CNT are combined into one composite powder before kneading.' },
+    ],
+    related: ['abc-composite', 'dry-quantification', 'dry-anode', 'dry-additive', 'conductive-additives', 'digital-twin'],
     publicationIds: ['p2', 'p12'],
   },
   {
@@ -310,11 +317,11 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     moreDescription: [
       'In high-energy-density electrodes, the uniformity of the carbon–binder domain matters more than CNT content alone. Matching the dispersant to the binder keeps CNTs evenly distributed around the active particles, which lowers tortuosity and improves rate capability and cycle life.',
     ],
-    figureCaption: 'Conductive additives — from carbon black to SWCNT and hybrid networks.',
-    extraFigures: [
+    figures: [
+      { src: pubAdvs2026Fig1, caption: 'Dispersant–binder compatibility (HNBR vs. AFPA) decides whether the carbon–binder domain forms a connected network (Advanced Science, 2026).' },
       { src: researchConductivePercolation, caption: 'SWCNT, MWCNT and carbon black — higher surface area builds the conductive network at lower content.' },
-      { src: researchDispersantCbd, caption: 'Dispersant–binder compatibility (HNBR vs. AFPA) decides whether the carbon–binder domain forms a connected network (Advanced Science, 2026).' },
     ],
+    related: ['cbd-homogeneity', 'thick-slurry', 'dry-electrode', 'abc-composite', 'digital-twin'],
     publicationIds: ['p1', 'p9', 'p11', 'p15'],
   },
   {
@@ -342,8 +349,11 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     moreDescription: [
       'A binder has to hold a thick electrode together through calendering and thousands of cycles. We design crosslinked networks that anchor to the active-material surface, so that fluorine-free binders reach PVDF-level adhesion and protect high-nickel cathodes from structural degradation.',
     ],
-    figureCaption: 'Fluorine-free binders for sustainable, PFAS-free electrodes.',
-    extraFigures: [{ src: researchBinderProcessStrategy, caption: 'Binder design validated through every manufacturing step — binder, slurry, as-coated electrode, electrode and cell (ChemSusChem, 2026).' }],
+    figures: [
+      { src: pubAfm2024Fig1, caption: 'Siloxane-based fluorine-free binder (SNH): hydrogen bonding and thermal curing build an organic–inorganic crosslinked network around Ni-rich cathode particles and MWCNTs. Figure 1 of the paper (Advanced Functional Materials, 2024).' },
+      { src: researchBinderProcessStrategy, caption: 'Binder design validated through every manufacturing step — binder, slurry, as-coated electrode, electrode and cell (ChemSusChem, 2026).' },
+    ],
+    related: ['thick-slurry', 'high-density', 'conductive-additives', 'cbd-homogeneity'],
     publicationIds: ['p4', 'p6', 'p13'],
   },
   {
@@ -371,7 +381,8 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     moreDescription: [
       'Each simulation is tied to measured data: microstructures are reconstructed from our own electrodes, and process settings come from the quantified intermediates. This lets us test a new composition or process window virtually and fabricate only the most promising ones.',
     ],
-    figureCaption: 'Electrode digital twins and process simulation.',
+    figures: [{ src: schematicDigitalTwin, caption: 'Digital-twin workflow (schematic): measured data → 3D microstructure → transport analysis → prediction.' }],
+    related: ['dry-electrode', 'thick-slurry', 'conductive-additives', 'dry-quantification'],
     publicationIds: [],
   },
   {
@@ -399,10 +410,145 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     moreDescription: [
       'The primer layer conducts normally during operation, but its resistance rises sharply as the cell heats up, interrupting current before a runaway reaction can start. Because it sits between the current collector and the electrode, it adds safety without changing the electrode itself.',
     ],
-    figureCaption: 'PTC primer foil for thermal-runaway prevention (SAFE program).',
+    figures: [{ src: schematicPtcPrimer, caption: 'PTC primer foil (schematic): the conductive network in the primer opens as the cell overheats, cutting off current.' }],
+    related: ['dry-electrode', 'thick-slurry'],
     publicationIds: [],
   },
 ]
+
+// Focused topics without their own card image. Same detail-page template
+// (/research/areas/:id); listed under "More topics" on the Research Areas page
+// and opened directly from the home research map.
+export interface ResearchTopic extends Omit<ResearchArea, 'image'> {
+  parent: string // id of the Research Area it belongs to
+  preview?: string // picture for the map preview (default: the parent area's image)
+}
+
+export const RESEARCH_TOPICS: ResearchTopic[] = [
+  {
+    id: 'high-density',
+    parent: 'thick-slurry',
+    navLabel: 'High-Density Wet Electrodes',
+    title: 'High-Density Wet Electrodes',
+    subtitle: 'Wet Process',
+    color: '#1a4aad',
+    description: ['Wet-processed electrodes that pack more active material into the same volume without closing the pathways for ions and electrons.'],
+    details: ['High loading', 'High density', 'Open transport pathways'],
+    lead: 'Wet-processed electrodes designed for high density as well as high loading.',
+    summary: [
+      'High-solids slurries as the starting point for dense, uniform coatings',
+      'Uniform carbon–binder domain so that the electrode stays connected after calendering',
+      'Density, adhesion and transport considered together',
+    ],
+    moreDescription: ['Calendering a thick electrode raises its energy density but also narrows its pores. We look for slurry and binder designs that keep the electrode uniform, so that it can be compacted while ions and electrons still reach the full thickness.'],
+    figures: [],
+    related: ['thick-slurry', 'fluorine-free', 'cbd-homogeneity'],
+    publicationIds: ['p3'],
+  },
+  {
+    id: 'cbd-homogeneity',
+    parent: 'conductive-additives',
+    navLabel: 'CBD Homogeneity',
+    title: 'Carbon–Binder Domain Homogeneity',
+    subtitle: 'Dispersant Design',
+    color: '#003087',
+    description: ['Dispersant design for a uniform carbon–binder domain through the electrode thickness.'],
+    details: ['Dispersant–binder compatibility', 'Connected conductive network', 'Uniform binder distribution'],
+    lead: 'The dispersant decides whether carbon and binder form one connected, uniform network.',
+    summary: [
+      'Dispersant–binder compatibility controls how the carbon–binder domain (CBD) forms',
+      'A compatible pair gives an interconnected conductive network and uniform binder',
+      'Well-connected pores keep Li⁺ diffusion pathways open',
+    ],
+    moreDescription: ['CNT dispersions need a dispersant, and that dispersant stays in the electrode. When it mixes well with the binder, the CBD spreads evenly; when it phase-separates, the network becomes fragmented and the binder forms a gradient.'],
+    figures: [{ src: pubAdvs2026Fig1, caption: 'Fragmented vs. interconnected carbon–binder domains, depending on the dispersant (Advanced Science, 2026).' }],
+    related: ['conductive-additives', 'thick-slurry', 'fluorine-free'],
+    publicationIds: ['p1', 'p9'],
+  },
+  {
+    id: 'abc-composite',
+    parent: 'dry-electrode',
+    navLabel: 'ABC Composite',
+    title: 'ABC Composite',
+    subtitle: 'Active Material · Binder · CNT',
+    color: '#003087',
+    description: ['Spray-dried active material–binder–CNT composites for scalable dry processing.'],
+    details: ['Spray-dried composite powder', 'NCM and LFP', 'Better dry processability'],
+    lead: 'Active material, binder and CNT combined into one powder before the dry process begins.',
+    summary: [
+      'Spray drying places CNT and binder on the active material in advance',
+      'More even CNT distribution than simple dry mixing',
+      'Better powder handling and faster dough formation',
+    ],
+    moreDescription: ['CNTs are hard to disperse without a solvent. Preparing the composite first moves that step out of the dry process, so that kneading and calendering start from a uniform powder.'],
+    figures: [{ src: schematicAbcDry, caption: 'ABC composite route from raw materials to dry film (schematic).' }],
+    related: ['dry-electrode', 'conductive-additives', 'dry-quantification'],
+    publicationIds: ['p2', 'p12'],
+  },
+  {
+    id: 'dry-quantification',
+    parent: 'dry-electrode',
+    navLabel: 'Dry-Process Quantification',
+    title: 'Dry-Process Quantification',
+    subtitle: 'Rheology-Guided',
+    color: '#003087',
+    description: ['Rheology-guided quantification of PTFE fibrillation and every dry-process intermediate, from powder to film.'],
+    details: ['Powder', 'Dough', 'Granule', 'Film'],
+    lead: 'Every dry-process intermediate is measured, so that the process can be reproduced and scaled.',
+    summary: [
+      'Powder flow and mixing state before kneading',
+      'Kneading torque and rheology as a measure of PTFE fibrillation',
+      'Granule and film properties linked back to the process settings',
+    ],
+    moreDescription: ['Too little fibrillation leaves a weak film; too much damages the fibrils. Measuring each intermediate shows where the process window lies, and provides the data for simulation and AI.'],
+    figures: [{ src: schematicDryQuantification, caption: 'Intermediates of the dry process and what is measured at each step (schematic).' }],
+    related: ['dry-electrode', 'abc-composite', 'digital-twin'],
+    publicationIds: ['p2'],
+  },
+  {
+    id: 'dry-anode',
+    parent: 'dry-electrode',
+    preview: researchDryAnode,
+    navLabel: 'Dry Anode',
+    title: 'Dry Anode',
+    subtitle: 'Dry-Processed Graphite Electrodes',
+    color: '#003087',
+    description: ['Thick dry-processed graphite anodes with a layered structure for fast charging and strong adhesion.'],
+    details: ['Double-layer design', 'Fast charging', 'Adhesion to the Cu foil'],
+    lead: 'Dry-processed graphite anodes whose top and bottom layers do different jobs.',
+    summary: [
+      'Top layer: higher porosity and wettability for fast Li⁺ transport',
+      'Bottom layer: mechanical integrity and strong adhesion at the Cu interface',
+      'A well-joined interface between the two layers',
+    ],
+    moreDescription: ['A thick anode has to take in lithium quickly at the surface and stay attached to the copper foil underneath. A single uniform layer has to compromise between the two, so we design the layers separately and join them into one dry electrode.'],
+    figures: [{ src: researchDryAnode, caption: 'Double-layer dry anode: artificial graphite (AG) and natural graphite (NG) layers on copper foil.' }],
+    related: ['dry-electrode', 'dry-quantification', 'dry-additive'],
+    publicationIds: [],
+  },
+  {
+    id: 'dry-additive',
+    parent: 'dry-electrode',
+    navLabel: 'Additives for Dry Electrodes',
+    title: 'Additives for Dry Electrodes',
+    subtitle: 'LFP Dry Electrodes',
+    color: '#003087',
+    description: ['Functional additive layer that improves adhesion and stability of LFP dry electrodes.'],
+    details: ['Adhesion', 'Stability', 'LFP dry electrodes'],
+    lead: 'Functional additives that improve the adhesion and stability of LFP dry electrodes.',
+    summary: ['Functional additive layer for LFP dry electrodes', 'Aimed at better adhesion and stability'],
+    moreDescription: [],
+    figures: [],
+    related: ['dry-electrode', 'dry-anode', 'abc-composite'],
+    publicationIds: [],
+  },
+]
+
+// Link label for an area or topic id
+export function researchLink(id: string) {
+  const x = [...RESEARCH_AREAS, ...RESEARCH_TOPICS].find((a) => a.id === id)
+  return x ? [{ to: `/research/areas/${x.id}`, label: x.navLabel }] : []
+}
 
 export interface GalleryPhoto {
   src: string

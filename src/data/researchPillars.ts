@@ -1,11 +1,10 @@
-import researchConductiveAdditives from '../imports/research-conductive-additives.jpg'
-import researchFluorineFree from '../imports/research-fluorine-free.jpg'
-import researchThickSlurry from '../imports/research-thick-slurry.jpg'
-import researchDryElectrode from '../imports/research-dry-electrode.jpg'
-import researchNonFlammable from '../imports/research-non-flammable.jpg'
-import researchDigitalTwin from '../imports/research-digital-twin.jpg'
-import researchHighSolidsSystem from '../imports/research-high-solids-system.webp'
-import researchDispersantCbd from '../imports/research-dispersant-cbd.webp'
+import pubAdvs2026Fig1 from '../imports/pub-advs2026-fig1.jpg'
+import pubAfm2024Fig1 from '../imports/pub-afm2024-fig1.jpg'
+import pubCey2026Fig1 from '../imports/pub-cey2026-fig1.jpg'
+import pubAenm2026Fig1 from '../imports/pub-aenm2026-fig1.jpg'
+import researchDryAnode from '../imports/research-dry-anode.webp'
+import schematicDigitalTwin from '../imports/schematic-digital-twin.svg'
+import schematicPtcPrimer from '../imports/schematic-ptc-primer.svg'
 
 // The four research pillars shown as cards on /research, each with its own
 // detail page at /research/<slug>. Every detail page uses the same layout:
@@ -45,9 +44,8 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Designed for lithium-ion, sodium-ion and all-solid-state batteries',
     ],
     figures: [
-      { src: researchConductiveAdditives, caption: 'Conductive additives — from carbon black to SWCNT and hybrid networks.' },
-      { src: researchFluorineFree, caption: 'Fluorine-free binders for sustainable, PFAS-free electrodes.' },
-      { src: researchDispersantCbd, caption: 'Dispersant chemistry tunes carbon–binder domain homogeneity (Advanced Science, 2026).' },
+      { src: pubAdvs2026Fig1, caption: 'Dispersant chemistry tunes carbon–binder domain homogeneity (Advanced Science, 2026).' },
+      { src: pubAfm2024Fig1, caption: 'Fluorine-free binder with an organic–inorganic crosslinked network (Advanced Functional Materials, 2024).' },
     ],
     description: [
       'In a high-loading electrode, electrons and ions must travel through a thick, densely packed layer. We study how conductive additives build percolating electron networks at minimal content — from carbon black to MWCNT and SWCNT — and how hybrid additives such as SWCNT combined with hollow mesoporous carbon (HMC) also secure ion transport pathways.',
@@ -55,7 +53,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Dispersants and functional additives tie the two together: a dispersant–binder design keeps the carbon–binder domain uniform from the current collector to the surface, which is essential for fast, even reactions in thick electrodes.',
     ],
     publicationIds: ['p1', 'p4', 'p6', 'p9', 'p11', 'p13', 'p15'],
-    areaIds: ['conductive-additives', 'fluorine-free'],
+    areaIds: ['conductive-additives', 'fluorine-free', 'cbd-homogeneity'],
   },
   {
     slug: 'process',
@@ -70,9 +68,8 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       '10 mAh cm⁻² areal capacity achieved even at ultralow binder content',
     ],
     figures: [
-      { src: researchDryElectrode, caption: 'Solvent-free dry electrode processing.' },
-      { src: researchThickSlurry, caption: 'High-concentration slurry for ultrahigh-loading wet electrodes.' },
-      { src: researchHighSolidsSystem, caption: 'High-solids slurry system: less solvent, shorter drying, fewer edge defects (Carbon Energy, 2026).' },
+      { src: pubCey2026Fig1, caption: 'Wet: high-solids slurry from mixing to cell (Carbon Energy, 2026).' },
+      { src: pubAenm2026Fig1, caption: 'Dry: from mixing to lamination, with fibrillation followed over time (Advanced Energy Materials, 2026).' },
     ],
     description: [
       'We run both manufacturing routes side by side. In the dry route, spray-dried ABC composites shorten fabrication time and improve processability, and PTFE fibrillation is guided by rheology so that a thin fibril network binds the electrode at very low binder content. We are extending this work to continuous, extruder-based dry electrode manufacturing and to double-layer electrode designs.',
@@ -80,7 +77,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'What makes the process reproducible is measurement: the properties of every intermediate product are quantified at each step and stored in a database, so that process windows can be compared, simulated and eventually predicted.',
     ],
     publicationIds: ['p2', 'p3', 'p12'],
-    areaIds: ['dry-electrode', 'thick-slurry'],
+    areaIds: ['dry-electrode', 'thick-slurry', 'abc-composite', 'dry-quantification', 'dry-additive'],
   },
   {
     slug: 'electrode-cell',
@@ -95,7 +92,8 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Cell-level safety — PTC primer foils that cut off current before thermal runaway',
     ],
     figures: [
-      { src: researchNonFlammable, caption: 'Cell-level safety: PTC primer foil for thermal-runaway prevention (SAFE program).' },
+      { src: researchDryAnode, caption: 'Electrode structure: double-layer dry anode on copper foil.' },
+      { src: schematicPtcPrimer, caption: 'Cell-level safety: PTC primer foil that cuts off current on overheating (schematic, SAFE program).' },
     ],
     description: [
       'A thick electrode only matters if it performs in a real cell. We build our electrodes into coin and pouch cells and analyze rate capability, cycle life and impedance to find where transport limits appear as the loading increases.',
@@ -103,7 +101,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Safety is part of the same picture: in the national SAFE program we develop PTC (positive temperature coefficient) primer foils that cut off current before the separator melts (<130 °C) while preserving thick-electrode performance.',
     ],
     publicationIds: ['p2', 'p3', 'p5', 'p7', 'p8'],
-    areaIds: ['thick-slurry', 'dry-electrode', 'non-flammable'],
+    areaIds: ['thick-slurry', 'dry-electrode', 'high-density', 'dry-anode', 'non-flammable'],
   },
   {
     slug: 'digital-twin-ai',
@@ -117,7 +115,7 @@ export const RESEARCH_PILLARS: ResearchPillar[] = [
       'Process database + AI — material, process, electrode and cell data linked to predict performance before fabrication',
       'Toward automated electrode manufacturing driven by those predictions',
     ],
-    figures: [{ src: researchDigitalTwin, caption: 'Electrode digital twins and process simulation.' }],
+    figures: [{ src: schematicDigitalTwin, caption: 'From measured data to 3D digital twin, transport analysis and prediction (schematic).' }],
     description: [
       'We rebuild electrodes as 3D digital twins to compare wet- and dry-processed microstructures — where the carbon–binder domain sits, how tortuous the pores are, and how fast Li⁺ can move through them.',
       'Process simulation by the discrete element method (DEM) follows particles through mixing, kneading and calendering, linking each process setting to the final electrode structure.',

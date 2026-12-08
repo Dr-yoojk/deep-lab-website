@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { RESEARCH_PILLARS } from '../data/researchPillars'
-import { RESEARCH_AREAS } from '../data'
+import { researchLink } from '../data'
 import DetailLayout from '../components/DetailLayout'
 import NotFound from './NotFound'
 
@@ -26,10 +26,7 @@ export default function ResearchDetail() {
       figures={pillar.figures}
       description={pillar.description}
       linksLabel="Related research areas"
-      links={pillar.areaIds
-        .map((id) => RESEARCH_AREAS.find((a) => a.id === id))
-        .filter((a): a is (typeof RESEARCH_AREAS)[number] => Boolean(a))
-        .map((a) => ({ to: `/research/areas/${a.id}`, label: a.navLabel }))}
+      links={pillar.areaIds.flatMap(researchLink)}
       publicationIds={pillar.publicationIds}
       prev={{ to: `/research/${prev.slug}`, label: `${prev.num} ${prev.title}` }}
       next={{ to: `/research/${next.slug}`, label: `${next.num} ${next.title}` }}
