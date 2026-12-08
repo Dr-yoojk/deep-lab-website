@@ -28,10 +28,10 @@ function PageHeader() {
   )
 }
 
-// Crops of research-overview.svg (viewBox 0 0 1440 700) for narrow screens:
+// Crops of research-overview.svg (viewBox 0 0 1440 818) for narrow screens:
 // 1 Materials, 2 Process, 3 Electrode, 4 Cell — then the Data · DT · AI bar.
-const FIGURE_PANELS = ['20 22 290 410', '350 22 485 492', '885 22 295 424', '1195 22 240 424']
-const FIGURE_DT_PANEL = '350 548 1085 134'
+const FIGURE_PANELS = ['20 22 290 460', '350 22 485 610', '890 22 290 610', '1195 22 240 610']
+const FIGURE_DT_PANEL = '350 660 1085 148'
 
 function FigurePanel({ viewBox }: { viewBox: string }) {
   return (
@@ -67,7 +67,7 @@ function Figure() {
               <FigurePanel viewBox={FIGURE_PANELS[0]} />
               <FigurePanel viewBox={FIGURE_PANELS[1]} />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-[295fr_240fr] gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-[290fr_240fr] gap-4">
               <FigurePanel viewBox={FIGURE_PANELS[2]} />
               <FigurePanel viewBox={FIGURE_PANELS[3]} />
             </div>
@@ -79,7 +79,7 @@ function Figure() {
           </div>
           <figcaption className="mt-3 pt-3 md:mt-5 md:pt-5 border-t border-gray-100 text-[13px] text-gray-500 leading-relaxed">
             <span className="font-bold text-[#003087]">Figure 1 | </span>
-            Research framework of the DEEP Laboratory. Electrode materials are processed through dry or wet routes
+            Research framework of the DEEP Laboratory. Electrode materials are processed through wet or dry routes
             into thick electrodes and cells, while the properties of every intermediate product are quantified and
             stored in a database. Process simulation and electrode digital twins, combined with AI, predict
             performance and feed back into automated process design.
