@@ -17,5 +17,5 @@ export async function copyText(text: string) {
   }
 }
 
-// Recruitment / application e-mail (PI) used on Contact and in the welcome popup
+// Recruitment / application e-mail (PI) used on Contact and /join
 export const APPLY_EMAIL = 'yoojk@kist.re.kr'

@@ -13,6 +13,7 @@ import Publications from './pages/Publications'
 import News from './pages/News'
 import NewsDetail from './pages/NewsDetail'
 import Contact from './pages/Contact'
+import Join from './pages/Join'
 
 const TITLES: [RegExp, string][] = [
   [/^\/research\/areas/, 'Research Areas'],
@@ -21,6 +22,7 @@ const TITLES: [RegExp, string][] = [
   [/^\/publications/, 'Publications'],
   [/^\/news/, 'Gallery'],
   [/^\/contact/, 'Contact'],
+  [/^\/join/, 'Join Us'],
 ]
 
 function PageTitle() {
@@ -50,6 +52,7 @@ export default function App() {
             <Route path="/news" element={<News />} />
             <Route path="/news/:slug" element={<NewsDetail />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/join" element={<Join />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

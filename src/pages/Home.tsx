@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import { PUBLICATIONS, NEWS, newsBadge } from '../data'
+import { POSITIONS } from '../data/recruitment'
 import { PI_SUMMARY, CURRENT_MEMBER_COUNT } from './Team'
 import { getFeaturedImage } from '../utils/featuredImages'
 import Authors from '../components/Authors'
@@ -36,7 +37,7 @@ const SLIDES = [
     title: 'Bring Your Purpose.\nResearch Freely.',
     subtitle: 'We look for students with a clear purpose, strong motivation, and real passion for batteries — and give them the freedom to pursue their own ideas.',
     button: 'View Openings →',
-    link: '/contact',
+    link: '/join',
     image: heroSlide3JoinUs,
     imagePosition: '78% center',
   },
@@ -454,10 +455,10 @@ function WorkWithUs() {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/contact"
+                to="/join"
                 className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#003087] text-white text-sm font-semibold rounded hover:bg-[#001f5a] transition-all duration-200"
               >
-                Apply Now →
+                모집 공고 보기 →
               </Link>
               <Link
                 to="/team"
@@ -470,32 +471,16 @@ function WorkWithUs() {
 
           {/* ── Right: position cards + info boxes ── */}
           <div className="space-y-3">
-            {[
-              {
-                num: '1',
-                title: '학생연구원 / Student Researcher',
-                desc: '석사과정, 석박통합과정, 박사과정 지원 가능. KIST와 협약된 국내 대학의 학연 연계 프로그램으로 참여할 수 있습니다.',
-              },
-              {
-                num: '2',
-                title: '석사 후 연구원 / Research Intern',
-                desc: '석사 졸업 후 위탁 파견 인턴 연구원 직위로 참여하는 과정입니다.',
-              },
-              {
-                num: '3',
-                title: '박사후연구원 / Postdoctoral Fellow',
-                desc: 'KIST 에너지저장연구센터 소속 박사후연구원으로 참여하는 과정입니다.',
-              },
-            ].map((card) => (
+            {POSITIONS.map((card, i) => (
               <div
-                key={card.num}
+                key={card.title}
                 className="flex gap-4 p-5 rounded-xl border border-gray-100 hover:border-[#003087]/25 hover:shadow-sm transition-all duration-200 bg-white"
               >
                 <div
                   className="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-bold text-white mt-0.5"
                   style={{ backgroundColor: '#003087' }}
                 >
-                  {card.num}
+                  {i + 1}
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 text-sm mb-1 leading-snug">{card.title}</h4>
@@ -729,9 +714,7 @@ export default function Home() {
 
   return (
     <>
-      <WelcomePopup
-        onViewOpenings={() => document.getElementById('join')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-      />
+      <WelcomePopup />
       <HeroSlider />
       <WelcomeSection />
       <PiAndStats />
