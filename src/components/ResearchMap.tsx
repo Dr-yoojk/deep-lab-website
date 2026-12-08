@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { RESEARCH_AREAS, RESEARCH_TOPICS } from '../data'
 
 // Research-topic relationship map (Obsidian-graph style).
 // DEEP Lab sits at the centre, wrapped by the two themes every project shares
 // (process + thick electrodes). Wet and Dry are the two process axes; Digital
 // Twin bridges both. Wet links are solid lines, dry links dashed.
-// Click a node to jump to its research area. Edit NODES / EDGES to change it.
+// Hover shows the Research Areas picture; click opens the area card or the topic page. Edit NODES / EDGES to change it.
 
 type Group = 'core' | 'wet' | 'dry' | 'digital' | 'safety' | 'next'
 
@@ -14,15 +15,20 @@ interface MapNode {
   label: string[]
   short?: string // one-line name used on mobile
   desc?: string // hover tooltip (desktop)
-  fig?: string // public/figs/<fig>.webp shown in the detail panel
-  figSrc?: string
   sub?: string
   group: Group
   tier: 0 | 1 | 2
   icon: IconName
   desk: [number, number]
   mob: [number, number]
-  area?: string
+  area?: string // Research Areas card (id in RESEARCH_AREAS)
+  topic?: string // topic with its own detail page (id in RESEARCH_TOPICS)
+}
+
+// Hover preview: the picture used on the Research Areas page
+function preview(n: MapNode) {
+  const topic = RESEARCH_TOPICS.find((t) => t.id === n.topic)
+  return topic?.preview ?? RESEARCH_AREAS.find((a) => a.id === (topic?.parent ?? n.area))?.image
 }
 
 const COLORS: Record<Group, string> = {
@@ -325,25 +331,25 @@ function Icon({ name, group }: { name: IconName; group: string }) {
 const NODES: MapNode[] = [
   { id: 'core', desc: 'Process engineering for high-loading, next-generation battery electrodes.', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [700, 341], mob: [200, 248] },
 
-  { id: 'wet', fig: 'wet', figSrc: 'DEEP Lab', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [394, 341], mob: [112, 248], area: 'thick-slurry' },
-  { id: 'dry', fig: 'dry', figSrc: 'DEEP Lab', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [1006, 341], mob: [288, 248], area: 'dry-electrode' },
-  { id: 'dt', fig: 'geodict', figSrc: 'DEEP Lab', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [700, 89], mob: [200, 44], area: 'digital-twin' },
+  { id: 'wet', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [394, 341], mob: [112, 248], area: 'thick-slurry' },
+  { id: 'dry', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [1006, 341], mob: [288, 248], area: 'dry-electrode' },
+  { id: 'dt', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [700, 89], mob: [200, 44], area: 'digital-twin' },
 
   // Wet materials — from the top, counter-clockwise: Conductive Additives → Binder → CBD → High-Solids Slurry
-  { id: 'cond', fig: 'cond', figSrc: 'DEEP Lab', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [130, 190], mob: [40, 150], area: 'conductive-additives' },
-  { id: 'binder', fig: 'binder', figSrc: 'DEEP Lab', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [90, 350], mob: [34, 248], area: 'fluorine-free' },
-  { id: 'cbd', fig: 'cbd', figSrc: 'DEEP Lab', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [136, 510], mob: [40, 346], area: 'conductive-additives' },
-  { id: 'slurry', fig: 'slurry', figSrc: 'DEEP Lab', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [358, 582], mob: [98, 410], area: 'thick-slurry' },
+  { id: 'cond', desc: 'CB, CNT and hybrid additives that build conductive pathways at minimal content.', label: ['Conductive', 'Additives'], short: 'Conductive', sub: 'CB · CNT · Hybrid', group: 'wet', tier: 2, icon: 'tube', desk: [130, 190], mob: [40, 150], area: 'conductive-additives' },
+  { id: 'binder', desc: 'PFAS-free binders that replace PVDF/NMP with matching adhesion and stability.', label: ['Fluorine-Free', 'Binder'], short: 'F-free Binder', sub: 'PFAS-free', group: 'wet', tier: 2, icon: 'chain', desk: [90, 350], mob: [34, 248], area: 'fluorine-free' },
+  { id: 'cbd', desc: 'Dispersant design for a uniform carbon–binder domain through the thickness.', label: ['CBD', 'Homogeneity'], short: 'CBD', sub: 'Dispersant design', group: 'wet', tier: 2, icon: 'halo', desk: [136, 510], mob: [40, 346], topic: 'cbd-homogeneity' },
+  { id: 'slurry', desc: 'High-solids slurries that cut solvent use while keeping thick coatings uniform.', label: ['High-Solids', 'Slurry'], short: 'Slurry', sub: 'Ultrahigh loading', group: 'wet', tier: 2, icon: 'beaker', desk: [358, 582], mob: [98, 410], area: 'thick-slurry' },
 
-  // Dry materials — from the upper right, clockwise: ABC Composite → Additive → Quantification → Double Layer → PTC Primer Foil
-  { id: 'abc', fig: 'abc', figSrc: 'DEEP Lab', desc: 'Spray-dried active material–binder–CNT composites for scalable dry processing.', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1270, 190], mob: [360, 150], area: 'dry-electrode' },
-  { id: 'additive', desc: 'Functional additive layer that improves adhesion and stability of LFP dry electrodes.', label: ['Additive'], short: 'Additive', sub: 'LFP dry electrode', group: 'dry', tier: 2, icon: 'coat', desk: [1310, 350], mob: [366, 248], area: 'dry-electrode' },
-  { id: 'quant', fig: 'ptfe', figSrc: 'DEEP Lab', desc: 'Rheology-guided quantification of PTFE fibrillation and every dry-process intermediate, from powder to film.', label: ['Quantification'], short: 'Quantification', sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1264, 510], mob: [360, 346], area: 'dry-electrode' },
-  { id: 'double', fig: 'anode', figSrc: 'DEEP Lab', desc: 'Double-layer dry electrodes that improve Li⁺ transport for fast charging.', label: ['Double Layer'], short: 'Double Layer', sub: 'Fast charging', group: 'dry', tier: 2, icon: 'bilayer', desk: [1042, 582], mob: [302, 410], area: 'dry-electrode' },
-  { id: 'safe', fig: 'safe', figSrc: 'DEEP Lab', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [700, 592], mob: [200, 452], area: 'non-flammable' },
+  // Dry materials — from the upper right, clockwise: ABC Composite → Additive → Quantification → Dry Anode → PTC Primer Foil
+  { id: 'abc', desc: 'Spray-dried active material–binder–CNT composites for scalable dry processing.', label: ['ABC', 'Composite'], short: 'ABC', sub: 'LFP · NCM', group: 'dry', tier: 2, icon: 'raspberry', desk: [1270, 190], mob: [360, 150], topic: 'abc-composite' },
+  { id: 'additive', desc: 'Functional additive layer that improves adhesion and stability of LFP dry electrodes.', label: ['Additive'], short: 'Additive', sub: 'LFP dry electrode', group: 'dry', tier: 2, icon: 'coat', desk: [1310, 350], mob: [366, 248], topic: 'dry-additive' },
+  { id: 'quant', desc: 'Rheology-guided quantification of PTFE fibrillation and every dry-process intermediate, from powder to film.', label: ['Quantification'], short: 'Quantification', sub: 'Rheology-guided', group: 'dry', tier: 2, icon: 'fibril', desk: [1264, 510], mob: [360, 346], topic: 'dry-quantification' },
+  { id: 'double', desc: 'Dry-processed graphite anodes designed for fast charging and strong adhesion.', label: ['Dry Anode'], short: 'Dry Anode', sub: 'Fast charging', group: 'dry', tier: 2, icon: 'bilayer', desk: [1042, 582], mob: [302, 410], topic: 'dry-anode' },
+  { id: 'safe', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [700, 592], mob: [200, 452], area: 'non-flammable' },
 
   // Digital twin — named by what they do, not by the commercial software behind them
-  { id: 'edt', fig: 'geodict', figSrc: 'DEEP Lab', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['Electrode', 'Digital Twin'], short: 'Electrode DT', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [460, 161], mob: [88, 98], area: 'digital-twin' },
+  { id: 'edt', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['Electrode', 'Digital Twin'], short: 'Electrode DT', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [460, 161], mob: [88, 98], area: 'digital-twin' },
   { id: 'psim', desc: 'Particle-scale DEM simulation of powder mixing, slurry flow, coating and calendering.', label: ['Process Simulation', '(DEM)'], short: 'Process Sim.', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [940, 161], mob: [312, 98], area: 'digital-twin' },
 ]
 
@@ -397,8 +403,9 @@ export default function ResearchMap() {
     return s
   }, [hover])
 
-  // Clicking a topic jumps straight to its figure/section on the Research Areas page.
-  const open = (n: MapNode) => navigate(n.area ? `/research/areas?area=${n.area}` : '/research/areas')
+  // Areas jump to their card on the Research Areas page; topics without a card open their detail page.
+  const open = (n: MapNode) =>
+    navigate(n.topic ? `/research/areas/${n.topic}` : n.area ? `/research/areas?area=${n.area}` : '/research/areas')
   const [cx, cy] = pos(byId.core)
   const callout = useMemo(() => {
     if (mobile || !hover) return null
@@ -594,17 +601,13 @@ export default function ResearchMap() {
             style={{ left: `${(ax / DW) * 100}%`, top: `${(ay / DH) * 100}%`, transform: tf }}
           >
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/70 to-transparent" />
-            {n.fig && (
-              <div className="bg-white">
-                <img src={`${import.meta.env.BASE_URL}figs/${n.fig}-${['slurry','binder','cbd'].includes(n.fig) ? 'v3' : 'v2'}.webp`} alt="" className="block w-full h-[185px] object-contain" />
-              </div>
-            )}
+            {preview(n) && <img src={preview(n)} alt="" className="block w-full aspect-video object-contain bg-white" />}
             <div className="px-4 py-3">
               <p className="text-[12.5px] font-semibold text-white mb-1">{n.label.join(' ')}</p>
               <p className="text-[11.5px] leading-relaxed text-slate-300">{n.desc}</p>
               <div className="mt-1.5 flex items-center justify-between gap-2">
-                {n.figSrc ? <span className="text-[10px] text-slate-400">{n.figSrc}</span> : <span />}
-                {n.area && <span className="text-[10.5px] tracking-wide text-[#d9c08a] whitespace-nowrap">Click to explore →</span>}
+                <span />
+                {(n.area || n.topic) && <span className="text-[10.5px] tracking-wide text-[#d9c08a] whitespace-nowrap">Click to explore →</span>}
               </div>
             </div>
           </div>
